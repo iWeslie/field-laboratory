@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- source of launch/social-preview.png (1280×640). re-render:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --mute-audio --hide-scrollbars \
+       --window-size=1280,640 --screenshot=launch/social-preview.png launch/social-preview.html
+     the device is our own render (docs/media/screens/01-home-3d-device.png), not teenage engineering artwork. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Inter Tight';
+        src: url('../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 100 900;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1280px;
+        height: 640px;
+        overflow: hidden;
+        background: #d0d1d2;
+        font-family: 'Inter Tight', sans-serif;
+        color: #0f0e12;
+      }
+      .title {
+        position: absolute;
+        left: 72px;
+        top: 54px;
+        font-size: 64px;
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .line {
+        position: absolute;
+        left: 74px;
+        top: 136px;
+        font-size: 34px;
+        font-weight: 300;
+        letter-spacing: -0.01em;
+      }
+      .meta {
+        position: absolute;
+        left: 75px;
+        top: 192px;
+        font-size: 19px;
+        font-weight: 400;
+        color: #4d4d4d;
+        letter-spacing: 0.01em;
+      }
+      .meta b {
+        color: #e55337;
+        font-weight: 500;
+      }
+      .device {
+        position: absolute;
+        left: 156px;
+        top: 248px;
+        width: 984px;
+        height: 364px;
+        background: url('../docs/media/screens/01-home-3d-device.png') no-repeat;
+        /* 1440×900 shot scaled by 0.82; crop to the device body */
+        background-size: 1181px 738px;
+        background-position: -98px -343px;
+      }
+      .foot {
+        position: absolute;
+        right: 72px;
+        top: 66px;
+        text-align: right;
+        font-size: 15px;
+        line-height: 1.45;
+        color: #767676;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="title">field laboratory</div>
+    <div class="line">a playable OP–1 field in your browser</div>
+    <div class="meta">auto-composer · show mode · Web MIDI to the real device · <b>329 / 329</b> manual behaviours</div>
+    <div class="foot">
+      open source · MIT<br />github.com/iWeslie/field-laboratory<br />fan project, not affiliated with teenage
+      engineering
+    </div>
+    <div class="device"></div>
+  </body>
+</html>

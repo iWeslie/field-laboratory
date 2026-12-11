@@ -29,9 +29,12 @@ function ScrollManager(): null {
   return null
 }
 
+// the app is served from / in dev and from /field-laboratory/ on GitHub Pages (vite `base`)
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined
+
 export function App(): ReactElement {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <ScrollManager />
       <Header />
       <main className="main">

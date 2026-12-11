@@ -1,0 +1,14 @@
+name: feature request
+description: a behaviour of the real OP–1 field that is missing, or an idea for the composer / show mode
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: what you would like
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: why it matters to you

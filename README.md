@@ -7,16 +7,20 @@
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-1f1f1d.svg)](LICENSE)
-![node ≥ 20](https://img.shields.io/badge/node-%E2%89%A520-4d6d8b.svg)
-![react 19](https://img.shields.io/badge/react-19-697377.svg)
-![vite 8](https://img.shields.io/badge/vite-8-91724d.svg)
-![typescript strict](https://img.shields.io/badge/typescript-strict-4d6d8b.svg)
-![three.js](https://img.shields.io/badge/three.js-0.186-697377.svg)
-![parity 329/329](https://img.shields.io/badge/manual%20parity-329%2F329-e55337.svg)
+[![ci](https://github.com/iWeslie/field-laboratory/actions/workflows/ci.yml/badge.svg)](https://github.com/iWeslie/field-laboratory/actions/workflows/ci.yml)
+[![manual parity 329/329](https://img.shields.io/badge/manual%20parity-329%2F329-e55337.svg)](docs/parity.md)
+![no backend](https://img.shields.io/badge/backend-none-4d6d8b.svg)
 
 <img src="docs/media/screens/01-home-3d-device.png" alt="field laboratory: the 3D OP–1 field on the home page" width="100%">
 
+<sub>An independent fan project — not affiliated with teenage engineering. React 19 · three.js · Web Audio · Web MIDI.</sub>
+
 </div>
+
+```bash
+git clone https://github.com/iWeslie/field-laboratory.git && cd field-laboratory
+npm install && npm run dev        # → http://localhost:5178 · no OP–1 needed
+```
 
 ---
 
@@ -38,6 +42,21 @@
 - **It renders.** Tape takes render offline on an `OfflineAudioContext` and export as per-track WAV stems plus a mix,
   zipped.
 - **Small and honest.** 7 runtime dependencies, no backend, no tracking; everything stays in your browser.
+
+## How it compares
+
+Other people love this instrument too, and there are good projects to know about:
+
+- **[op1emu](https://github.com/op1emu/op1emu)** runs the original OP–1's real firmware (native, or WebAssembly in
+  the browser). It is the most faithful option, but you bring a NAND image dumped from your own OP–1, and it is the
+  original OP–1, not the field.
+- **Browser recreations** such as [te-op1-field](https://github.com/mitchivin/te-op1-field) are lovely playable
+  studies of the field: keys, engines, tape.
+
+field laboratory sits next to them with a different aim: a **tested, documented re-implementation** of the field's
+behaviour (every row of the manual in [`docs/parity.md`](docs/parity.md), 14 test suites) that also **drives a
+real OP–1 field over Web MIDI**, and **writes and performs songs for it**. No firmware, samples or artwork from
+teenage engineering are used or needed.
 
 ## Screenshots
 
@@ -206,6 +225,16 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `check` and `bu
 does: **329 done · 0 partial · 0 missing**, plus 23 rows that a browser cannot do (Bluetooth clock, USB disk mode…)
 marked n/a with the reason. A few behaviours the manual leaves open are implemented from the best available
 evidence and tagged _(inferred)_ — they are the first thing to check against a real unit.
+
+## Status and limits
+
+- **Early (v0.1).** Everything in the parity matrix works in the virtual device, but it has had few users so far.
+- **Checked against the fw 1.7.0 manual.** Rows tagged _(inferred)_ are educated guesses that still need a real
+  unit; newer firmware behaviour is not tracked yet.
+- **It is a re-implementation, not an emulator.** The engines are written from the manual and by ear; they will not
+  sound identical to the hardware.
+- **Web MIDI needs Chrome or Edge on a computer.** Other browsers and phones get preview mode; the app is built and
+  tested mainly on desktop Chrome.
 
 ## Roadmap
 

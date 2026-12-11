@@ -10,6 +10,11 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ### Added
 
+- GitHub Pages build: `.github/workflows/pages.yml` publishes the app under `/field-laboratory/` (`BASE_PATH` in
+  `vite.config.ts`, router `basename`); it skips itself until Pages is enabled.
+- Issue templates (bug report, feature request).
+- README: a two-line quick start on the first screen, "How it compares" and "Status and limits" sections.
+- `launch/`: launch plan, post drafts and the social preview image.
 - Project tooling: ESLint (flat config, typescript-eslint, React hooks), Prettier, `npm test` runner, CI workflow,
   MIT license, English and Chinese READMEs with screenshots and an animated data-flow diagram, contributing guide.
 

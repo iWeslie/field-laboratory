@@ -7,16 +7,20 @@
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-1f1f1d.svg)](LICENSE)
-![node ≥ 20](https://img.shields.io/badge/node-%E2%89%A520-4d6d8b.svg)
-![react 19](https://img.shields.io/badge/react-19-697377.svg)
-![vite 8](https://img.shields.io/badge/vite-8-91724d.svg)
-![typescript strict](https://img.shields.io/badge/typescript-strict-4d6d8b.svg)
-![three.js](https://img.shields.io/badge/three.js-0.186-697377.svg)
-![parity 329/329](https://img.shields.io/badge/manual%20parity-329%2F329-e55337.svg)
+[![ci](https://github.com/iWeslie/field-laboratory/actions/workflows/ci.yml/badge.svg)](https://github.com/iWeslie/field-laboratory/actions/workflows/ci.yml)
+[![manual parity 329/329](https://img.shields.io/badge/manual%20parity-329%2F329-e55337.svg)](docs/parity.md)
+![no backend](https://img.shields.io/badge/backend-none-4d6d8b.svg)
 
 <img src="docs/media/screens/01-home-3d-device.png" alt="field laboratory：首页的 3D OP–1 field" width="100%">
 
+<sub>独立的爱好者项目，与 teenage engineering 无关。React 19 · three.js · Web Audio · Web MIDI。</sub>
+
 </div>
+
+```bash
+git clone https://github.com/iWeslie/field-laboratory.git && cd field-laboratory
+npm install && npm run dev        # → http://localhost:5178 · 不需要 OP–1
+```
 
 ---
 
@@ -36,6 +40,19 @@
   也能跟随外部时钟，接收音符直接发声。
 - **能渲染导出。** tape 上的 take 在 `OfflineAudioContext` 里离线渲染，导出为每轨 WAV 分轨加一条总混音，打包成 zip。
 - **小而干净。** 运行时只有 7 个依赖，没有后端，没有追踪，所有数据都留在你的浏览器里。
+
+## 和同类项目的区别
+
+喜欢这台乐器的人不少，下面这些项目也值得了解：
+
+- **[op1emu](https://github.com/op1emu/op1emu)** 直接运行初代 OP–1 的原厂固件（本地运行，或编译成 WebAssembly 在浏览器里跑）。
+  它最忠实于原机，但需要你从自己的 OP–1 导出 NAND 镜像，而且模拟的是初代 OP–1，不是 field。
+- **浏览器里的复刻作品**，比如 [te-op1-field](https://github.com/mitchivin/te-op1-field)，是很好玩的 field 交互习作：
+  琴键、音源、磁带都能用。
+
+field laboratory 的目标不一样：它是一份**有测试、有文档的行为复刻**（手册里每一条都记在
+[`docs/parity.md`](docs/parity.md)，14 个测试套件），同时能**通过 Web MIDI 驱动真机 OP–1 field**，还会**为它作曲和演出**。
+不使用也不需要 teenage engineering 的固件、采样或美术素材。
 
 ## 截图
 
@@ -200,6 +217,13 @@ CI（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）每次推送都会
 [`docs/parity.md`](docs/parity.md) 把官方手册里的每个操作和虚拟设备的行为逐条并列：**完成 329 · 部分 0 · 缺失 0**；
 另有 23 条是浏览器做不到的（蓝牙时钟、USB 磁盘模式……），标为 n/a 并写明原因。手册没写清楚的少数行为是按现有证据推断实现的，
 标了 _(inferred)_，这些最值得拿真机核对。
+
+## 现状和限制
+
+- **早期版本（v0.1）。** 对照表里的条目在虚拟设备上都能用，但目前用的人还很少。
+- **对照的是固件 1.7.0 的手册。** 标了 _(inferred)_ 的条目是根据现有资料推断的，还需要在真机上验证；更新固件的新行为暂未跟进。
+- **这是行为复刻，不是模拟器。** 音源是照着手册和听感写的，声音不会和真机一模一样。
+- **Web MIDI 需要电脑上的 Chrome 或 Edge。** 其他浏览器和手机进入预览模式；主要在桌面版 Chrome 上开发和测试。
 
 ## 路线图
 

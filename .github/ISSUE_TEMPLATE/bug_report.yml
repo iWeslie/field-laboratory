@@ -1,0 +1,38 @@
+name: bug report
+description: something on the virtual device, the composer, show mode or MIDI does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: what happened
+      description: what you did, what you expected, what you got instead. screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: steps to reproduce
+      placeholder: |
+        1. open /device
+        2. press shift + tape
+        3. …
+  - type: input
+    id: browser
+    attributes:
+      label: browser and OS
+      placeholder: Chrome 140, macOS 16
+    validations:
+      required: true
+  - type: dropdown
+    id: hardware
+    attributes:
+      label: OP–1 field connected?
+      options:
+        - no, preview mode
+        - yes, over USB MIDI
+  - type: input
+    id: manual
+    attributes:
+      label: manual / parity row (if the real device behaves differently)
+      description: the section of the official guide or the row in docs/parity.md
