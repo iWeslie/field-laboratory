@@ -8,7 +8,7 @@
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-1f1f1d.svg)](LICENSE)
 [![ci](https://github.com/iWeslie/field-laboratory/actions/workflows/ci.yml/badge.svg)](https://github.com/iWeslie/field-laboratory/actions/workflows/ci.yml)
-[![manual parity 329/329](https://img.shields.io/badge/manual%20parity-329%2F329-e55337.svg)](docs/parity.md)
+[![manual parity: 329 done, 0 missing](https://img.shields.io/badge/manual%20parity-329%20done%20%C2%B7%200%20missing-e55337.svg)](docs/parity.md)
 ![no backend](https://img.shields.io/badge/backend-none-4d6d8b.svg)
 
 <img src="docs/media/screens/01-home-3d-device.png" alt="field laboratory：首页的 3D OP–1 field" width="100%">
@@ -16,6 +16,8 @@
 <sub>独立的爱好者项目，与 teenage engineering 无关。React 19 · three.js · Web Audio · Web MIDI。</sub>
 
 </div>
+
+<sub>状态：早期（v0.1），MIT 许可。电脑上的现代浏览器都能玩；要通过 Web MIDI 连接真机 OP–1 field，需要电脑上的 Chrome 或 Edge。本地开发需要 Node 22。</sub>
 
 **[▶ 在浏览器里直接玩](https://iweslie.github.io/field-laboratory/)**：不用安装，也不需要 OP–1。或者在本地运行：
 
@@ -28,7 +30,7 @@ npm install && npm run dev        # → http://localhost:5178 · 不需要 OP–
 
 ## 亮点
 
-- **照着手册重建了一整台乐器。** 官方 OP–1 field 手册（固件 1.7.0）里的每个操作都逐条对照过：**329 / 329** 全部可用。
+- **照着手册重建了一整台乐器。** 官方 OP–1 field 手册（固件 1.7.0）里的每个操作都逐条对照过：浏览器能做到的 **329 条全部可用**（另有 23 条只有硬件能做，标为 n/a）。
   包括合成引擎、7 种 sequencer、6 种 LFO、14 套鼓组、带 lift / drop / split 和撤销的 4 轨 tape、mixer、master、
   采样、FM 收音机、vocoder、amp、调音器、MIDI ctrl 模式。
 - **两台设备，一个大脑。** 清晰的 SVG 版和实时 three.js 3D 版共用同一套输入层和分发器。可以缩放、旋转、按键、拧旋钮，

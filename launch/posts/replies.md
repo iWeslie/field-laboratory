@@ -1,43 +1,59 @@
-# 预写回复
+# 评论回复要点
 
-发布日按评论的实际措辞改写后再发。英文渠道用英文，中文渠道照意思改成中文。标 [需你确认] 的地方必须由你按事实填写。
+只写要点，不写成稿：回复请用你自己的话写。**Hacker News 上的回复必须完全由你本人撰写**；其他渠道可以参考这些要点后改成自己的口吻。
 
-## 1. "Was this written by AI?" / "是不是 AI 写的？"
+## 1. "是不是 AI 写的？"
 
-仓库第一个提交带 `Co-Authored-By: Claude`，这个问题几乎一定会出现。如实回答，不回避。
+- 这个问题几乎一定会出现：仓库第一个提交的署名里带 Claude，任何人都看得到。
+- 如实说明，不回避：用了什么工具、你自己做了什么（例如定方向、对照手册、拿真机核对、审代码）。<需你确认：按实际情况填>
+- 落点：对照表和测试是公开的，可以直接检查，不用相信任何人的说法。
 
-> [需你确认，按实际情况改写] Yes, I used Claude Code heavily for the implementation. What I did myself: [例如：turned the manual into the 329-row parity table, decided the architecture, checked every row against the guide and my own field, reviewed the code]. The parity table and the tests are there so you don't have to take either of our words for it.
+## 2. "和 Omage-1 / te-op1-field / op1emu 有什么不同？"
 
-## 2. "How is this different from Omage-1 / te-op1-field / op1emu?"
+- 先肯定它们值得一看。
+- op1emu 跑原版 OP–1 的真实固件，最忠实，这是它更好的地方；但需要自己导出 NAND 镜像，而且是原版不是 field。
+- Omage-1、te-op1-field 能直接弹，上手更轻。
+- 本项目：按手册逐条对照并有测试（`docs/parity.md`）、能通过 Web MIDI 控制真机、能作曲和演出。
 
-> They're all worth a look. op1emu runs the original OP–1's real firmware, so it's the most faithful, but you need a NAND dump from your own OP–1 and it's the original, not the field. Omage-1 and te-op1-field are fun playable recreations. This one aims to behave like the manual says (every gesture tracked in docs/parity.md, with tests), and it can drive a real field over Web MIDI and write and perform songs for it.
+## 3. "声音像真机吗？"
 
-## 3. "Does it sound like the real thing?"
+- 不像，不夸大：没有 TE 的固件和采样，引擎按手册和耳朵写的。
+- 行为对照手册，音色不完全一样。
+- 欢迎带录音的 issue，指出具体哪个引擎或效果差得远。
 
-> No, and I don't want to oversell it: there's no TE firmware or sample data in it, the engines are written from the manual and by ear. It behaves like the field; it doesn't sound identical. If you can point at a specific engine or effect that's far off, I'd love an issue with a recording.
+## 4. "TE 会不会有意见？商标问题？"
 
-## 4. "Isn't this a trademark / legal problem?" / "TE 会不会找你？"
+- 无关的粉丝项目；没有固件、采样和图形素材，屏幕都是自己画的矢量图；README 开头写明。
+- 如果 TE 要求修改，会照做。
+- 不发表法律判断。
 
-> It's an unaffiliated fan project: no firmware, samples or artwork from teenage engineering, all screens are drawn from my own vectors, and the README says so up front. If TE ever asks me to change something, I will.
+## 5. "Safari / Firefox / 手机上不行"
 
-## 5. "Doesn't work in Safari / Firefox / on my phone"
+- 需要电脑上的 Chrome 或 Edge 的只是 Web MIDI；其他环境是预览模式（弹奏、作曲、演出照常）。
+- MIDI 以外的问题请开 issue 并写浏览器版本，会修。
 
-> Web MIDI is the part that needs Chrome or Edge on a computer. In Safari, Firefox and on phones it runs in preview mode (play, compose, perform through Web Audio). If something beyond MIDI is broken there, could you open an issue with the browser version? I'll fix it.
+## 6. "我的真机这里表现不一样"
 
-## 6. "My field behaves differently when …"
+- 感谢，这是最有用的反馈。
+- 问固件版本（对照的是 1.7.0 手册）。
+- 请开 issue 写步骤；修好后回到原评论说明 "fixed in <提交>"。
 
-> Thank you, this is exactly the feedback I need. Which firmware are you on? I checked against the 1.7.0 guide. I'll add it to the parity table; an issue with the steps helps me not lose it.
+## 7. "为什么用 React / 不用 WASM / 为什么 three.js？"
 
-修好后回到原评论回复"fixed in <commit>"。
+- 设备逻辑是纯 TypeScript，React 只做页面外壳。
+- 音频跑在 AudioWorklet 里，够快，暂时不需要 WASM。
+- three.js 只用于 3D 视图，SVG 设备不依赖它。
 
-## 7. "Why React / why not WASM / why three.js?"
+## 8. "自动作曲有什么用？"
 
-> The device logic is plain TypeScript, React is only the page shell. Audio runs in AudioWorklets, which were fast enough for everything here, so there was no need for WASM yet. three.js is only for the 3D view; the SVG device works without it.
+- 马上有一首完整的 4 轨歌可以摸索 tape 和 mixer。
+- 它是演出模式的素材来源。
+- 是带种子的确定性生成器，不是 AI 模型：同一个种子得到同一首歌。
 
-## 8. "What's the point of the auto-composer?" / 质疑作曲功能
+## 9. 有人在公开帖里报安全问题
 
-> Mostly two things: it gives you a full 4-track song to explore the tape and mixer with immediately, and it's the source for show mode, which choreographs the device to it. It's a seeded generator, not an AI model, so the same seed gives the same song.
+- 不在帖子里讨论细节；请对方按 `SECURITY.md` 私下报告（GitHub 的 Report a vulnerability）。
 
-## 9. 不友好的评论
+## 10. 不友好的评论
 
-只回应其中的事实部分；没有事实部分就不回。不争辩，不解释动机。
+- 只回应其中的事实部分；没有事实部分就不回。不争辩，不解释动机。

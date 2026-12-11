@@ -1,19 +1,6 @@
-# 10 · 长尾投稿（T+4 到 T+14）
+# 11 · 长尾投稿（发布后第 1 到 3 周）
 
 每个地方只投一次。都要求 Demo 已上线。
-
-## awesome-te（GitHub 列表）
-
-- **入口**：https://github.com/bnjreece/awesome-te ，对 README.md 提 PR，放在 "OP-1 / OP-1 field" → "Tools & software"
-- **规则核实（2026-12-11 读过 CONTRIBUTING.md）**：没有 star 数和项目年龄要求；必须 TE 专属、公开可访问、今天就能用；条目一句话、约 20 词以内、句号结尾、链接不带结尾斜杠；🟢 表示 12 个月内有更新
-- **PR 标题**：Add field laboratory
-- **条目**：
-
-```
-- 🟢 [field laboratory](https://github.com/iWeslie/field-laboratory) - Open-source browser OP-1 field rebuilt from the manual, with a Web MIDI bridge to the real unit, a song generator and a show mode.
-```
-
-- **PR 说明**：Adds field laboratory, an MIT-licensed browser re-implementation of the OP-1 field (no TE firmware or assets). It is TE-specific, public, usable today at https://iweslie.github.io/field-laboratory/, and updated this month. I'm the author.
 
 ## HelloGitHub（中文月刊）
 
@@ -25,7 +12,7 @@
 地址：https://github.com/iWeslie/field-laboratory
 类别：JavaScript / TypeScript
 一句话：在浏览器里复刻的 OP–1 field 合成器，能弹、能录 4 轨磁带、能自动作曲，还能用 Web MIDI 控制真机。
-为什么值得看：照着官方手册把 329 个操作逐条实现并公开对照表；React 19 + three.js + Web Audio，没有后端；代码结构清晰（一个 DeviceAction 贯穿输入、显示、音频和 MIDI），适合想学 Web Audio / Web MIDI 的人读。
+为什么值得看：照着官方手册把手册里浏览器能做到的 329 个操作逐条实现并公开对照表；React 19 + three.js + Web Audio，没有后端；代码结构清晰（一个 DeviceAction 贯穿输入、显示、音频和 MIDI），适合想学 Web Audio / Web MIDI 的人读。
 截图：https://raw.githubusercontent.com/iWeslie/field-laboratory/main/docs/media/screens/02-home-3d-zoom.png
 ```
 

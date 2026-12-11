@@ -8,7 +8,7 @@
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-1f1f1d.svg)](LICENSE)
 [![ci](https://github.com/iWeslie/field-laboratory/actions/workflows/ci.yml/badge.svg)](https://github.com/iWeslie/field-laboratory/actions/workflows/ci.yml)
-[![manual parity 329/329](https://img.shields.io/badge/manual%20parity-329%2F329-e55337.svg)](docs/parity.md)
+[![manual parity: 329 done, 0 missing](https://img.shields.io/badge/manual%20parity-329%20done%20%C2%B7%200%20missing-e55337.svg)](docs/parity.md)
 ![no backend](https://img.shields.io/badge/backend-none-4d6d8b.svg)
 
 <img src="docs/media/screens/01-home-3d-device.png" alt="field laboratory: the 3D OP–1 field on the home page" width="100%">
@@ -16,6 +16,8 @@
 <sub>An independent fan project — not affiliated with teenage engineering. React 19 · three.js · Web Audio · Web MIDI.</sub>
 
 </div>
+
+<sub>Status: early (v0.1), MIT. Any modern desktop browser plays it; connecting a real OP–1 field over Web MIDI needs Chrome or Edge on a computer. Local dev needs Node 22.</sub>
 
 **[▶ Play it in your browser](https://iweslie.github.io/field-laboratory/)** — no install, no OP–1 needed. Or run it locally:
 
@@ -29,7 +31,7 @@ npm install && npm run dev        # → http://localhost:5178 · no OP–1 neede
 ## Why it's interesting
 
 - **A whole instrument, rebuilt from the manual.** Every gesture in the official OP–1 field guide (fw 1.7.0) was
-  tracked row by row: **329 of 329** behaviours work — synth engines, 7 sequencers, 6 LFOs, 14 drum kits, a 4-track
+  tracked row by row: **all 329** that a browser can do work (23 hardware-only rows are marked n/a) — synth engines, 7 sequencers, 6 LFOs, 14 drum kits, a 4-track
   tape with lift / drop / split and undo, mixer, master, sampling, FM radio, vocoder, amp, tuner, MIDI ctrl mode.
 - **Two devices, one brain.** A pixel-crisp SVG device and a real-time three.js 3D device share one input layer and
   one dispatcher. Zoom, orbit, press keys, turn encoders — the screen is a live texture on the 3D body.

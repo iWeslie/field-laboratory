@@ -1,191 +1,271 @@
 # field laboratory 发布计划
 
-生成日期：2026-12-11 · 仓库：iWeslie/field-laboratory · 状态：未发布（仓库已公开，0 star；在线 Demo https://iweslie.github.io/field-laboratory/）
-
-> 假设：本次没有询问你的目标和受众，按默认处理：目标是"作品集 + 真实用户"，受众"中英两边"，"没有现成受众"。如果你在某个平台已有粉丝，把该平台提到首发第一位。
+生成日期：2026-12-11（按新版 oss-launch 重做）· 仓库：iWeslie/field-laboratory · 阶段：冷启动（已公开，0 star，在线 Demo https://iweslie.github.io/field-laboratory/）
 
 ## 1. 结论
 
-这是一个小众但有明确人群的视觉型网页应用：OP–1 field 用户和写 Web Audio 的开发者。原来最大的短板是没有在线 Demo（两个同类浏览器复刻都有，Show HN 规则也要求能直接试用），**现已上线：https://iweslie.github.io/field-laboratory/**。首发波是 **op-forums.com 的 OP–1 field 版块** 和 **Show HN**，第二天 **r/OP1**，然后是中文渠道。建议发布日 **2026-12-15（周二）**，你需要当晚 21:00 到次日 00:30（北京时间）在线。最大的风险是"又一个浏览器 OP–1"的观感（同版块 11 月已有 Omage-1），以及"是不是 AI 写的"这个问题，两者的回答都已预写。
+**缩小范围后可以发布。**
 
-- **一句话卖点（英文）**：A playable OP–1 field in the browser, rebuilt from the manual, that can also drive the real one over Web MIDI.
-  - 备选 1（技术向，HN / r/WebAudio）：An OP–1 field re-implemented in Web Audio and three.js, with every gesture in the manual tracked and tested.
-  - 备选 2（玩家向，Reddit / X）：Play an OP–1 field in any browser, and plug in yours to play along.
-- **一句话卖点（中文）**：在浏览器里复刻了一台能弹的 OP–1 field，还能用 Web MIDI 直接控制真机。
-- **数字或对比画面**：**329 / 329**：官方手册（固件 1.7.0）的 329 个操作全部实现。复现方法：看 [`docs/parity.md`](../docs/parity.md) 的对照表（每行写了手册页码和实现方式），`npm test` 跑 14 个测试文件。其中 15 行标了 _(inferred)_（手册没写清，按推断实现），帖子里如实写明。另一个可复现数字：运行时依赖 7 个（`package.json`）。
-- **项目类型**：T1 视觉应用（兼有 T3 的技术读者）· **受众**：两边 · **目标**：两者
-- **预期**：一周内**几十到一两百 star**（小众领域、没有现成受众、发布顺利时的常见区间）；如果 Show HN 上了首页，**几百到一千左右**；帖子没人看到时个位数，这是最常见的结果，不代表项目不行。依据：HN 上 TE 相关话题历来有分（"OP-1 field" 289 分、"TX-6" 434 分、2026-03 "PO-32 acoustic modem" 148 分），但 Show HN 方差极大；同类浏览器复刻 te-op1-field 目前 9 star，op1emu 61 star。
+field laboratory 是一个小众但人群明确的视觉型网页应用，主要面向 OP–1 field 机主，其次是写 Web Audio 的开发者。仓库本身已经就绪：冷启动、隐私扫描、说法核对都通过了。卡住的是账号：你在 Hacker News、Reddit、X 上都没有带发言历史的账号，而 HN 现在不让新账号发 Show HN，Reddit 的很多版块会过滤新账号。所以**发布周只做一个锚点和两个列表**：
+
+- **锚点**：op-forums.com 的 OP–1 field 版块
+- **放大**：awesome-te 和 awesome-webaudio 两个列表的 PR
+
+HN 和 Reddit 推到 3 到 6 周后，等账号有了发言历史再发；中文渠道作为跟进波。发布日不定死，等 op-forums 账号审批通过后选一个工作日晚上。最好赶在 **12-17 之前**：OP–1 field 这周在打折，会有一批新机主。
+
+最大的风险是 op-forums 对"AI 做的浏览器复刻"明显冷淡（详见第 4 节）。应对：在帖子里主动说明用了 AI 工具，重点讲对真机用户有用的地方：Web MIDI 控制真机、逐条对照手册、请真机用户帮忙核对推断的行为。
+
+- **一句话（英文）**：field laboratory is a browser re-implementation of the OP–1 field for owners and Web Audio tinkerers that also drives the real unit over Web MIDI.
+  - 候选 1（它做什么）：A playable OP–1 field in the browser, rebuilt from the manual, that can also drive the real one over Web MIDI。**推荐**：已用在 README 首屏和 About。
+  - 候选 2（它消除什么问题）：Learn and sketch on an OP–1 field from any computer, then play the result on your real one。偏新机主，适合打折周。
+  - 候选 3（它让你不再需要什么）：An OP–1 field you can poke at without the hardware, no firmware dump needed。和 op1emu 的差别最直接，但会引来"那声音呢"的追问。
+- **为什么不用 op1emu**：op1emu 跑原版 OP–1 的真实固件，比本项目更忠实，这一点要承认；但它需要你自己导出 NAND 镜像，而且是原版不是 field。本项目不需要任何固件，能控制真机 field，还能作曲和演出。
+- **能站得住的三个说法**：
+  1. 手册里浏览器能做到的 329 条行为全部实现，另有 23 条只有硬件能做，标为 n/a。出处：`docs/parity.md` 的统计表。
+  2. 有 14 个测试文件。复现：`npm test`。
+  3. 运行时依赖 7 个，没有后端，没有统计脚本。出处：`package.json` 的 `dependencies`；在 `src/` 里搜 analytics、gtag、sentry 都没有结果。
+- **项目类型**：T1 视觉应用（兼有 T3 的技术读者）· **采用者**：个人 · **目标**：长期积累真实用户
+- **预期**：基线是 0 star、0 访客。op-forums 上的同类帖子：Omage-1 有 230 次浏览，OP-1 Origin Emulator 有 2479 次浏览。同类仓库：te-op1-field 9 星，op1emu 61 星。所以发布周比较现实的区间是**几颗到几十颗 star、几百次访问**；没人看到也是常见结果，不代表项目不行。真正的目标是第 30 天时有回访的真机用户和第一个外部 issue。不承诺上榜。
+- **本计划的假设**：这些是你 2026-12-11 的回答：目标是长期积累，各平台都没有账号，发布当天时间很少，要做中文跟进波。没问"之前在哪发过"，因为仓库今天刚公开，答案是"哪里都没有"。
 
 ## 2. 只有你能做的事
 
-按先后顺序：
+按先后排序：
 
-- [x] **同意开启 GitHub Pages 并修改仓库 About**：2026-12-11 已同意并执行完毕
-- [ ] **上传分享预览图**（2 分钟）：仓库 Settings → General → Social preview → 上传 `launch/social-preview.png`（只能网页操作）
-- [ ] **填写帖子里的 [需你确认]**（20 分钟）：起因、个人经历、`replies.md` 第 1 条"是不是 AI 写的"的如实回答。这些只有你知道，我不替你编
-- [ ] **发布前给 3 到 5 个真实的人试用**（12-12 到 12-14，各 10 分钟）：最好有一两个有 OP–1 field 的朋友。只请他们试用和提意见，不请他们 star 或去任何平台点赞
-- [ ] **发布前一天拿真机过一遍连接流程**（20 分钟）：按 README 的 "Connect an OP–1 field" 走一遍，确认在线 Demo 上 MIDI 能连（截图里的 MIDI 端口是模拟的，真机这一步只有你能验证）
-- [ ] **发布前在 Reddit 上读 r/OP1、r/synthesizers、r/WebAudio 的规则**（10 分钟）：工具读不到 Reddit，规则未核实
-- [ ] **发布日按第 5 节顺序发帖并守帖**（12-15 21:00 到 00:30 北京时间，约 3.5 小时）
-- [ ] **T+1 到 T+3 发跟进波**（每天约 1 小时）
-- [ ] **小红书竖版图组**（30 分钟）：按 `launch/demo-script.md` 的表把横图放进 3:4 画布加大字
+- [ ] **同意开启私密漏洞报告**（1 分钟）：回复"同意"，我执行第 3 节里的那条命令。这是最后一个仓库侧的阻断项
+- [ ] **注册 op-forums.com 账号**（5 分钟，审批要等，时间未知）：站点开启了人工审批，所以最先做。审批通过后，先在别人的帖子里留两三条真实的评论
+- [ ] **在仓库 Settings → General → Social preview 上传 `launch/social-preview.png`**（2 分钟）：只能在网页上操作
+- [ ] **拿真机过一遍在线 Demo 的 MIDI 连接**（20 分钟）：按 README 的 "Connect an OP–1 field" 走一遍。截图里的 MIDI 端口是模拟的，这一步只有你能验证
+- [ ] **把 `posts/01-op-forums.md` 改成你自己的口吻**（30 分钟）：至少填好两处 [需你确认]，一处是起因，一处是如实说明你怎么用了 AI 工具
+- [ ] **选发布日并告诉我**（1 分钟）：审批通过后的一个工作日，北京时间 21:00 发，之后在线 2 小时
+- [ ] **发布日**：发锚点帖，守 2 小时（见第 5 节）
+- [ ] **发布后一两天**：提 awesome-te 和 awesome-webaudio 的 PR（各 10 分钟；PR 说明用你自己的话改一遍）
+- [ ] **发布后 3 到 7 天**：中文跟进波，小红书和即刻（共约 1 小时；小红书要打开 AI 内容标注）
+- [ ] **从今天起**：用 HN 和 Reddit 账号正常参与讨论。3 到 6 周后，按 `posts/07-hn-materials.md` 自己写 Show HN，按 `posts/04` 到 `06` 发 Reddit
 
-## 3. 审计结果
+## 3. 就绪关卡
 
-对照总清单 A 到 D。已合格的合并在最后一行。
+### 阻断项
 
-| 编号  | 检查项                                                                                   | 状态             | 说明                                                                                                                                                                                                                                                            |
-| ----- | ---------------------------------------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D1/D3 | 在线体验                                                                                 | 已修复           | 在线 Demo 已上线：https://iweslie.github.io/field-laboratory/。首页、子页面直链（`/compose`、`/fx/cwo`）和 10 个效果器的 AudioWorklet 都已在浏览器里验证加载。子页面直链返回 HTTP 404 但页面正常显示（GitHub Pages 单页应用的常见做法），所以帖子里只贴首页链接 |
-| B2    | About 描述                                                                               | 已修复           | 改为 "A playable OP-1 field synth in your browser: …"（普通连字符，加了 "synth"）                                                                                                                                                                               |
-| B3    | Topics                                                                                   | 已修复           | 14 个：去掉 `music`、`vite`，加 `webaudio`、`midi`、`audioworklet`、`sequencer`                                                                                                                                                                                 |
-| B4    | 主页链接                                                                                 | 已修复           | 主页填了 https://iweslie.github.io/field-laboratory/                                                                                                                                                                                                            |
-| B5    | Social preview                                                                           | 已做好，待你上传 | `launch/social-preview.png`，1280×640，用的是我们自己的 3D 渲染，右上角写了"与 TE 无关"                                                                                                                                                                         |
-| B6    | Release                                                                                  | 已修复           | 已发 v0.1.0 Release，说明取自 CHANGELOG 0.1.0 一节                                                                                                                                                                                                              |
-| C1    | README 首屏                                                                              | 已修复           | 徽章从 7 个减到 4 个（加了真实的 CI 状态）；首屏加了"在浏览器里直接玩"链接、两行安装命令和"与 TE 无关"声明                                                                                                                                                      |
-| C4    | 为什么不用现成的                                                                         | 已修复           | 新增 "How it compares / 和同类项目的区别"：如实介绍 op1emu、te-op1-field，说明本项目的不同                                                                                                                                                                      |
-| C6    | 诚实的边界                                                                               | 已修复           | 新增 "Status and limits / 现状和限制"：v0.1、对照 1.7.0 手册（真机最新固件据论坛为 1.7.6，未核实）、不是模拟器、MIDI 只支持电脑 Chrome / Edge                                                                                                                   |
-| A5    | 贡献入口                                                                                 | 已修复           | 新增 issue 模板（bug、功能请求），bug 模板带"浏览器 / 是否连真机 / 手册条目"                                                                                                                                                                                    |
-| A2    | 敏感信息                                                                                 | 合格             | 扫描了当前文件和历史（唯一的提交）：没有密钥、gmail、本机路径。提交邮箱是 GitHub noreply。                                                                                                                                                                      |
-| A3    | 能从零跑起来                                                                             | 合格             | 2026-12-11 新克隆 → `npm ci` → `npm run build` → `npm test`（14 个文件）全部通过                                                                                                                                                                                |
-| 其余  | A1 许可证 MIT、A4 整洁、A6 作者信息、B1 仓库名、C2 截图 25 张、C3 安装、C5 双语、C7 结尾 | 合格             | 仓库名已定为 field-laboratory，不改                                                                                                                                                                                                                             |
+| 编号 | 检查项                         | 状态                 | 证据                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---- | ------------------------------ | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1   | 名称没有冲突                   | 通过，有一点待你确认 | 2026-12-11 `gh search repos "field laboratory"`：只有一个同名的空仓库（jeffunglesbee-create/field-laboratory，0 星，无描述）。"field" 也是 TE 产品线用的词，README、预览图和每个帖子都写了"与 TE 无关"。这不是法律意见                                                                                                                                                                        |
+| A2   | 许可证                         | 通过                 | 根目录 `LICENSE` 是 MIT；`gh repo view` 识别为 `mit`；运行时依赖都是宽松许可（MIT、Apache-2.0、OFL-1.1）                                                                                                                                                                                                                                                                                      |
+| A3   | 历史和文件里没有不该公开的东西 | 通过                 | `preflight_scan.py . --history`：0 high，1 medium（缺 SECURITY.md，已补）。公开分支 `origin/main` 只有一个身份：`Weslie Chen <…noreply.github.com>`。扫描列出的 gmail 身份只在本地备份分支 `backup/full-history` 里，**这个分支永远不推送**。25 张截图此前逐张看过，没有路径、通知和账号信息                                                                                                  |
+| A4   | 安装命令在干净环境里能跑       | 通过（agent 代跑）   | 2026-12-11 新目录 + 全新克隆 + 临时 HOME + 空 npm 缓存，只照 README 做：`npm install` 成功，`npm run build` 成功，`npm test` 显示 "✓ 14 test files passed"，`npm run dev` 返回 HTTP 200。环境是 macOS、Node 25.1；CI 在 ubuntu-latest 上用 Node 22（`.nvmrc`）跑同样的检查。Windows 未验证                                                                                                    |
+| A5   | 第一次成功                     | 通过                 | 在线 Demo 不用安装，打开就能弹                                                                                                                                                                                                                                                                                                                                                                |
+| A6   | 十秒读懂                       | 通过                 | README 第 3 行是项目名，第 5 行一句话说清它是什么；冷读测试见下方                                                                                                                                                                                                                                                                                                                             |
+| A7   | 已发布到该去的地方             | 通过                 | v0.1.0 Release 已发；GitHub Pages 已部署；不需要包管理器                                                                                                                                                                                                                                                                                                                                      |
+| A8   | 每个说法都站得住               | 通过（已修正 1 处）  | 原来写的 "329 of 329"、徽章 "329/329" 会被理解成手册全部操作，实际手册共 352 条，其中 23 条浏览器做不到。README（中英）、徽章、8 份帖子和预览图都改成了"浏览器能做到的 329 条全部实现，另有 23 条只有硬件能做"。其余说法逐条核对过来源：7 个运行时依赖、14 个测试文件、10 种风格（`src/music/styles.ts`）、7 种 sequencer（`src/device/seq/`）、没有统计脚本、15 条推断行（`docs/parity.md`） |
+| A9   | 安全联系方式                   | **未通过，等你确认** | 已新增 `SECURITY.md`，指向 GitHub 的私密漏洞报告；但仓库的这个功能还没开（`gh api …/private-vulnerability-reporting` 返回 `{"enabled":false}`）。开启命令在下面                                                                                                                                                                                                                               |
+| A10  | 沟通渠道                       | 通过                 | Issues 已开启；`CONTRIBUTING.md` 有提问题和跑测试的说明，新增了指向 SECURITY.md 的一节；bug 和功能请求的 issue 模板此前已有                                                                                                                                                                                                                                                                   |
+| A11  | 发布日有人在                   | **待你确认**         | 你说发布当天时间很少，所以计划按"在线 2 小时"设计：只发一个锚点，不同时开多个帖子                                                                                                                                                                                                                                                                                                             |
 
-**我已经直接改好的**：
+**无法证实的说法**：0 条（"329 / 329" 已降级成上面的精确说法）。
 
-- `README.md`、`README.zh-CN.md`：首屏、对比一节、现状和限制一节、徽章精简
-- `src/App.tsx`、`vite.config.ts`、`.github/workflows/pages.yml`：GitHub Pages 支持（本地开发不受影响）
-- `.github/ISSUE_TEMPLATE/`：bug 和功能请求模板
-- `launch/`：本计划、10 份帖子草稿、预写回复、图组顺序、分享预览图及其源文件
-- `CHANGELOG.md`：记录以上改动
+### README
 
-**你同意后已执行的**（2026-12-11，对公开仓库的修改）：
+- **阻断检查**：C1 到 C5 全部通过。C1 前两行是项目名和一句话；C2 冷启动通过；C3 同 A8；C4 "Status and limits" 一节写明 v0.1 早期；C5 许可证徽章链到 LICENSE，"License" 一节点名 MIT。
+- **计分检查**：15/16。
+  - C6 差异化 2：点名 op1emu 和 te-op1-field，并承认 op1emu 更忠实
+  - C7 首屏有可复制的命令 2
+  - C8 用法示例 1：有在线 Demo 和截图，但没有一段展示输出的命令
+  - C9 顺序 2
+  - C10 徽章 2：4 个
+  - C11 图片替代文字 2
+  - C12 链接 2：只在 GitHub 上展示，相对链接可用
+  - C13 长内容外移 2
+- **冷读测试：2026-12-11 让一个没有仓库上下文的新会话只读 README 前 80 行、限时一分钟，回答五个问题：1、2、4 答对；3（平台）和 5（状态）只答对一半，因为首屏没写浏览器要求和项目状态。已在首屏 Demo 链接上方补了一行：状态 v0.1、MIT、哪些浏览器能连真机、需要 Node 22。补完后尚未重测。
+
+### 我已经直接改好的
+
+本轮（2026-12-11，按新版技能）：
+
+- `SECURITY.md`：新增
+- `.github/pull_request_template.md`：新增
+- `CONTRIBUTING.md`：新增"Security"一节
+- `README.md`、`README.zh-CN.md`：parity 说法和徽章改成精确版本
+- `launch/social-preview.png`：说法同步修正后重新渲染
+- `launch/posts/`：按新的渠道顺序重排
+  - `01-op-forums.md` 改成锚点：加入核实过的规则、新账号只能放 1 张图、AI 风险和对策、[需你确认] 的 AI 说明
+  - 新增 `03-awesome-webaudio.md`
+  - Show HN 草稿改成**材料包** `07-hn-materials.md`（HN 禁止生成的文字）
+  - V2EX 草稿改成**材料包** `10-v2ex-materials.md`（V2EX 禁止 AI 生成的内容）
+  - Reddit 三篇和中文两篇改成跟进波，写明账号前提
+  - 删掉 X 的帖子：你在 X 上没有受众，第 3 节的规则是"没有受众就删"
+- `launch/posts/replies.md`：改成只写要点
+- `launch/metrics/metrics.jsonl`：存了基线
+
+上一轮已完成（2026-12-11）：
+
+- README 首屏、对比一节、现状和限制一节
+- GitHub Pages 部署
+- issue 模板
+- 分享预览图
+- 在你同意后执行的对外动作：开启 Pages、修改 About 描述 / 主页 / 14 个 topics、发 v0.1.0 Release、去掉个人博客仓库上已失效的 weslie.me 域名
+
+### 等你确认后我再执行的
 
 ```bash
-# 1. 开启 GitHub Pages（来源：GitHub Actions），并触发第一次部署
-gh api -X POST repos/iWeslie/field-laboratory/pages -f build_type=workflow
-gh workflow run pages.yml -R iWeslie/field-laboratory
-
-# 2. About：描述、主页、topics
-gh repo edit iWeslie/field-laboratory \
-  --description "A playable OP-1 field synth in your browser: auto-composer, live show mode and a Web MIDI bridge to the real device. React, three.js, Web Audio." \
-  --homepage "https://iweslie.github.io/field-laboratory/"
-gh repo edit iWeslie/field-laboratory --remove-topic music,vite --add-topic webaudio,midi,audioworklet,sequencer
-
-# 3. 发 v0.1.0 Release，说明取自 CHANGELOG
-gh release create v0.1.0 -R iWeslie/field-laboratory --title "v0.1.0" --notes-file <CHANGELOG 0.1.0 一节>
-
-# 4.（执行时发现、你另行同意）去掉个人博客仓库 iWeslie.github.io 上已失效的自定义域名 weslie.me，
-#    否则所有项目页都会跳到打不开的 weslie.me。改回：在该仓库 Settings → Pages 重新填域名
-echo '{"cname": null}' | gh api -X PUT repos/iWeslie/iWeslie.github.io/pages --input -
+# 开启私密漏洞报告，让 SECURITY.md 里的 "Report a vulnerability" 能用（对公开仓库的设置修改）
+gh api -X PUT repos/iWeslie/field-laboratory/private-vulnerability-reporting
 ```
 
-## 4. 推广路线
+### 选做的加分项
 
-顺序的理由：受众最精准、规则最明确的 op-forums 先发，拿到有真机的人的反馈；同一晚发 Show HN，因为 HN 是唯一可能带来大量开发者流量的地方，且美西早上是它的高峰；r/OP1 与 op-forums 受众重叠，隔一天并重写；中文渠道放第二、三天；长尾在一周后。首发控制在两个渠道，保证你守得住。
+- **选了**：
+  - B1 描述、topics、预览图：已完成，等你上传预览图
+  - B2 在线体验：Pages 上的 Demo
+  - B3 对比一节：已完成
+  - B5 贡献入口：issue 和 PR 模板
+- **删掉了**：
+  - B4 给 AI agent 的配套文件：这是一个应用，不是被 agent 调用的工具
+  - B6 给公司的信任信息：采用者是个人
+  - B7 基准：帖子里没有性能说法
+  - B9 置顶到个人主页：可以做，但不影响发布
+  - B8 长文：这类项目"长期积累"时有价值，但你时间很少，先删；第二波如果有精力再加
 
-打分：受众 0–3 · 素材 0–3 · 规则 0–2 · 成本 0–2。
+## 4. 渠道
 
-| 顺位 | 渠道                                                   | 波次        | 受众 | 素材 | 规则 | 成本 | 总分 | 理由                                                                                                                                                      | 规则是否已核实                             |
-| ---- | ------------------------------------------------------ | ----------- | ---- | ---- | ---- | ---- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| 1    | op-forums.com · OP–1 field 版块                        | 首发        | 3    | 3    | 2    | 2    | 10   | 正是目标用户；近期同类帖有人看："OP-1 Origin Emulator"（11-26）2477 次浏览，Omage-1（11-16）228 次浏览 6 回复，"OPUS" 改装套件 6066 次浏览                | 是（guidelines 页：不禁自荐，禁交叉发帖）  |
-| 2    | Show HN                                                | 首发        | 2    | 2    | 2    | 2    | 8    | TE 话题在 HN 历来有分（OP-1 field 289、TX-6 434、PO-32 modem 148）；"WebMIDI sequencer for hardware synths" Show HN 43 分。素材 2 分是因为必须有在线 Demo | 是（showhn.html）                          |
-| 3    | Reddit r/OP1                                           | 首发（T+1） | 3    | 3    | 1    | 2    | 9    | 受众精准，图片帖合适；规则读不到，按 1 分计                                                                                                               | **否**                                     |
-| 4    | X 图片串                                               | 跟进        | 1    | 2    | 2    | 2    | 7    | 没有现成粉丝；作用是给别人一个可转发的东西                                                                                                                | 是（无特殊限制）                           |
-| 5    | Reddit r/synthesizers                                  | 跟进        | 2    | 2    | 1    | 2    | 7    | 合成器玩家多，但不一定有 OP–1                                                                                                                             | **否**                                     |
-| 6    | Reddit r/WebAudio / r/webdev Showoff Saturday          | 跟进        | 2    | 2    | 1    | 2    | 7    | 技术角度；r/webdev 只在周六允许展示（未核实）                                                                                                             | **否**                                     |
-| 7    | V2EX 分享创造                                          | 跟进        | 1    | 2    | 2    | 2    | 7    | 中文开发者；但节点里普通开源工具帖常零回复                                                                                                                | 部分（节点存在、用于作品展示；总规则未读） |
-| 8    | 即刻                                                   | 跟进        | 1    | 2    | 2    | 2    | 7    | 独立开发氛围，讲过程比讲功能好                                                                                                                            | **否**（圈子需你在 App 内确认）            |
-| 9    | 小红书                                                 | 跟进        | 2    | 2    | 1    | 1    | 6    | TE 设备在小红书有设计爱好者受众（未核实）；需要做竖版图，站外链接受限                                                                                     | **否**                                     |
-| 10   | awesome-te、HelloGitHub、阮一峰周刊、JavaScript Weekly | 长尾        | 2    | 1    | 2    | 2    | 7    | awesome-te 已核实无 star 门槛，OP-1 节有 "Tools & software" 且已收录多个浏览器工具                                                                        | awesome-te 是；其余否                      |
+**锚点：op-forums.com 的 OP–1 field 版块。**
 
-**不建议的渠道**：
+- 这里的人正是目标用户，而且是唯一一个你现在就能用新账号发帖的英文社区：它要求管理员审批，但没有发言历史的要求。证据：Omage-1 的作者以新用户身份在这里开过帖。
+- 同版块近况（2026-12-11 读过）：
+  - Omage-1（2026-11-16，AI 照手册做的浏览器复刻）：7 帖、230 次浏览，有人问"做这个有什么意义"，今天还有两条嘲讽 vibe coding 的回复。
+  - OP-1 Origin Emulator（2026-04，作者公开说用了 vibe coding）：15 帖、2479 次浏览，反响偏正面。
+  - 差别在于是否给了真机用户实际用处。所以锚点帖要讲真机连接和"请帮我核对"，而不是讲功能清单。
 
-- **Product Hunt**：面向买产品的普通用户，一个需要特定硬件才能发挥全部功能的爱好者项目在那里没有受众；而且产品名里的商标容易被误读成官方产品。
-- **在 TE 官方渠道或给 TE 员工发私信**：与对方没有直接关系，像蹭品牌，也可能引来不必要的商标关注。
-- **同一天在多个 Reddit 版块发同一篇**：会被当成刷屏，且 op-forums 明确禁止交叉发帖。
-- **视频平台（YouTube、B 站）**：你已决定不做视频。
+评分：受众、素材 0 到 3 分；规则、成本 0 到 2 分。
 
-**热点关联**：无可诚实关联的强事件。查过：TE 12-02 发布了 EP/BC-1 CD 播放器、12-08 发布 K.O.–PEDAL 固件更新，都与 OP–1 field 无关；一篇报道称 12-10 到 12-17 有 OP–1 field 七五折促销，但 TE 官网的特价页（12-11 读取）上没有 OP–1 field，不采用；论坛称 12-07 发布了 OP–1 field 固件 1.7.6（未在官网核实），这对我们是一条限制（只对照了 1.7.0），不是卖点。圣诞前后会有人收到 OP–1 field 当礼物，op-forums 可能更活跃，这是把发布日放在 12 月中旬而不是拖到 1 月的一个理由。
+| 顺位 | 渠道                      | 作用                  | 受众 | 素材 | 规则和账号 | 成本 | 总分 | 理由                                                                                     | 规则核实日期                  |
+| ---- | ------------------------- | --------------------- | ---- | ---- | ---------- | ---- | ---- | ---------------------------------------------------------------------------------------- | ----------------------------- |
+| 1    | op-forums OP–1 field 版块 | 锚点                  | 3    | 3    | 1          | 2    | 9    | 正是机主；同版块有两个浏览器 / 模拟器类帖子，一冷一热                                    | 2026-12-11                    |
+| 2    | awesome-te 列表 PR        | 放大（发布周）        | 3    | 2    | 2          | 2    | 9    | 列表 65 星、10 月还在更新，OP–1 field 小节没有浏览器复刻类条目；用现有 GitHub 账号就能提 | 2026-12-11                    |
+| 3    | awesome-webaudio 列表 PR  | 放大（发布周）        | 2    | 2    | 2          | 2    | 8    | 1420 星，有 Apps 分类，11-30 还合并过新条目，没有 star 要求                              | 2026-12-11                    |
+| 4    | r/OP1                     | 第二波（3 到 6 周后） | 3    | 3    | 0          | 1    | 7    | 受众完全对口，但你没有 Reddit 账号历史                                                   | 未核实（Reddit 拒绝自动读取） |
+| 5    | 小红书                    | 中文跟进波            | 2    | 3    | 1          | 1    | 7    | 视觉型项目适合图文；要求标注 AI 内容                                                     | 部分核实（二手报道）          |
+| 6    | 即刻                      | 中文跟进波            | 1    | 2    | 1          | 2    | 6    | 讲过程受欢迎，草稿已有                                                                   | 未核实                        |
+| 7    | Show HN                   | 第二波（3 到 6 周后） | 2    | 3    | 0          | 0    | 5    | HN 上 TE 话题历来有分，但新账号会被 showlim 页挡住，文字必须你自己写                     | 2026-12-11                    |
+| 8    | r/synthesizers            | 第二波                | 2    | 2    | 0          | 1    | 5    | 据说有每周自我推广帖（二手）                                                             | 未核实                        |
+| 9    | r/WebAudio                | 第二波                | 2    | 2    | 0          | 1    | 5    | 技术读者                                                                                 | 未核实                        |
+| 10   | V2EX 分享创造             | 中文跟进波            | 2    | 2    | 1          | 0    | 5    | 禁止 AI 生成的内容，要你自己写；新账号可能需要邀请码                                     | 2026-12-11                    |
 
-## 5. 发布清单
+- **删掉的渠道**：
+  - X：你在 X 上没有受众，从零开始的账号发演示帖等于没发
+  - Product Hunt：受众是产品和创业者，不是机主，而且也要账号
+  - awesome-music：要求项目"被广泛使用、稳定"，新项目不满足
+  - awesome-midi、awesome-synthesizers：没找到活跃的列表
+- **账号情况**：
+  - HN、Reddit、op-forums、X 都没有账号。
+  - op-forums 现在就注册（要审批）。
+  - HN 和 Reddit 现在注册并正常参与 3 到 6 周：在相关讨论里留真实的评论，只有项目正好能回答问题时才提，并说明是自己做的。
+  - V2EX 用 Google 注册要邀请码，用 GitHub 注册是否需要**未核实**。
+- **热点关联**：
+  - OP–1 field 在 12-10 到 12-17 打折（gearnews 报道，只提到 Thomann；TE 官方店是否参加**未核实**），会有新机主，"买之前先在浏览器里摸一遍"是诚实的关联。
+  - 12-09 一个非官方的 OP–1 field 自定义固件 open-field 公开（Synthtopia 报道），说明社区这周对"非官方的 field 项目"有关注。
+  - 12-01 发布的固件 1.7.6 新增了 MIDI CC 106（按住录音）和 CC 107（切换磁带录音）。本项目对照的是 1.7.0，还没支持，帖子里如实写。如果你想用它做由头，可以先加上这两个 CC 再发，但这是新开发工作，要另外决定。
+  - Web Audio / Web MIDI 方面：无。
+- **列表和目录**：
+  - awesome-te：发布后一两天就可以提 PR，没有年龄和 star 要求
+  - awesome-webaudio：同上，一次 PR 只加一项
+  - HelloGitHub、阮一峰周刊、JavaScript Weekly、Elektronauts / lines：投稿入口都**未核实**，放在 `posts/11-long-tail.md`，发布后第 1 到 3 周再投
 
-`P0` 必做，`P1` 应做，`P2` 可选。括号里是执行者。
+## 5. 发布日流程
 
-### 发布前（12-11 到 12-14）
+发布日：**待定**，op-forums 账号审批通过后的一个工作日，最好在 12-17 之前。T = 北京时间 21:00（= 欧洲中部 14:00、美东 08:00）。你需要在线：21:00 到 23:00。
 
-- [x] `P0` 开启 GitHub Pages 并部署（你同意 → agent 执行）— Show HN 和 awesome-te 都要求能直接试用；完成标准：`https://iweslie.github.io/field-laboratory/` 能打开，直接访问 `/field-laboratory/compose` 这样的子页面也能打开，效果器（AudioWorklet）能出声
-- [x] `P0` Demo 链接写进 README 首屏、About 主页和全部帖子（agent）— 首屏要有"点一下就能玩"
-- [x] `P0` 修改 About 描述和 topics（你同意 → agent）— 见第 3 节命令；完成标准：仓库页显示新描述和 14 个 topics
-- [ ] `P1` 上传分享预览图（你）— 链接贴到任何地方时显示的就是它；完成标准：把仓库链接贴到聊天软件里能看到这张图
-- [ ] `P0` 填写帖子里所有 [需你确认]（你）— 起因和"是否 AI 写的"必须是你的真话；完成标准：`grep -r "需你确认" launch/posts` 无结果
-- [ ] `P1` 3 到 5 个真实用户试用（你）— 提前发现"打不开、看不懂"；完成标准：至少 3 条具体反馈，处理完
-- [ ] `P0` 用真机验证在线 Demo 的 MIDI 连接（你）— 截图里的端口是模拟的；完成标准：在线 Demo 上点 connect，真机能收到音符和时钟
-- [x] `P1` 打 v0.1.0 Release（你同意 → agent）— 有 Release 才显得"可以用了"；完成标准：Release 页有说明
-- [ ] `P0` 读 r/OP1、r/synthesizers、r/WebAudio 的规则（你）— 工具读不到；完成标准：每个版块要不要 flair、能不能自荐都清楚，不允许的从计划里划掉
+| 时间          | 做什么                                                                                                           | 谁         | 材料                    |
+| ------------- | ---------------------------------------------------------------------------------------------------------------- | ---------- | ----------------------- |
+| T-24h         | 干净环境重跑安装；核对所有草稿里的链接；跑 `repo_metrics.py` 存快照；冻结 main，发布期间不做重构                 | agent      | `launch/metrics/`       |
+| T-24h         | 确认帖子已改成你自己的话，[需你确认] 都填了                                                                      | 你         | `posts/01-op-forums.md` |
+| T             | 发锚点帖                                                                                                         | 你         | `posts/01-op-forums.md` |
+| T 到 T+2h     | 守帖：先回答技术问题和"我的真机这里不一样"，再回答对比和批评。我负责修评论里报出的问题、看 Demo 是否正常、跑数据 | 你 / agent | `posts/replies.md`      |
+| T+2h 之后     | 每隔几小时回看一次；新回复都回在同一个帖子里，不另开帖                                                           | 你         |                         |
+| T+1 到 T+2 天 | 提 awesome-te 和 awesome-webaudio 的 PR                                                                          | 你         | `posts/02`、`posts/03`  |
+| T+3 到 T+7 天 | 中文跟进波：即刻、小红书；V2EX 要你自己写                                                                        | 你         | `posts/08` 到 `10`      |
+| T+3 到 6 周   | 账号有了发言历史后：r/OP1，然后 Show HN（你自己写），然后 r/synthesizers 和 r/WebAudio，错开发                   | 你         | `posts/04` 到 `07`      |
 
-### 发布日（T = 2026-12-15 周二，北京时间）
+**发现问题时砍什么**：
 
-- [ ] `P0` 21:00 发 op-forums：草稿见 `posts/01-op-forums.md`
-- [ ] `P0` 22:30 发 Show HN：草稿见 `posts/02-show-hn.md`，发完立刻自己发第一条评论
-- [ ] `P0` 22:30 到 00:30 守 HN 和 op-forums，回复草稿见 `posts/replies.md`；没有超过一小时未回的提问
-- [ ] `P1` 评论里报的 bug 当天修掉并回复"已修复"（agent 修，你回复）
+- Demo 打不开或 MIDI 连不上时，先停发所有跟进帖，修好再发。
+- 只能守 1 小时时，跟进波整体顺延，不要同一天发两个地方。
 
-### 发布后三天（T+1 到 T+3）
+**有人报告安全问题时**：不在公开帖里讨论细节，请对方按 `SECURITY.md` 私下报告，然后开私密通告。
 
-- [ ] `P0` 12-16 22:00 发 r/OP1：`posts/03-reddit-op1.md`
-- [ ] `P1` 12-16 23:00 发 X 图片串：`posts/04-x.md`
-- [ ] `P1` 12-17 12:00 发 V2EX：`posts/07-v2ex.md`
-- [ ] `P1` 12-17 20:30 发即刻：`posts/08-jike.md`
-- [ ] `P1` 12-17 22:00 发 r/synthesizers：`posts/05-reddit-synthesizers.md`
-- [ ] `P1` 12-18 20:00 发小红书：`posts/09-xiaohongshu.md`
-- [ ] `P2` 12-18 或 12-19 发 r/WebAudio / r/webdev：`posts/06-reddit-webaudio.md`
-- [ ] `P1` 每天记录 star 数和流量来源（agent）：`gh api repos/iWeslie/field-laboratory/traffic/popular/referrers`，数据只保留 14 天，记进第 8 节
-- [ ] `P1` 新 issue 24 小时内回复（你，agent 可起草）
+## 6. 发布前清单
 
-### 长尾（T+4 到 T+14）
+`必做` 是阻断项和发布必需的动作，`应做` 是选中的加分项。
 
-- [ ] `P1` 提 awesome-te PR：`posts/10-long-tail.md`
-- [ ] `P1` 投 HelloGitHub、阮一峰周刊：`posts/10-long-tail.md`
-- [ ] `P2` 投 JavaScript Weekly / Frontend Focus：`posts/10-long-tail.md`
-- [ ] `P2` 把真机验证过的 _(inferred)_ 行更新进 `docs/parity.md`，作为二次发布的素材（agent，需要你提供真机结果）
-- [ ] `P1` 12-29 复盘（agent）：更新第 8 节，决定是否换角度重发
+- [ ] `必做` 开启私密漏洞报告（agent，等你同意）— 没有它，SECURITY.md 指向的入口不能用；完成标准：`gh api repos/iWeslie/field-laboratory/private-vulnerability-reporting` 返回 `{"enabled":true}`
+- [ ] `必做` op-forums 账号审批通过（你）— 没有账号就没有锚点；完成标准：能在 OP–1 field 版块看到"新建话题"按钮
+- [ ] `必做` 定发布日（你）— A11；完成标准：本文件第 5 节写上具体日期
+- [ ] `必做` 锚点帖改成你自己的口吻，填好 AI 说明（你）— op-forums 对 AI 复刻有敌意，藏起来被翻出来更糟；完成标准：帖子里没有 [需你确认]
+- [ ] `必做` 真机过一遍在线 Demo 的 MIDI（你）— README 和帖子都说能控制真机，而截图里的端口是模拟的；完成标准：在 https://iweslie.github.io/field-laboratory/ 上按一个键，真机发声
+- [ ] `必做` T-24h 重跑冷启动、核对链接、存快照（agent）— 发布前最后一次确认；完成标准：install / build / test / dev 都通过，所有链接返回 200，metrics.jsonl 多一行
+- [ ] `应做` 上传分享预览图（你）— 链接预览带图，点击率更高；完成标准：在任意聊天软件里贴仓库链接，能看到预览图
+- [x] `应做` 在线 Demo、About、topics、Release、对比一节、issue 和 PR 模板（agent）— 已完成
 
-## 6. 帖子草稿索引
+## 7. 帖子材料索引
 
-| 顺位 | 渠道                  | 文件                              | 语言 | 发布前还缺什么                |
-| ---- | --------------------- | --------------------------------- | ---- | ----------------------------- |
-| 1    | op-forums.com         | `posts/01-op-forums.md`           | 英文 | Demo 链接                     |
-| 2    | Show HN               | `posts/02-show-hn.md`             | 英文 | Demo 链接；起因一句           |
-| 3    | r/OP1                 | `posts/03-reddit-op1.md`          | 英文 | Demo 链接；读版块规则         |
-| 4    | X                     | `posts/04-x.md`                   | 英文 | Demo 链接；起因一句           |
-| 5    | r/synthesizers        | `posts/05-reddit-synthesizers.md` | 英文 | Demo 链接；读版块规则         |
-| 6    | r/WebAudio / r/webdev | `posts/06-reddit-webaudio.md`     | 英文 | Demo 链接；确认结尾的问题属实 |
-| 7    | V2EX                  | `posts/07-v2ex.md`                | 中文 | Demo 链接；起因一句           |
-| 8    | 即刻                  | `posts/08-jike.md`                | 中文 | Demo 链接；个人经历和发现     |
-| 9    | 小红书                | `posts/09-xiaohongshu.md`         | 中文 | 竖版图组；个人经历            |
-| 10   | 长尾投稿              | `posts/10-long-tail.md`           | 中英 | Demo 链接；部分投稿入口需核实 |
-| —    | 预写回复              | `posts/replies.md`                | 英文 | 第 1 条需你如实填写           |
+| 顺位 | 渠道             | 文件                              | 类型                                       | 发布前还缺什么                       |
+| ---- | ---------------- | --------------------------------- | ------------------------------------------ | ------------------------------------ |
+| 1    | op-forums        | `posts/01-op-forums.md`           | 草稿（请改成你自己的话）                   | 账号审批；起因和 AI 说明             |
+| 2    | awesome-te       | `posts/02-awesome-te.md`          | 条目 + PR 说明草稿                         | 无                                   |
+| 3    | awesome-webaudio | `posts/03-awesome-webaudio.md`    | 条目 + PR 说明要点                         | 无                                   |
+| 4    | r/OP1            | `posts/04-reddit-op1.md`          | 草稿（版块若禁止 AI 内容，就只当事实清单） | 账号历史；版块规则                   |
+| 5    | r/synthesizers   | `posts/05-reddit-synthesizers.md` | 同上                                       | 同上                                 |
+| 6    | r/WebAudio       | `posts/06-reddit-webaudio.md`     | 同上                                       | 同上                                 |
+| 7    | Show HN          | `posts/07-hn-materials.md`        | 材料包（由你撰写）                         | 账号历史；你自己写的标题和正文       |
+| 8    | 小红书           | `posts/08-xiaohongshu.md`         | 草稿（发布时标注 AI 内容）                 | 竖版图组（见 `demo-script.md`）      |
+| 9    | 即刻             | `posts/09-jike.md`                | 草稿（请改成你自己的话）                   | 起因                                 |
+| 10   | V2EX             | `posts/10-v2ex-materials.md`      | 材料包（由你撰写）                         | 账号（可能要邀请码）；你自己写的正文 |
+| 11   | 周刊和社区       | `posts/11-long-tail.md`           | 短稿                                       | 投稿入口未核实                       |
+| -    | 所有渠道         | `posts/replies.md`                | 回复要点                                   | "是不是 AI 写的"一条要你按事实填     |
 
-## 7. 红线自查
+## 8. 度量
 
-- [x] 没有买 star、互刷、马甲、拉票的安排（试用邀请只请人提意见，不请人 star 或点赞）
-- [x] 帖子里的每个数字都能复现（329/329 和 15 行 inferred 见 `docs/parity.md`；14 个测试文件见 `npm test`；7 个运行时依赖见 `package.json`）
-- [x] 帖子如实说明了项目状态和限制（不是模拟器、声音不完全相同、只对照 1.7.0、MIDI 只支持电脑 Chrome / Edge）
-- [ ] 每个目标社区的自我推广规则都已核实：op-forums、Show HN、awesome-te 已核实；Reddit 三个版块、即刻、小红书、V2EX 总规则、HelloGitHub 和周刊入口**未核实**，已在第 4 节标出
-- [x] 所有对外动作都等你确认（帖子由你本人发；仓库设置的修改在第 3 节等你同意）
-- [x] 与 teenage engineering 无关的声明在 README 首屏、结尾和每篇帖子里；所有图片是自己的渲染，不用 TE 原图
+**基线**（2026-12-11 存于 `launch/metrics/metrics.jsonl`）：star 0、独立访客 0、独立克隆者 0、Release 下载量 0。
 
-## 8. 复盘（发布后填写）
+从发布前一晚起每天跑一次，直到第 14 天：
 
-| 日期 | star | 访问量 | 主要来源 | 备注 |
-| ---- | ---- | ------ | -------- | ---- |
-| T    |      |        |          |      |
-| T+1  |      |        |          |      |
-| T+3  |      |        |          |      |
-| T+7  |      |        |          |      |
-| T+14 |      |        |          |      |
+```bash
+python3 <oss-launch 技能目录>/scripts/repo_metrics.py iWeslie/field-laboratory --out launch/metrics --tz Asia/Shanghai
+```
 
-- 有效的：
-- 无效的：
-- 评论里指出的真实问题：
-- 下一步：是否换角度重发。备选角度：① 技术文章"把一本手册变成 329 行的规格表"再投 HN；② 真机验证完 inferred 行后，以"现在和真机逐条对过了"为由在 op-forums 原帖更新
+GitHub 的流量数据只保留 14 天，所以每天都要存。
+
+| 窗口            | 看什么                                                                              | 目标（基线的倍数）                         | 实际 |
+| --------------- | ----------------------------------------------------------------------------------- | ------------------------------------------ | ---- |
+| 第 1 天：注意力 | 锚点帖的回复数和浏览数（同版块参照：230 到 2479 次浏览）、star 变化、独立访客、来源 | 锚点帖浏览数超过 230；来源里出现 op-forums |      |
+| 第 7 天：试用   | 独立访客是否仍高于 0、外部 issue、两个列表 PR 是否合并                              | 至少 1 个外部 issue 或真机核对反馈         |      |
+| 第 30 天：采用  | 回访者、第一个外部 PR、推断行被真机核对了几条                                       | 15 条推断行里有几条被真机用户确认          |      |
+
+## 9. 风险
+
+| 风险                                                        | 应对                                                                                                    |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| op-forums 社区对 AI 做的复刻有敌意（Omage-1 帖已有嘲讽）    | 正文里主动说明用了 AI；讲真机连接和"请帮我核对"；不和人争辩，只回应事实部分（`replies.md` 第 1、10 条） |
+| op-forums 账号迟迟不审批                                    | 先提 awesome-te 的 PR（不需要论坛账号），锚点顺延；不要换到没有账号历史的 Reddit 去硬发                 |
+| 有人说"已经有 Omage-1 / Interactive Study 了，这有什么意义" | 承认它们，讲差异：控制真机、逐条对照手册并有测试、作曲和演出（`replies.md` 第 2 条）                    |
+| 真机用户报告行为不一致                                      | 这是最想要的反馈：开 issue，修好后回到原帖说明（`replies.md` 第 6 条）                                  |
+| 固件 1.7.6 的新行为被问到                                   | 如实说对照的是 1.7.0，列进路线图                                                                        |
+| 流量超出你能应付的量                                        | 只回技术问题；其余引导到 issue 模板；回复时限定为 24 小时内                                             |
+
+## 10. 红线自查
+
+- [x] 没有买 star、互刷、马甲账号的安排
+- [x] 没有请任何人去投票、评论或 star（各帖子里只请真机用户帮忙核对行为）
+- [x] Hacker News 的文字由你本人撰写（`07-hn-materials.md` 只有事实和结构）
+- [x] 每个目标社区关于自我推广和 AI 内容的规则已核实；Reddit、即刻、小红书官方规则页没读到，已在第 4 节标"未核实"
+- [x] 每个数字都能复现，状态和限制如实说明（"329 / 329" 已改成精确说法）
+- [x] 名称和素材：屏幕和预览图都是自己画的矢量图或渲染图；每处都写了"与 TE 无关"
+- [x] 所有对外动作都等你确认，帖子由你本人发布
+
+## 11. 复盘（发布后填写）
+
+- **诊断**（按漏斗阶段）：
+- **有效的**：
+- **无效的**：
+- **评论里指出的真实问题**：
+- **下一步**：
+- **对 oss-launch 技能的修改建议**：

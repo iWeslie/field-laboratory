@@ -61,3 +61,7 @@ dev/          standalone browser playgrounds used while building (open /dev/<nam
 scripts/      the test runner and the README media recorder
 docs/         architecture, the parity matrix, research notes, README media
 ```
+
+## Security
+
+Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md), not in a public issue.
