@@ -29,7 +29,7 @@ Two extras:
 - plug in your field and the virtual one drives it over MIDI (notes, CC, clock), or follows its clock
 - a composer that writes 4-track songs laid out like the tape (T1 drums … T4 lead) and a show mode that performs them on the virtual device
 
-Try it: <demo>
+Try it: https://iweslie.github.io/field-laboratory/
 Code (MIT): https://github.com/iWeslie/field-laboratory
 
 What it's not: an emulator. No TE firmware or samples, so it won't sound identical. Not affiliated with TE.

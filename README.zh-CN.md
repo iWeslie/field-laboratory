@@ -17,6 +17,8 @@
 
 </div>
 
+**[▶ 在浏览器里直接玩](https://iweslie.github.io/field-laboratory/)**：不用安装，也不需要 OP–1。或者在本地运行：
+
 ```bash
 git clone https://github.com/iWeslie/field-laboratory.git && cd field-laboratory
 npm install && npm run dev        # → http://localhost:5178 · 不需要 OP–1

@@ -20,7 +20,7 @@ If you own a field: connect it over USB and the browser version sends notes, CC 
 
 There's also a generator that writes 4-track songs in ten styles and a show mode that performs them on the virtual device, which is mostly just fun to watch.
 
-Play: <demo>
+Play: https://iweslie.github.io/field-laboratory/
 Code (MIT): https://github.com/iWeslie/field-laboratory
 
 Not an emulator and not affiliated with TE; it won't sound exactly like the hardware. Feedback on how the engines sound compared to the real thing is very welcome.

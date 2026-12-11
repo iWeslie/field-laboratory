@@ -14,7 +14,7 @@
 除了能弹，它还能用 USB MIDI 直接控制真机，以及按风格自动写歌、让虚拟设备自己"演"一遍。
 
 已开源（MIT），纯爱好者项目，与 teenage engineering 无关。
-在线玩：<demo>
+在线玩：https://iweslie.github.io/field-laboratory/
 仓库：https://github.com/iWeslie/field-laboratory
 
 [图 `02-home-3d-zoom.png`] [图 `07-screen-tape.png`] [图 `16-perform-show-running.png`] [图 `11-compose-generator.png`]

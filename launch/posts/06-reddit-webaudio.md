@@ -20,7 +20,7 @@ I've been building a browser version of teenage engineering's OP–1 field and o
 - offline rendering of the 4-track tape on an OfflineAudioContext, exported as per-track WAV stems
 - the device screen is a 2D canvas used as a live texture on a three.js model
 
-Play: <demo>
+Play: https://iweslie.github.io/field-laboratory/
 Code: https://github.com/iWeslie/field-laboratory — architecture notes in docs/ARCHITECTURE.md
 
 Happy to go into any of it. I'd especially like opinions on worklet parameter smoothing; I'm not sure I got it right.

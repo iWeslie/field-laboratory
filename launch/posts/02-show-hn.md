@@ -15,7 +15,7 @@ Show HN: Field Laboratory – a playable OP-1 field in the browser, with Web MID
 
 **链接**
 
-<demo>
+https://iweslie.github.io/field-laboratory/
 
 **第一条评论（你自己发）**
 

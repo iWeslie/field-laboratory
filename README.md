@@ -17,6 +17,8 @@
 
 </div>
 
+**[▶ Play it in your browser](https://iweslie.github.io/field-laboratory/)** — no install, no OP–1 needed. Or run it locally:
+
 ```bash
 git clone https://github.com/iWeslie/field-laboratory.git && cd field-laboratory
 npm install && npm run dev        # → http://localhost:5178 · no OP–1 needed

@@ -2,7 +2,7 @@
 
 - **发在哪里**：https://op-forums.com/c/op-1-field/33 （OP–1 field 分类，新建 topic）
 - **建议时间**：发布日 T（2026-12-15 周二）21:00 北京时间（= 14:00 欧洲中部 / 05:00 美西），发完守 1 小时，之后每隔几小时回看
-- **发布前还缺**：在线 Demo 已上线（GitHub Pages）；把 `<demo>` 换成真实地址
+- **发布前还缺**：在线 Demo 已上线（GitHub Pages）；把 `https://iweslie.github.io/field-laboratory/` 换成真实地址
 - **规则核实（2026-12-11 读过 https://op-forums.com/guidelines）**：没有禁止自我推广，没有账号门槛；要求"别发错分类""别在多个 topic 交叉发同一内容"。所以只发这一帖，后续更新都回复在同一帖里
 - **注意**：同分类里 2026-11-16 有人发了 "Omage-1: an unofficial OP-1 Field homage that runs in your browser"（AI 生成的复刻），帖子里先说清楚和它的区别，语气友好
 
@@ -16,7 +16,7 @@ field laboratory: an open-source OP–1 field you can play in the browser, and t
 
 Hi all. I've been building a browser version of the field for a while and it is finally in a state I'm happy to share.
 
-**Try it:** <demo> (Chrome or Edge on a computer for MIDI; everything else works in any browser)
+**Try it:** https://iweslie.github.io/field-laboratory/ (Chrome or Edge on a computer for MIDI; everything else works in any browser)
 **Code:** https://github.com/iWeslie/field-laboratory (MIT)
 
 ![the 3D device](https://raw.githubusercontent.com/iWeslie/field-laboratory/main/docs/media/screens/02-home-3d-zoom.png)

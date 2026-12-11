@@ -1,12 +1,12 @@
 # field laboratory 发布计划
 
-生成日期：2026-12-11 · 仓库：iWeslie/field-laboratory · 状态：未发布（仓库已公开，0 star）
+生成日期：2026-12-11 · 仓库：iWeslie/field-laboratory · 状态：未发布（仓库已公开，0 star；在线 Demo https://iweslie.github.io/field-laboratory/）
 
 > 假设：本次没有询问你的目标和受众，按默认处理：目标是"作品集 + 真实用户"，受众"中英两边"，"没有现成受众"。如果你在某个平台已有粉丝，把该平台提到首发第一位。
 
 ## 1. 结论
 
-这是一个小众但有明确人群的视觉型网页应用：OP–1 field 用户和写 Web Audio 的开发者。最大的短板是**没有在线 Demo**：两个同类浏览器复刻都有一键打开的网页，而我们要 `git clone` + `npm install`，Show HN 规则也要求别人能直接试用。所以第一件事是开 GitHub Pages（代码已改好，等你同意开启）。首发波是 **op-forums.com 的 OP–1 field 版块** 和 **Show HN**，第二天 **r/OP1**，然后是中文渠道。建议发布日 **2026-12-15（周二）**，你需要当晚 21:00 到次日 00:30（北京时间）在线。最大的风险是"又一个浏览器 OP–1"的观感（同版块 11 月已有 Omage-1），以及"是不是 AI 写的"这个问题，两者的回答都已预写。
+这是一个小众但有明确人群的视觉型网页应用：OP–1 field 用户和写 Web Audio 的开发者。原来最大的短板是没有在线 Demo（两个同类浏览器复刻都有，Show HN 规则也要求能直接试用），**现已上线：https://iweslie.github.io/field-laboratory/**。首发波是 **op-forums.com 的 OP–1 field 版块** 和 **Show HN**，第二天 **r/OP1**，然后是中文渠道。建议发布日 **2026-12-15（周二）**，你需要当晚 21:00 到次日 00:30（北京时间）在线。最大的风险是"又一个浏览器 OP–1"的观感（同版块 11 月已有 Omage-1），以及"是不是 AI 写的"这个问题，两者的回答都已预写。
 
 - **一句话卖点（英文）**：A playable OP–1 field in the browser, rebuilt from the manual, that can also drive the real one over Web MIDI.
   - 备选 1（技术向，HN / r/WebAudio）：An OP–1 field re-implemented in Web Audio and three.js, with every gesture in the manual tracked and tested.
@@ -20,7 +20,7 @@
 
 按先后顺序：
 
-- [ ] **同意开启 GitHub Pages 并修改仓库 About**（1 分钟）：回复"同意"，我执行第 3 节"等你确认"里的命令；Demo 上线后我把链接加进 README 和全部帖子
+- [x] **同意开启 GitHub Pages 并修改仓库 About**：2026-12-11 已同意并执行完毕
 - [ ] **上传分享预览图**（2 分钟）：仓库 Settings → General → Social preview → 上传 `launch/social-preview.png`（只能网页操作）
 - [ ] **填写帖子里的 [需你确认]**（20 分钟）：起因、个人经历、`replies.md` 第 1 条"是不是 AI 写的"的如实回答。这些只有你知道，我不替你编
 - [ ] **发布前给 3 到 5 个真实的人试用**（12-12 到 12-14，各 10 分钟）：最好有一两个有 OP–1 field 的朋友。只请他们试用和提意见，不请他们 star 或去任何平台点赞
@@ -34,21 +34,21 @@
 
 对照总清单 A 到 D。已合格的合并在最后一行。
 
-| 编号  | 检查项                                                                                   | 状态             | 说明                                                                                                                                                                                                                |
-| ----- | ---------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D1/D3 | 在线体验                                                                                 | **待你确认**     | 没有 Demo。已加 `.github/workflows/pages.yml`、`vite.config.ts` 的 `BASE_PATH`、路由 `basename`；在子路径 `/field-laboratory/` 下构建验证过资源路径和 AudioWorklet 路径正确。Pages 未开启前工作流自动跳过，不会报红 |
-| B2    | About 描述                                                                               | 待你确认         | 现有描述合格，但写的是 "OP–1"（长破折号），搜索的人打的是 "OP-1"。拟改为普通连字符并加 "synth"                                                                                                                      |
-| B3    | Topics                                                                                   | 待你确认         | 现有 12 个，去掉过宽的 `music` 和对搜索者无意义的 `vite`，加 `webaudio`、`midi`、`audioworklet`、`sequencer`（都已确认有现成的 topic 页面）                                                                         |
-| B4    | 主页链接                                                                                 | 待你确认         | 空。Pages 开启后填 Demo 地址                                                                                                                                                                                        |
-| B5    | Social preview                                                                           | 已做好，待你上传 | `launch/social-preview.png`，1280×640，用的是我们自己的 3D 渲染，右上角写了"与 TE 无关"                                                                                                                             |
-| B6    | Release                                                                                  | 待你确认（P1）   | 还没有 Release。`package.json` 和 CHANGELOG 已是 0.1.0，建议 Demo 上线后打 `v0.1.0`                                                                                                                                 |
-| C1    | README 首屏                                                                              | 已修复           | 徽章从 7 个减到 4 个（加了真实的 CI 状态）；首屏加了两行可复制的安装命令和"与 TE 无关"声明；Demo 链接等 Pages 上线后加                                                                                              |
-| C4    | 为什么不用现成的                                                                         | 已修复           | 新增 "How it compares / 和同类项目的区别"：如实介绍 op1emu、te-op1-field，说明本项目的不同                                                                                                                          |
-| C6    | 诚实的边界                                                                               | 已修复           | 新增 "Status and limits / 现状和限制"：v0.1、对照 1.7.0 手册（真机最新固件据论坛为 1.7.6，未核实）、不是模拟器、MIDI 只支持电脑 Chrome / Edge                                                                       |
-| A5    | 贡献入口                                                                                 | 已修复           | 新增 issue 模板（bug、功能请求），bug 模板带"浏览器 / 是否连真机 / 手册条目"                                                                                                                                        |
-| A2    | 敏感信息                                                                                 | 合格             | 扫描了当前文件和历史（唯一的提交）：没有密钥、gmail、本机路径。提交邮箱是 GitHub noreply。                                                                                                                          |
-| A3    | 能从零跑起来                                                                             | 合格             | 2026-12-11 新克隆 → `npm ci` → `npm run build` → `npm test`（14 个文件）全部通过                                                                                                                                    |
-| 其余  | A1 许可证 MIT、A4 整洁、A6 作者信息、B1 仓库名、C2 截图 25 张、C3 安装、C5 双语、C7 结尾 | 合格             | 仓库名已定为 field-laboratory，不改                                                                                                                                                                                 |
+| 编号  | 检查项                                                                                   | 状态             | 说明                                                                                                                                                                                                                                                            |
+| ----- | ---------------------------------------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1/D3 | 在线体验                                                                                 | 已修复           | 在线 Demo 已上线：https://iweslie.github.io/field-laboratory/。首页、子页面直链（`/compose`、`/fx/cwo`）和 10 个效果器的 AudioWorklet 都已在浏览器里验证加载。子页面直链返回 HTTP 404 但页面正常显示（GitHub Pages 单页应用的常见做法），所以帖子里只贴首页链接 |
+| B2    | About 描述                                                                               | 已修复           | 改为 "A playable OP-1 field synth in your browser: …"（普通连字符，加了 "synth"）                                                                                                                                                                               |
+| B3    | Topics                                                                                   | 已修复           | 14 个：去掉 `music`、`vite`，加 `webaudio`、`midi`、`audioworklet`、`sequencer`                                                                                                                                                                                 |
+| B4    | 主页链接                                                                                 | 已修复           | 主页填了 https://iweslie.github.io/field-laboratory/                                                                                                                                                                                                            |
+| B5    | Social preview                                                                           | 已做好，待你上传 | `launch/social-preview.png`，1280×640，用的是我们自己的 3D 渲染，右上角写了"与 TE 无关"                                                                                                                                                                         |
+| B6    | Release                                                                                  | 已修复           | 已发 v0.1.0 Release，说明取自 CHANGELOG 0.1.0 一节                                                                                                                                                                                                              |
+| C1    | README 首屏                                                                              | 已修复           | 徽章从 7 个减到 4 个（加了真实的 CI 状态）；首屏加了"在浏览器里直接玩"链接、两行安装命令和"与 TE 无关"声明                                                                                                                                                      |
+| C4    | 为什么不用现成的                                                                         | 已修复           | 新增 "How it compares / 和同类项目的区别"：如实介绍 op1emu、te-op1-field，说明本项目的不同                                                                                                                                                                      |
+| C6    | 诚实的边界                                                                               | 已修复           | 新增 "Status and limits / 现状和限制"：v0.1、对照 1.7.0 手册（真机最新固件据论坛为 1.7.6，未核实）、不是模拟器、MIDI 只支持电脑 Chrome / Edge                                                                                                                   |
+| A5    | 贡献入口                                                                                 | 已修复           | 新增 issue 模板（bug、功能请求），bug 模板带"浏览器 / 是否连真机 / 手册条目"                                                                                                                                                                                    |
+| A2    | 敏感信息                                                                                 | 合格             | 扫描了当前文件和历史（唯一的提交）：没有密钥、gmail、本机路径。提交邮箱是 GitHub noreply。                                                                                                                                                                      |
+| A3    | 能从零跑起来                                                                             | 合格             | 2026-12-11 新克隆 → `npm ci` → `npm run build` → `npm test`（14 个文件）全部通过                                                                                                                                                                                |
+| 其余  | A1 许可证 MIT、A4 整洁、A6 作者信息、B1 仓库名、C2 截图 25 张、C3 安装、C5 双语、C7 结尾 | 合格             | 仓库名已定为 field-laboratory，不改                                                                                                                                                                                                                             |
 
 **我已经直接改好的**：
 
@@ -58,7 +58,7 @@
 - `launch/`：本计划、10 份帖子草稿、预写回复、图组顺序、分享预览图及其源文件
 - `CHANGELOG.md`：记录以上改动
 
-**等你确认后我再执行的**（对公开仓库的修改）：
+**你同意后已执行的**（2026-12-11，对公开仓库的修改）：
 
 ```bash
 # 1. 开启 GitHub Pages（来源：GitHub Actions），并触发第一次部署
@@ -71,8 +71,12 @@ gh repo edit iWeslie/field-laboratory \
   --homepage "https://iweslie.github.io/field-laboratory/"
 gh repo edit iWeslie/field-laboratory --remove-topic music,vite --add-topic webaudio,midi,audioworklet,sequencer
 
-# 3.（Demo 上线后，P1）发 v0.1.0 Release，说明取自 CHANGELOG
+# 3. 发 v0.1.0 Release，说明取自 CHANGELOG
 gh release create v0.1.0 -R iWeslie/field-laboratory --title "v0.1.0" --notes-file <CHANGELOG 0.1.0 一节>
+
+# 4.（执行时发现、你另行同意）去掉个人博客仓库 iWeslie.github.io 上已失效的自定义域名 weslie.me，
+#    否则所有项目页都会跳到打不开的 weslie.me。改回：在该仓库 Settings → Pages 重新填域名
+echo '{"cname": null}' | gh api -X PUT repos/iWeslie/iWeslie.github.io/pages --input -
 ```
 
 ## 4. 推广路线
@@ -109,14 +113,14 @@ gh release create v0.1.0 -R iWeslie/field-laboratory --title "v0.1.0" --notes-fi
 
 ### 发布前（12-11 到 12-14）
 
-- [ ] `P0` 开启 GitHub Pages 并部署（你同意 → agent 执行）— Show HN 和 awesome-te 都要求能直接试用；完成标准：`https://iweslie.github.io/field-laboratory/` 能打开，直接访问 `/field-laboratory/compose` 这样的子页面也能打开，效果器（AudioWorklet）能出声
-- [ ] `P0` Demo 链接写进 README 首屏、About 主页和全部帖子的 `<demo>`（agent）— 首屏要有"点一下就能玩"；完成标准：全仓库搜不到 `<demo>`
-- [ ] `P0` 修改 About 描述和 topics（你同意 → agent）— 见第 3 节命令；完成标准：仓库页显示新描述和 14 个 topics
+- [x] `P0` 开启 GitHub Pages 并部署（你同意 → agent 执行）— Show HN 和 awesome-te 都要求能直接试用；完成标准：`https://iweslie.github.io/field-laboratory/` 能打开，直接访问 `/field-laboratory/compose` 这样的子页面也能打开，效果器（AudioWorklet）能出声
+- [x] `P0` Demo 链接写进 README 首屏、About 主页和全部帖子（agent）— 首屏要有"点一下就能玩"
+- [x] `P0` 修改 About 描述和 topics（你同意 → agent）— 见第 3 节命令；完成标准：仓库页显示新描述和 14 个 topics
 - [ ] `P1` 上传分享预览图（你）— 链接贴到任何地方时显示的就是它；完成标准：把仓库链接贴到聊天软件里能看到这张图
 - [ ] `P0` 填写帖子里所有 [需你确认]（你）— 起因和"是否 AI 写的"必须是你的真话；完成标准：`grep -r "需你确认" launch/posts` 无结果
 - [ ] `P1` 3 到 5 个真实用户试用（你）— 提前发现"打不开、看不懂"；完成标准：至少 3 条具体反馈，处理完
 - [ ] `P0` 用真机验证在线 Demo 的 MIDI 连接（你）— 截图里的端口是模拟的；完成标准：在线 Demo 上点 connect，真机能收到音符和时钟
-- [ ] `P1` 打 v0.1.0 Release（你同意 → agent）— 有 Release 才显得"可以用了"；完成标准：Release 页有说明
+- [x] `P1` 打 v0.1.0 Release（你同意 → agent）— 有 Release 才显得"可以用了"；完成标准：Release 页有说明
 - [ ] `P0` 读 r/OP1、r/synthesizers、r/WebAudio 的规则（你）— 工具读不到；完成标准：每个版块要不要 flair、能不能自荐都清楚，不允许的从计划里划掉
 
 ### 发布日（T = 2026-12-15 周二，北京时间）

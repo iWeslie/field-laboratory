@@ -4,29 +4,12 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
-### Security
-
-- react-router-dom 7.18.4 → 7.18.7 (two high-severity advisories). Other runtime and dev dependencies updated within their ranges.
-
-### Added
-
-- GitHub Pages build: `.github/workflows/pages.yml` publishes the app under `/field-laboratory/` (`BASE_PATH` in
-  `vite.config.ts`, router `basename`); it skips itself until Pages is enabled.
-- Issue templates (bug report, feature request).
-- README: a two-line quick start on the first screen, "How it compares" and "Status and limits" sections.
-- `launch/`: launch plan, post drafts and the social preview image.
-- Project tooling: ESLint (flat config, typescript-eslint, React hooks), Prettier, `npm test` runner, CI workflow,
-  MIT license, English and Chinese READMEs with screenshots and an animated data-flow diagram, contributing guide.
-
-### Changed
-
-- Tests moved from `dev/tests/` to `tests/`; research notes moved to `docs/research/`.
-- The codebase is formatted with Prettier.
-
 ## [0.1.0] — 2026-12-11
 
 The virtual OP–1 field reaches full parity with the official manual: **329 of 329** gestures done
 (see [docs/parity.md](docs/parity.md)).
+
+First public release. Play it at https://iweslie.github.io/field-laboratory/.
 
 ### Added
 
@@ -48,3 +31,19 @@ The virtual OP–1 field reaches full parity with the official manual: **329 of 
   bridge; tape recording and editing with seven undo stages; presets, browsers and per-engine parameters.
 - The app itself: style-based song generator, library with midi export, show mode performance with macros and
   automation, ten effects with animated screens, web midi connection and monitor, the guide.
+- Live demo on GitHub Pages: https://iweslie.github.io/field-laboratory/. `.github/workflows/pages.yml` builds
+  the app under `/field-laboratory/` (`BASE_PATH` in `vite.config.ts`, router `basename`).
+- Issue templates (bug report, feature request).
+- README: a two-line quick start on the first screen, "How it compares" and "Status and limits" sections.
+- `launch/`: launch plan, post drafts and the social preview image.
+- Project tooling: ESLint (flat config, typescript-eslint, React hooks), Prettier, `npm test` runner, CI workflow,
+  MIT license, English and Chinese READMEs with screenshots and an animated data-flow diagram, contributing guide.
+
+### Changed
+
+- Tests moved from `dev/tests/` to `tests/`; research notes moved to `docs/research/`.
+- The codebase is formatted with Prettier.
+
+### Security
+
+- react-router-dom 7.18.4 → 7.18.7 (two high-severity advisories). Other runtime and dev dependencies updated within their ranges.
