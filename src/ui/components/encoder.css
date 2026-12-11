@@ -1,0 +1,128 @@
+/* op–1 encoder, top view. line drawing: hairline ring + ticks, off-white knurled shaft, colored cap.
+   dark pages (usePageTheme sets data-page-theme) get the stage look: dark shaft, light pointer. */
+.enc {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  user-select: none;
+  -webkit-user-select: none;
+  --enc-arc: var(--ink-3);
+  --enc-shaft: #fbfbfa;
+  --enc-shaft-stroke: var(--ink-3);
+  --enc-knurl: rgb(15 14 18 / 0.16);
+  --enc-ptr: var(--te-black);
+}
+/* mirrors .op1-dark in device/op1field.css */
+:root[data-page-theme='dark'] .enc {
+  --enc-shaft: #262626;
+  --enc-shaft-stroke: #3a3a3a;
+  --enc-knurl: #474747;
+  --enc-ptr: rgba(255, 255, 255, 0.92);
+}
+.enc-blue {
+  --enc-arc: var(--op-blue);
+}
+.enc-green {
+  --enc-arc: var(--op-green);
+}
+.enc-orange {
+  --enc-arc: var(--op-orange);
+}
+.enc-white {
+  --enc-arc: var(--op-white);
+}
+
+.enc-knob {
+  position: relative;
+  border-radius: var(--round);
+  touch-action: none;
+  outline-offset: 3px;
+}
+.enc.is-editable .enc-knob {
+  cursor: ns-resize;
+}
+.enc.is-drag .enc-knob {
+  cursor: grabbing;
+}
+.enc-knob svg {
+  display: block;
+  overflow: visible;
+  max-width: none;
+}
+
+.enc-ticks {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.enc-ring {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.enc-arc {
+  fill: none;
+  stroke: var(--enc-arc);
+  stroke-width: 3;
+  stroke-linecap: butt;
+  transition: stroke-dasharray 0.25s var(--ease);
+}
+
+/* the rotating part: shaft, knurl, cap, pointer */
+.enc-rot {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+  transition: transform 0.25s var(--ease);
+}
+.enc.is-wheel .enc-rot,
+.enc.is-wheel .enc-arc {
+  transition-duration: 0.06s;
+}
+.enc.is-drag .enc-rot,
+.enc.is-drag .enc-arc {
+  transition: none;
+}
+
+.enc-shaft {
+  fill: var(--enc-shaft);
+  stroke: var(--enc-shaft-stroke);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.enc-knurl {
+  fill: none;
+  stroke: var(--enc-knurl);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.enc-cap {
+  stroke: none;
+}
+.enc-pointer {
+  stroke: var(--enc-ptr);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.enc.is-editable .enc-knob:hover .enc-ring {
+  stroke: var(--ink-3);
+}
+
+.enc-label,
+.enc-value {
+  font-size: max(10px, var(--fs-10));
+  line-height: 1.2;
+  text-transform: lowercase;
+  white-space: nowrap;
+  text-align: center;
+}
+.enc-label {
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.enc-value {
+  color: var(--ink);
+}

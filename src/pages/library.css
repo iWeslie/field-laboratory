@@ -1,0 +1,1120 @@
+/* library + song detail: te.com/store and te.com/store/<product>, measured off the live site.
+   all sizes in te's 980-unit fluid scale (1u = client-width / 980 on desktop, / 490 below 768px). prefix: lib- */
+
+.lib {
+  /* te: --tile-padding 1vw (2vw on phones), the store "+" is 10u (25u on phones) */
+  --lib-pad: calc(0.01 * var(--client-width));
+  --lib-add: calc(0.0102041 * var(--client-width));
+  --lib-well: calc(0.265306 * var(--client-width));
+  --lib-round: 0px;
+  padding-top: 0;
+}
+@media (max-width: 767px) {
+  .lib {
+    --lib-pad: calc(0.02 * var(--client-width));
+    --lib-add: calc(0.0510204 * var(--client-width));
+    --lib-round: calc(0.0255 * var(--client-width));
+  }
+}
+
+/* ---------------------------------------------------------------- quiet controls */
+.lib-quiet {
+  padding: 0;
+  color: var(--te-grey-600);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  font-weight: var(--fw-light);
+  white-space: nowrap;
+}
+.lib-quiet:hover,
+.lib-quiet.is-active {
+  color: var(--te-black);
+}
+
+.lib-link {
+  padding: 0;
+  color: var(--te-blue);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  font-weight: var(--fw-light);
+  white-space: nowrap;
+  text-align: left;
+}
+.lib-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+@media (max-width: 767px) {
+  .lib-quiet,
+  .lib-link {
+    font-size: var(--fs-20);
+    line-height: var(--lh-20);
+  }
+}
+
+/* ---------------------------------------------------------------- category row (te: margin 10u 0 22.5u, items 10u apart) */
+.lib .filterbar {
+  align-items: center;
+  margin: var(--space-sm) 0 var(--space-lg);
+  padding: 0;
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  font-weight: var(--fw-light);
+}
+.lib .filterbar-items {
+  gap: 0 var(--space-sm);
+}
+.lib .filterbar-item {
+  color: var(--te-grey-600);
+  font-weight: var(--fw-light);
+}
+.lib .filterbar-item:hover,
+.lib .filterbar-item.is-active {
+  color: var(--te-black);
+}
+.lib .filterbar-count {
+  color: #000;
+}
+
+/* phones (te at 375): "shop ⌄" 13u light + a 24u chevron, centred, over the category name (fs-30 thin), 22.5u above the grid */
+.lib-mcat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: calc(12 * var(--u)) 0 var(--space-lg);
+}
+.lib-mcat-pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  font-weight: var(--fw-light);
+  color: #000;
+}
+.lib-mcat-pick svg {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  margin: calc(-6 * var(--u)) 0;
+}
+.lib-mcat-pick select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.lib-mcat-title {
+  margin: calc(2 * var(--u)) 0 0;
+  font-size: var(--fs-30);
+  line-height: calc(30 * var(--u));
+  font-weight: var(--fw-thin);
+  color: #000;
+}
+@media (max-width: 767px) {
+  .lib .filterbar {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- store grid (te: 12 cols, 10u x 22.5u gaps) */
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-sm);
+  row-gap: var(--space-lg);
+}
+.lib-span-6 {
+  grid-column: span 6;
+}
+.lib-span-3 {
+  grid-column: span 3;
+}
+@media (max-width: 767px) {
+  .lib-span-6 {
+    grid-column: span 12;
+  }
+  .lib-span-3 {
+    grid-column: span 6;
+  }
+}
+
+/* tile: "image image" / "details buy", all gaps = tile padding */
+.lib-tile {
+  position: relative;
+  display: grid;
+  grid-template: 'image image' 'details buy' 1fr / minmax(0, 1fr) auto;
+  gap: var(--lib-pad);
+  min-width: 0;
+  align-self: start;
+}
+.lib-tile-image {
+  grid-area: image;
+  position: relative;
+  height: var(--lib-well);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f5f5f5;
+  border-radius: var(--lib-round);
+  container-type: size;
+}
+@media (max-width: 767px) {
+  .lib-tile-image {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
+.lib-cover {
+  display: flex;
+  width: min(72cqh, 80cqw);
+  aspect-ratio: 1 / 1;
+}
+.lib-cover > * {
+  width: 100%;
+  height: 100%;
+}
+
+.lib-tile-details {
+  grid-area: details;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  width: fit-content;
+  color: #000;
+}
+.lib-tile-name,
+.lib-tile-price {
+  display: block;
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  font-weight: var(--fw-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* te: the price is a bare inline line, its box only as tall as the type (tile = 260u well + 1vw + 15u + 13u) */
+.lib-tile-price {
+  line-height: var(--fs-15);
+}
+@media (max-width: 767px) {
+  .lib-tile-details {
+    padding-left: var(--lib-pad);
+  }
+  .lib-tile-name {
+    font-size: var(--fs-20);
+    line-height: var(--lh-20);
+  }
+  .lib-tile-price {
+    font-size: var(--fs-20);
+    line-height: var(--fs-20);
+  }
+}
+
+/* the "+": 10u hairline cross, 5u under the name line, ×1.5 on hover. playing turns it into "×" */
+.lib-add {
+  grid-area: buy;
+  position: relative;
+  width: var(--lib-add);
+  height: var(--lib-add);
+  margin-top: var(--space-xs);
+  padding: 0;
+  color: var(--te-black);
+  transition:
+    transform 0.25s,
+    opacity 0.15s;
+}
+.lib-add svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lib-add::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 24px);
+}
+.lib-add[aria-pressed='true'] {
+  transform: rotate(45deg);
+}
+@media (min-width: 768px) {
+  .lib-add:hover {
+    transform: scale(1.5);
+  }
+  .lib-add[aria-pressed='true']:hover {
+    transform: rotate(45deg) scale(1.5);
+  }
+}
+
+/* badges: pills pinned 10u from the top-right corner of the well */
+.lib-badges {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  pointer-events: none;
+}
+.lib-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.5em 0.75em;
+  border-radius: var(--round);
+  font-size: var(--fs-10);
+  line-height: var(--lh-10);
+  font-weight: var(--fw-light);
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .lib-badge {
+    font-size: var(--fs-15);
+    line-height: var(--lh-15);
+  }
+}
+.lib-badge-black {
+  background: var(--te-black);
+  color: #fff;
+}
+.lib-badge-yellow {
+  background: var(--te-yellow);
+  color: var(--te-black);
+}
+.lib-badge-outline {
+  box-shadow: inset 0 0 0 1px var(--te-black);
+  color: var(--te-black);
+}
+.lib-badge-dot {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: var(--round);
+  background: var(--te-orange);
+  animation: lib-blink 1s steps(2, jump-none) infinite;
+}
+@keyframes lib-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lib-badge-dot {
+    animation: none;
+  }
+}
+.lib-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--te-black);
+}
+
+/* ---------------------------------------------------------------- empty / more / foot */
+.lib-empty-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+.lib-more {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-xl) 0 0;
+}
+.lib-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-sm);
+  border-top: calc(0.00102041 * var(--client-width)) solid var(--te-grey-100);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--te-grey-600);
+}
+.lib-foot-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-md);
+}
+
+/* sort: a bare lowercase select that reads like a text link (te selects: lowercase, #7f7f7f chevron) */
+.lib-sort {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+}
+.lib-sort .select {
+  display: inline-block;
+}
+.lib-sort .select select {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0 calc(0.55em + 5px) 0 0;
+  background: transparent;
+  border: 0;
+  color: var(--te-black);
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: var(--fw-light);
+  text-transform: lowercase;
+}
+.lib-sort .select-chev {
+  right: 0;
+  width: 0.55em;
+  height: 0.33em;
+  color: var(--te-grey-700);
+}
+.lib-foot-warn {
+  color: var(--error);
+}
+.lib-foot-warn .lib-quiet {
+  color: inherit;
+  text-decoration: underline;
+}
+@media (max-width: 767px) {
+  .lib-foot {
+    font-size: var(--fs-20);
+    line-height: var(--lh-20);
+  }
+}
+
+/* ---------------------------------------------------------------- export / import (opens under the foot row) */
+.lib-io-wrap {
+  scroll-margin-top: var(--space-lg);
+}
+.lib-io {
+  padding: var(--space-lg) 0 0;
+}
+.lib-io .sectionhead {
+  border-top-color: var(--te-grey-100);
+}
+.lib-io-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--space-sm);
+  row-gap: var(--space-lg);
+}
+.lib-io-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding: var(--space-lg);
+  background: #f5f5f5;
+}
+.lib-io-title {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--te-black);
+}
+.lib-io-desc {
+  flex: 1;
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  font-weight: var(--fw-light);
+  color: var(--te-grey-900);
+}
+.lib-io-jp {
+  flex: none;
+  color: var(--te-grey-300);
+}
+.lib-io .btn-link {
+  margin-top: var(--space-sm);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.lib-io .btn-link:disabled {
+  background: transparent;
+  color: var(--te-grey-300);
+}
+@media (max-width: 767px) {
+  .lib-io-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-sm);
+    row-gap: var(--space-md);
+  }
+  .lib-io-title,
+  .lib-io-desc,
+  .lib-io .btn-link {
+    font-size: var(--fs-20);
+    line-height: var(--lh-20);
+  }
+}
+
+/* ================================================================ song detail (te.com/store/op-1-field) */
+
+/* te measures (1280): a full-bleed #f5f5f5 band right under the header, 12 gapless columns of 1/12 width.
+   gallery = columns 1–6 (a 640 square), info = columns 8–11 with 45u above and below. */
+.page.lib-detail {
+  padding-bottom: 0;
+}
+.lib-pd {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin: 0 calc(-1 * var(--gutter));
+  background: #f5f5f5;
+}
+.lib-pd-gallery {
+  grid-column: 1 / span 6;
+  min-width: 0;
+  position: relative;
+}
+.lib-pd-info {
+  grid-column: 8 / span 4;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-xl) 0;
+}
+
+/* te's product pages carry a black header: set per route in Header.tsx (CHROME '/library/') */
+
+/* ---------------------------------------------------------------- info: name, price, stock, button (te: one grid) */
+.lib-pd-actions {
+  display: grid;
+}
+.lib-pd-head {
+  min-width: 0;
+}
+/* te-40 light 27/30, black. te-40 is a narrower cut than inter tight: pull the tracking in */
+.lib-title,
+.lib-price {
+  margin: 0;
+  font-size: var(--fs-30);
+  line-height: var(--lh-30);
+  font-weight: var(--fw-light);
+  letter-spacing: -0.035em;
+  color: #000;
+}
+.lib-title {
+  overflow-wrap: anywhere;
+}
+.lib-title-btn {
+  position: relative;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: text;
+}
+/* "rename" floats after the name on hover, it never takes room */
+.lib-title-hint {
+  position: absolute;
+  left: 100%;
+  bottom: 0.3em;
+  margin-left: 0.6em;
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  letter-spacing: normal;
+  color: var(--te-grey-600);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.lib-title-btn:hover .lib-title-hint,
+.lib-title-btn:focus-visible .lib-title-hint {
+  opacity: 1;
+}
+.lib-title-input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--te-grey-300);
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-30);
+  line-height: var(--lh-30);
+  font-weight: var(--fw-light);
+  letter-spacing: -0.035em;
+  color: #000;
+  outline: none;
+}
+.lib-title-input:focus {
+  border-bottom-color: var(--te-black);
+}
+
+/* te: price (27u content box) + 10u + stock line, 15u above the button */
+.lib-pd-stock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.lib-price {
+  height: var(--fs-30);
+  line-height: var(--fs-30);
+  white-space: nowrap;
+}
+.lib-stock {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  font-weight: var(--fw-light);
+  color: #000;
+}
+.lib-stock .status {
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  color: #000;
+}
+.lib-stock .status i {
+  width: 0.45em;
+  height: 0.45em;
+  margin-right: 0.45em;
+  vertical-align: 0.12em;
+  border-color: var(--te-grey-300);
+}
+.lib-stock-port,
+.lib-stock .lib-link {
+  margin-left: 0.6em;
+}
+.lib-stock .status.is-on i {
+  background: var(--te-green);
+  border-color: var(--te-green);
+}
+.lib-stock-port {
+  color: var(--te-grey-600);
+}
+
+/* te's "add to cart": a 50u black bar, 18u light, #f5f5f5 type */
+.lib-pd-button.btn {
+  height: var(--button-height-md);
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  font-weight: var(--fw-light);
+}
+.lib-clock {
+  margin-left: 0.5em;
+  color: var(--te-grey-300);
+}
+
+/* description 16u above the bullets, links 15u + 16u below them */
+.lib-pd-desc {
+  display: grid;
+  gap: calc(16 * var(--u));
+}
+.lib-desc,
+.lib-bullets {
+  margin: 0;
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  font-weight: var(--fw-light);
+  color: var(--te-grey-900);
+}
+.lib-bullets {
+  padding-left: var(--space-md);
+}
+.lib-bullets li {
+  list-style: disc outside;
+}
+.lib-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: var(--space-md);
+}
+.lib-links .lib-link[aria-pressed='true'] {
+  color: var(--te-blue);
+}
+.lib-row-chev {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  flex: none;
+}
+.lib-links-more > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.lib-links-more > summary::-webkit-details-marker {
+  display: none;
+}
+.lib-links-more[open] .lib-row-chev {
+  transform: rotate(180deg);
+}
+
+/* ---------------------------------------------------------------- gallery */
+.lib-gal-well {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  container-type: size;
+  touch-action: pan-y;
+}
+.lib-gal-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+.lib-gal-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lib-gal-cover {
+  display: flex;
+  width: 58cqw;
+  aspect-ratio: 1 / 1;
+}
+.lib-gal-cover > * {
+  width: 100%;
+  height: 100%;
+}
+/* te: 4vw boxes flush with the well's edges, hairline chevrons in grey-700 */
+.lib-gal-arrow {
+  position: absolute;
+  top: 50%;
+  width: calc(0.04 * var(--client-width));
+  height: calc(0.04 * var(--client-width));
+  padding: 0;
+  transform: translateY(-50%);
+  color: var(--te-grey-700);
+}
+.lib-gal-arrow svg {
+  width: 100%;
+  height: 100%;
+}
+.lib-gal-arrow:hover {
+  color: var(--te-black);
+}
+.lib-gal-prev {
+  left: 0;
+}
+.lib-gal-next {
+  right: 0;
+}
+.lib-gal-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding-bottom: var(--space-lg);
+  pointer-events: none;
+}
+.lib-gal-dot {
+  position: relative;
+  width: var(--space-xs);
+  height: var(--space-xs);
+  margin: 0 var(--space-xs);
+  padding: 0;
+  border-radius: 50%;
+  background: var(--te-grey-300);
+  pointer-events: auto;
+}
+.lib-gal-dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.lib-gal-dot.is-active {
+  background: var(--te-black);
+}
+
+/* chord sheet + tape: printed sheets scaled with the well */
+.lib-sheet {
+  width: 100%;
+  height: 100%;
+  padding: 14cqw 14cqw 16cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 3.4cqw;
+  overflow: hidden;
+  color: var(--te-black);
+}
+.lib-sheet-head,
+.lib-sheet-sec,
+.lib-sheet-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  font-size: max(9px, 1.7cqw);
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--te-grey-600);
+}
+.lib-sheet-head {
+  padding-bottom: 1.4cqw;
+  border-bottom: 1px solid var(--te-black);
+  color: var(--te-black);
+}
+.lib-sheet-foot {
+  margin-top: auto;
+  justify-content: center;
+}
+.lib-sheet-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1cqw;
+}
+.lib-sheet-bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-right: 1px solid var(--te-black);
+}
+.lib-sheet-bar {
+  min-height: 1.35em;
+  padding: 0.05em 0.45em;
+  border-left: 1px solid var(--te-black);
+  font-size: 3.4cqw;
+  line-height: 1.35;
+  font-weight: var(--fw-thin);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lib-sheet-empty {
+  margin: auto 0;
+  text-align: center;
+  font-size: 3.4cqw;
+  font-weight: var(--fw-thin);
+  color: var(--te-grey-600);
+}
+.lib-tape {
+  justify-content: flex-start;
+}
+.lib-tape-arr {
+  margin: auto 0;
+}
+
+/* ================================================================ "accessories" / "related" (te: secondary content)
+   10u from the window edges (outside the page gutter), 45u above and below, a centred 27u title 45u over the cards */
+.lib-sec {
+  margin: var(--space-xl) calc(var(--space-sm) - var(--gutter));
+}
+.lib-sec + .lib-sec {
+  margin-top: 0;
+}
+.lib-sec-title {
+  margin: 0 0 var(--space-xl);
+  text-align: center;
+  font-size: var(--fs-30);
+  line-height: var(--lh-30);
+  font-weight: var(--fw-light);
+  letter-spacing: -0.035em;
+  color: #000;
+}
+.lib-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--space-sm);
+  row-gap: var(--space-lg);
+}
+
+/* card: #f5f5f5, 22.5u padding. name + price centred on top (a 45u row), a square image, the action 1.5vw under it */
+.lib-card {
+  position: relative;
+  display: grid;
+  grid-template: 'details' calc(45 * var(--u)) 'image' auto 'buy' auto / minmax(0, 1fr);
+  min-width: 0;
+  padding: var(--space-lg);
+  background: #f5f5f5;
+  color: var(--te-black);
+  text-align: center;
+}
+.lib-card-details {
+  grid-area: details;
+  display: block;
+  min-width: 0;
+  color: inherit;
+}
+.lib-card-name,
+.lib-card-price {
+  margin: 0;
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  font-weight: var(--fw-light);
+}
+.lib-card-name {
+  overflow-wrap: anywhere;
+}
+.lib-card-price > span {
+  display: block;
+}
+.lib-card-image {
+  grid-area: image;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  container-type: inline-size;
+}
+.lib-card-cover {
+  display: flex;
+  width: 72cqw;
+  aspect-ratio: 1 / 1;
+}
+.lib-card-cover > * {
+  width: 100%;
+  height: 100%;
+}
+.lib-card-buy {
+  grid-area: buy;
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5vw;
+}
+.lib-card-action {
+  padding: 0 var(--space-md);
+  font-size: var(--fs-15);
+  line-height: var(--fs-15);
+  font-weight: var(--fw-light);
+  color: var(--te-black);
+  white-space: nowrap;
+}
+.lib-card-action:hover {
+  opacity: 0.7;
+}
+.lib-card-add {
+  grid-area: add;
+  display: none;
+}
+
+/* track "product shot": the first four bars with notes, in the track's encoder colour */
+.lib-map {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lib-map-0 {
+  color: var(--op-blue);
+}
+.lib-map-1 {
+  color: var(--op-green);
+}
+.lib-map-2 {
+  color: var(--op-white);
+}
+.lib-map-3 {
+  color: var(--op-orange);
+}
+.lib-map-bar {
+  stroke: var(--te-grey-300);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.lib-map-none {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  font-weight: var(--fw-light);
+  color: var(--te-grey-300);
+}
+.lib-card-track.is-muted .lib-card-image {
+  opacity: 0.25;
+}
+.lib-card-track.is-muted .lib-card-details {
+  color: var(--te-grey-600);
+}
+
+/* ================================================================ song detail on phones (te.com/store/op-1-field at 375)
+   the gallery becomes a rounded #f5f5f5 well inside the gutter; name + price + stock on the left of te's yellow
+   105u "buy" square; a two-column description; link rows with hairlines + chevrons; cards turn into store tiles */
+@media (max-width: 767px) {
+  .lib-pd {
+    display: block;
+    margin: 0;
+    background: transparent;
+  }
+  .lib-gal-well {
+    border-radius: var(--tile-border-radius);
+    background: #f5f5f5;
+  }
+  .lib-gal-arrow {
+    display: none;
+  }
+  .lib-pd-info {
+    gap: calc(30 * var(--u));
+    padding: var(--space-xl) 0;
+  }
+
+  .lib-pd-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  .lib-pd-head {
+    flex: 1;
+  }
+  .lib-title,
+  .lib-price,
+  .lib-title-input {
+    font-size: var(--fs-40);
+    line-height: var(--lh-40);
+  }
+  .lib-price {
+    height: auto;
+  }
+  .lib-title-hint {
+    display: none;
+  }
+  .lib-pd-stock {
+    gap: var(--space-xs);
+    margin-bottom: 0;
+  }
+  .lib-stock {
+    font-size: var(--fs-20);
+    line-height: var(--lh-20);
+  }
+  .lib-buy {
+    flex: none;
+    align-self: center;
+    width: calc(105 * var(--u));
+    height: calc(105 * var(--u));
+    padding: 0;
+    border-radius: var(--tile-border-radius);
+    background: var(--te-yellow);
+    color: var(--te-black);
+    font-size: var(--fs-40);
+    line-height: var(--lh-40);
+    font-weight: var(--fw-light);
+  }
+  .lib-buy[aria-pressed='true'] {
+    background: var(--te-black);
+    color: var(--te-white);
+  }
+
+  .lib-pd-desc {
+    gap: var(--space-lg);
+  }
+  /* te sets its long product copy in two columns; a one-line description stays one column */
+  .lib-desc.is-long {
+    column-count: 2;
+    column-gap: var(--space-xs);
+  }
+  .lib-desc,
+  .lib-bullets {
+    font-size: var(--fs-20);
+    line-height: var(--lh-20);
+  }
+  .lib-links {
+    gap: 0;
+    margin-top: 0;
+    align-items: stretch;
+  }
+  .lib-links .lib-link,
+  .lib-links-more > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--te-grey-100);
+    color: var(--te-grey-900);
+    text-decoration: none;
+  }
+  .lib-links .lib-link:hover {
+    text-decoration: none;
+  }
+  .lib-links-more:not([open]) > summary {
+    border-bottom: 0;
+  }
+  .lib-links-more .lib-bullets {
+    padding: var(--space-sm) 0 var(--space-sm) var(--space-md);
+  }
+  .lib-row-chev {
+    width: 24px;
+    height: 24px;
+    color: var(--te-black);
+  }
+  .lib-back {
+    align-self: center;
+    margin-top: calc(22.5 * var(--u) - 30 * var(--u));
+  }
+
+  .lib-sec {
+    margin: 0 0 var(--space-lg);
+  }
+  .lib-sec-title {
+    margin-bottom: var(--space-xl);
+    font-size: var(--fs-40);
+    line-height: var(--lh-40);
+  }
+  .lib-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-sm);
+    row-gap: var(--space-md);
+  }
+
+  .lib-card {
+    grid-template: 'image image' auto 'details buy' auto / minmax(0, 1fr) auto;
+    gap: var(--tile-padding);
+    padding: 0;
+    background: transparent;
+    text-align: left;
+    align-content: start;
+  }
+  .lib-card.has-mobile-add {
+    grid-template-areas: 'image image' 'details add';
+  }
+  .lib-card.has-mobile-add .lib-card-buy {
+    display: none;
+  }
+  .lib-card-add {
+    display: block;
+  }
+  .lib-card-image {
+    border-radius: var(--tile-border-radius);
+    background: #f5f5f5;
+    overflow: hidden;
+  }
+  .lib-card-details {
+    padding-left: var(--tile-padding);
+  }
+  .lib-card-name,
+  .lib-card-price {
+    font-size: var(--fs-20);
+    line-height: var(--lh-20);
+  }
+  .lib-card-name {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .lib-card-action {
+    padding: 0;
+    font-size: var(--fs-20);
+    line-height: var(--lh-20);
+    color: var(--te-blue);
+  }
+  /* track cards have no "+": the caption takes the full width, the mute toggle sits under it as a link */
+  .lib-card:not(.has-mobile-add) {
+    grid-template: 'image' auto 'details' auto 'buy' auto / minmax(0, 1fr);
+    row-gap: var(--tile-padding);
+  }
+  .lib-card:not(.has-mobile-add) .lib-card-buy {
+    justify-content: flex-start;
+    margin-top: 0;
+    padding-left: var(--tile-padding);
+  }
+  .lib-card-price,
+  .lib-card-price > span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

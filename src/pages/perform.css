@@ -1,0 +1,519 @@
+/* perform: te's black home page. the stage is the full-bleed photo, a centred uppercase caption under it, then
+   te's spec bands on black (a fs-30 title in three columns, the content in nine, #272727 hairlines). prefix prf-. */
+
+.prf {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.prf-link {
+  padding: 0;
+  color: var(--ink-3);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  white-space: nowrap;
+}
+.prf-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------------------------------------------------------------- caption ("NOW OPEN! WED–SUN 11AM–7PM") */
+.prf-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(80 * var(--u)) 0 calc(90 * var(--u));
+  text-align: center;
+  color: var(--ink);
+}
+.prf-cap h1,
+.prf-cap p {
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  font-weight: var(--fw-light);
+  text-transform: uppercase;
+}
+.prf-cap h1 {
+  overflow-wrap: anywhere;
+}
+.prf-meta-seg {
+  white-space: nowrap;
+}
+.prf-cap .prf-link {
+  margin-top: var(--space-md);
+  min-height: 24px;
+}
+
+/* ---------------------------------------------------------------- bands */
+.prf-band {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-sm);
+  row-gap: var(--space-lg);
+  padding: var(--space-xl) 0;
+  border-top: 1px solid #272727;
+  color: var(--ink);
+}
+.prf-band-title {
+  grid-column: 1 / span 3;
+  min-width: 0;
+}
+.prf-band-title h2 {
+  font-size: var(--fs-30);
+  line-height: var(--lh-30);
+  font-weight: var(--fw-light);
+}
+.prf-band-sub {
+  margin-top: var(--space-xs);
+  padding-right: var(--space-lg);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--ink-3);
+}
+.prf-band-body {
+  grid-column: 4 / -1;
+  min-width: 0;
+}
+/* the mode switch: te's text tabs (the /guides "guides · downloads" row), stacked under the title */
+.prf-modes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: var(--space-md);
+}
+.prf-mode {
+  padding: 0;
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  color: var(--te-grey-700);
+  white-space: nowrap;
+}
+.prf-mode:hover,
+.prf-mode.is-active {
+  color: var(--ink);
+}
+@media (max-width: 767px) {
+  .prf-cap {
+    padding: calc(40 * var(--u)) 0 calc(45 * var(--u));
+  }
+  .prf-band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prf-band-title,
+  .prf-band-body {
+    grid-column: 1 / -1;
+  }
+  .prf-modes {
+    flex-direction: row;
+    gap: var(--space-md);
+  }
+}
+
+/* ---------------------------------------------------------------- kit on black */
+.prf .btn-black,
+.prf .btn-orange {
+  background: var(--ink);
+  color: #000;
+}
+.prf .btn:disabled {
+  background: #161616;
+  color: #4d4d4d;
+}
+.prf .btn-outline {
+  box-shadow: inset 0 0 0 1px #4d4d4d;
+}
+.prf .btn-outline:hover:not(:disabled) {
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.prf .btn-outline:disabled {
+  background: transparent;
+  color: #4d4d4d;
+  box-shadow: inset 0 0 0 1px #272727;
+}
+.prf .seg {
+  border-color: #4d4d4d;
+}
+.prf .seg-item + .seg-item {
+  border-left-color: #4d4d4d;
+}
+.prf .seg-item {
+  color: var(--ink-2);
+  transition:
+    color 0.15s var(--ease),
+    background 0.15s var(--ease);
+}
+.prf .seg-item:hover {
+  color: var(--ink);
+}
+.prf .seg-item.is-active {
+  background: var(--ink);
+  color: #000;
+}
+.prf .select select {
+  background: #000;
+  color: var(--ink);
+  border-color: #333;
+}
+.prf .select select:focus {
+  border-color: #7f7f7f;
+}
+.prf .select select:disabled {
+  color: #4d4d4d;
+  cursor: default;
+}
+.prf .select option {
+  background: #000;
+  color: #f1f2f2;
+}
+.prf .slider input {
+  --track: linear-gradient(to right, var(--accent) 0 var(--pct), #333 var(--pct) 100%);
+}
+.prf .kbd {
+  background: transparent;
+  border-color: #4d4d4d;
+  color: var(--ink-2);
+}
+.prf ::selection {
+  background: var(--ink);
+  color: #000;
+}
+
+/* ---------------------------------------------------------------- stage */
+.prf-stage {
+  position: relative;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: var(--space-sm) var(--gutter) var(--space-lg);
+  background: #000;
+  color: var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* the only gradient in the console: a soft spotlight that breathes on the beat */
+.prf-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --prf-pulse: 0;
+  background: radial-gradient(
+    ellipse 58% 62% at 50% 40%,
+    rgb(241 242 242 / calc(0.05 + 0.035 * var(--prf-pulse))) 0%,
+    rgb(241 242 242 / 0.012) 55%,
+    transparent 75%
+  );
+  opacity: 0.45;
+  transition: opacity 1.2s var(--ease);
+}
+.prf-stage.is-live .prf-light {
+  opacity: 1;
+}
+
+.prf-stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 28px;
+}
+.prf-stage-top .status {
+  min-width: 0;
+}
+.prf-fsbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--ink-3);
+  padding: 0;
+  transition: color 0.15s var(--ease);
+}
+.prf-fsbtn:hover {
+  color: var(--ink);
+}
+
+.prf-device {
+  position: relative;
+  /* the 3d stage's host: wide enough for the angled device with little black around it */
+  --prf-ar: 2.1;
+  width: calc(860 * var(--u));
+  max-width: 100%;
+  margin: var(--space-xl) auto var(--space-xl);
+  transform: scale(0.985);
+  transition: transform 0.9s var(--ease);
+}
+.prf-stage.is-live .prf-device {
+  transform: scale(1);
+}
+.prf-device .prf-op3 {
+  --op3-ar: var(--prf-ar);
+}
+.prf-ticker {
+  width: calc(860 * var(--u));
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------------------- narration */
+.prf-nar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: calc(var(--lh-20) * 2 + var(--lh-40) + 0.6em);
+  min-height: 84px;
+  overflow: hidden;
+}
+.prf-nar-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  min-width: 0;
+  white-space: nowrap;
+  font-weight: var(--fw-thin);
+  transition:
+    font-size 0.3s var(--ease),
+    line-height 0.3s var(--ease),
+    opacity 0.3s var(--ease);
+}
+.prf-nar-line span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prf-nar-line i {
+  flex: none;
+  width: 0.22em;
+  height: 0.22em;
+  background: var(--ink-3);
+  transform: translateY(-0.15em);
+}
+.prf-nar-line.is-accent i {
+  background: var(--te-orange);
+}
+.prf-nar-line.is-warn i {
+  background: var(--te-yellow);
+}
+.prf-nar-line.is-warn {
+  color: var(--te-yellow);
+}
+.prf-nar-line.is-age2 {
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  min-height: var(--lh-20);
+  opacity: 0.18;
+}
+.prf-nar-line.is-age1 {
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  min-height: var(--lh-20);
+  opacity: 0.42;
+}
+.prf-nar-line.is-age0 {
+  font-size: var(--fs-40);
+  line-height: var(--lh-40);
+  min-height: var(--lh-40);
+  opacity: 1;
+  animation: prf-in 0.35s var(--ease);
+}
+@keyframes prf-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.prf-nar-idle {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-size: var(--fs-40);
+  line-height: var(--lh-40);
+  font-weight: var(--fw-thin);
+  color: var(--ink-3);
+  white-space: nowrap;
+  animation: prf-fade 0.4s var(--ease);
+}
+@keyframes prf-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------- counter + progress */
+.prf-count {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.prf-count b {
+  font-weight: inherit;
+  color: var(--ink);
+}
+.prf-count-sec {
+  color: var(--ink);
+  min-width: 4.5em;
+}
+.prf-count-time {
+  margin-left: auto;
+}
+.prf-beats {
+  display: inline-flex;
+  gap: 4px;
+}
+.prf-beats i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid #4d4d4d;
+  transition:
+    background 0.08s linear,
+    border-color 0.08s linear;
+}
+.prf-beats i.is-on {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.prf-beats i.is-down {
+  background: var(--te-orange);
+  border-color: var(--te-orange);
+}
+
+.prf-prog {
+  position: relative;
+  height: 1px;
+  margin-top: var(--space-sm);
+  background: #272727;
+}
+.prf-prog-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+.prf-prog-loop {
+  position: absolute;
+  top: -3px;
+  height: 7px;
+  background: rgb(240 90 36 / 0.28);
+  border-left: 1px solid var(--te-orange);
+  border-right: 1px solid var(--te-orange);
+}
+.prf-prog-tick {
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: #4d4d4d;
+}
+
+@media (max-width: 767px) {
+  .prf-count {
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .prf-count-sec {
+    min-width: 0;
+  }
+  .prf-nar-line.is-age2 {
+    display: none;
+  }
+  .prf-nar {
+    height: calc(var(--lh-20) + var(--lh-40) + 0.4em);
+    min-height: 60px;
+  }
+}
+
+/* ---------------------------------------------------------------- tap to start */
+.prf-tap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  background: rgb(0 0 0 / 0.82);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--ink);
+  animation: prf-fade 0.3s var(--ease);
+}
+.prf-tap:hover .fs-60 {
+  opacity: 0.7;
+}
+.prf-tap-sub {
+  color: var(--ink-3);
+}
+
+/* ---------------------------------------------------------------- show mode (fullscreen) */
+.prf-stage.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  margin: 0;
+  padding: 4vh 5vw 3vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+.prf-stage.is-full .prf-stage-top {
+  display: none;
+}
+.prf-stage.is-full .prf-device,
+.prf-stage.is-full .prf-ticker {
+  width: 100%;
+  max-width: min(1500px, calc((100dvh - 34vh) * var(--prf-ar, 2.1)));
+}
+.prf-stage.is-full .prf-device {
+  margin: 0 auto 3vh;
+}
+.prf-stage.is-still {
+  cursor: none;
+}
+.prf-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.4vh;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  color: var(--ink-3);
+  transition: opacity 0.5s var(--ease);
+}
+.prf-hint > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.prf-hint button {
+  color: inherit;
+  padding: 0;
+}
+.prf-hint button:hover {
+  color: var(--ink);
+}
+.prf-stage.is-still .prf-hint {
+  opacity: 0;
+}
+@media (max-width: 767px) {
+  .prf-hint > :nth-child(2) {
+    display: none;
+  }
+}

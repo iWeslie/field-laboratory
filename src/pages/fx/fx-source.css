@@ -1,0 +1,113 @@
+/* bench selectors (te's product selectors: one per line, sm apart), the black play button and its meter */
+.fxe-selectors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  min-width: 0;
+}
+.fxe-sel {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--tu));
+  min-width: 0;
+}
+.fxe-sel-k {
+  font-size: var(--fs-10);
+  line-height: var(--lh-10);
+  color: var(--te-grey-700);
+  text-transform: lowercase;
+}
+.fxe-sel-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md);
+}
+.fxe-take {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.fxe-note {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--te-grey-900);
+}
+.fxe-note a {
+  color: var(--te-blue);
+}
+.fxe-note a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.fxe-drop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: calc(40 * var(--tu));
+  padding: 0 calc(10 * var(--tu));
+  background: #fff;
+  border: 1px solid var(--te-grey-100);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--te-grey-900);
+  transition: border-color 0.15s var(--ease);
+}
+.fxe-drop span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fxe-drop.is-drag {
+  border-color: var(--te-black);
+}
+
+/* te's add-to-cart: full width, 50 units, fs-20 */
+.fxe-buy {
+  display: flex;
+  flex-direction: column;
+}
+.fxe-play.btn {
+  height: calc(50 * var(--tu));
+  min-height: 44px;
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+}
+.fxe-meter {
+  position: relative;
+  display: block;
+  height: 1px;
+  margin-top: -1px;
+  overflow: hidden;
+}
+.fxe-meter-bar {
+  position: absolute;
+  inset: 0;
+  background: var(--te-green);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.fxe-meter-bar[data-hot='1'] {
+  background: var(--te-orange);
+}
+
+@media (max-width: 767px) {
+  /* te's mobile buy: a yellow square, black text, big and thin */
+  .fxe-play.btn {
+    width: calc(105 * var(--tu));
+    height: calc(105 * var(--tu));
+    padding: 0;
+    background: var(--te-yellow);
+    color: var(--te-black);
+    font-size: var(--fs-30);
+    line-height: var(--lh-30);
+    font-weight: var(--fw-thin);
+    border-radius: calc(12.5 * var(--tu));
+  }
+  .fxe-meter {
+    display: none;
+  }
+}

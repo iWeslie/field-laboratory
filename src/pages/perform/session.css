@@ -1,0 +1,199 @@
+/* perform · tape session wizard. prefix prs-. numbered steps like te's user guides, on black: hairline rows, no
+   boxes. */
+.prs {
+  min-width: 0;
+}
+
+.prs-notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  color: var(--ink);
+}
+.prs-notice-err {
+  color: var(--ink-3);
+}
+.prs-notice-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.prs-notice-link {
+  color: var(--ink-2);
+}
+.prs-notice-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.prs-other {
+  color: var(--te-orange);
+  margin-bottom: var(--space-sm);
+}
+.prs-intro li {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: 0.75em 0;
+  border-top: 1px solid #272727;
+  color: var(--ink-2);
+}
+.prs-intro li:last-child {
+  border-bottom: 1px solid #272727;
+}
+.prs-intro span {
+  color: var(--ink-3);
+}
+.prs-start {
+  margin-top: var(--space-lg);
+  max-width: calc(320 * var(--u));
+}
+.prf .prs-start .btn {
+  font-size: var(--fs-30);
+  line-height: var(--lh-30);
+  font-weight: var(--fw-thin);
+}
+
+.prs-steps {
+  border-top: 1px solid #272727;
+}
+.prs-step {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid #272727;
+  color: var(--ink-3);
+  transition: color 0.2s var(--ease);
+}
+.prs-step.is-current,
+.prs-step.is-arm {
+  color: var(--ink);
+}
+.prs-step.is-skipped {
+  opacity: 0.45;
+}
+.prs-n {
+  padding-top: 0.25em;
+  font-size: max(12px, var(--fs-15));
+}
+.prs-step.is-current .prs-n {
+  color: var(--te-orange);
+}
+.prs-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+}
+.prs-state {
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+.prs-step.is-recorded .prs-state {
+  color: var(--signal);
+}
+.prs-step.is-recording .prs-state {
+  color: var(--te-orange);
+}
+.prs-step.is-stopped .prs-state {
+  color: var(--te-yellow);
+}
+.prs-step.is-arm.is-current .prs-state {
+  color: var(--ink);
+}
+
+.prs-do {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  max-width: 62ch;
+  color: var(--ink-2);
+  animation: prs-in 0.25s var(--ease);
+}
+@keyframes prs-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.prs-note {
+  color: var(--te-yellow);
+}
+.prs-btns {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-top: 0.2em;
+}
+.prs-btns .btn {
+  min-width: 9em;
+}
+.prs-pass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  color: var(--ink);
+}
+.prs-rec {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--round);
+  background: var(--te-orange);
+  animation: prs-blink 1s steps(2, jump-none) infinite;
+}
+@keyframes prs-blink {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
+
+.prs-err {
+  margin-top: var(--space-md);
+  color: var(--te-orange);
+}
+.prs-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.prs-countin {
+  width: 13em;
+  max-width: 60%;
+}
+.prf .prs-end {
+  color: var(--ink-2);
+  font-size: max(13px, var(--fs-15));
+}
+.prf .prs-end:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+@media (max-width: 767px) {
+  .prs-step,
+  .prs-intro li {
+    grid-template-columns: 1.8em minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+  .prs-title {
+    flex-direction: column;
+    gap: 0.1em;
+  }
+  .prs-btns .btn {
+    flex: 1;
+  }
+}

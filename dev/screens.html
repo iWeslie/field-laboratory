@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- dev-only harness (not part of the build): renders the virtual OP–1 field's oled views through the real
+     renderer + device store, with simulated time and the notes of a generated song.
+     http://localhost:5178/dev/screens.html?shots=tape,mixer,synth:fm@2,drum:dbox@0,lfo:tremolo@3&t=3&scale=2
+     shot = view[:arg][@track]. views: tape mixer eq out masterfx fx synth drum envelope lfo seq tempo idle
+     arg: engine (synth/drum), lfo name (lfo), sequencer (seq), effect id (fx/masterfx).
+     tw=blue:0.8 twists an encoder on the shown page at t-1.2 s. style=lofi… seed=7 cols=2 -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        background: #1a1a1a;
+        color: #888;
+        font: 11px sans-serif;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        padding: 3px 0;
+      }
+      canvas {
+        display: block;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import '@fontsource-variable/inter-tight/wght.css'
+      import { generateSong } from '/src/music/generator.ts'
+      import { useApp } from '/src/state/store.ts'
+      import { applyDeviceAction, keyIndexFor, resetDevice, useDevice } from '/src/device/state.ts'
+      import { kickLevel, movePage, noteStep, noteTransport, startSweep } from '/src/device/anim.ts'
+      import { createScreenRenderer } from '/src/device/screens/render.ts'
+      import { setSequencerOverride } from '/src/device/screens/seq/index.ts'
+
+      const q = new URLSearchParams(location.search)
+      const shots = (q.get('shots') ?? 'tape').split(',').filter(Boolean)
+      const scale = Number(q.get('scale') ?? 2)
+      const tEnd = Number(q.get('t') ?? 3)
+      const style = q.get('style') ?? 'synthwave'
+      const seed = Number(q.get('seed') ?? 7)
+      const tw = q.get('tw')
+      // bare=1: canvases only, flush at 0,0 (for overlay comparisons)
+      if (q.get('bare') === '1') document.body.style.cssText = 'padding:0;gap:0;background:#0a0b08'
+      const song = generateSong({ styleId: style, seed })
+      useApp.setState({ songs: [song], currentSongId: song.id })
+      await document.fonts.ready
+
+      const ENC = ['blue', 'green', 'white', 'orange']
+      for (const shot of shots) {
+        const [head, trackS] = shot.split('@')
+        const [view, arg] = head.split(':')
+        const track = trackS !== undefined ? Number(trackS) : view === 'drum' ? 0 : view === 'synth' ? 2 : 1
+        resetDevice()
+        setSequencerOverride(null)
+        if (view === 'lfo' && arg) song.tracks[track].lfo = arg
+        if (view === 'fx' && arg) song.tracks[track].fx = arg
+        if (view === 'masterfx' && arg) song.masterFx = { id: arg, params: [0.5, 0.5, 0.5, 0.5] }
+        applyDeviceAction({ type: 'focus', track })
+        if ((view === 'synth' || view === 'drum') && arg)
+          applyDeviceAction({ type: 'engine', track, engine: arg.replace('_', ' ') })
+        const T0 = performance.now()
+        noteTransport(true, 0, T0)
+        // pv=0.1,0.5,…: preset the shown page's four knobs (long ago, so they read as untouched)
+        const pvq = q.get('pv')
+        const pageOf = (v) =>
+          v === 'masterfx'
+            ? 'masterFx'
+            : v === 'fx'
+              ? 'fx'
+              : v === 'eq'
+                ? 'eq'
+                : v === 'envelope'
+                  ? 'envelope'
+                  : v === 'lfo'
+                    ? 'lfo'
+                    : v === 'synth' || v === 'drum'
+                      ? 'engine'
+                      : v === 'mixer'
+                        ? 'mixer'
+                        : v === 'out'
+                          ? 'out'
+                          : v === 'seq'
+                            ? 'seq'
+                            : v === 'tempo'
+                              ? 'tempo'
+                              : 'tape'
+        if (pvq) pvq.split(',').forEach((v, k) => movePage(pageOf(view), ENC[k], Number(v), 0, T0 - 60000))
+        useDevice.setState({ playing: true, bpm: song.bpm })
+        switch (view) {
+          case 'tape':
+            applyDeviceAction({ type: 'mode', mode: 'tape' })
+            applyDeviceAction({ type: 'track', track })
+            break
+          case 'mixer':
+            applyDeviceAction({ type: 'mode', mode: 'mixer' })
+            break
+          case 'eq':
+            applyDeviceAction({ type: 'mode', mode: 'mixer' })
+            applyDeviceAction({ type: 'track', track: 1 })
+            break
+          case 'masterfx':
+            applyDeviceAction({ type: 'mode', mode: 'mixer' })
+            applyDeviceAction({ type: 'track', track: 2 })
+            break
+          case 'out':
+            applyDeviceAction({ type: 'mode', mode: 'mixer' })
+            applyDeviceAction({ type: 'track', track: 3 })
+            break
+          case 'envelope':
+            applyDeviceAction({ type: 'track', track: 1 })
+            break
+          case 'fx':
+            applyDeviceAction({ type: 'track', track: 2 })
+            break
+          case 'lfo':
+            applyDeviceAction({ type: 'track', track: 3 })
+            break
+          case 'seq':
+            if (arg) setSequencerOverride(arg)
+            applyDeviceAction({ type: 'screen', view: 'sequencer' })
+            break
+          case 'tempo':
+            applyDeviceAction({ type: 'screen', view: 'tempo' })
+            break
+          case 'idle':
+            applyDeviceAction({ type: 'screen', view: 'idle' })
+            break
+        }
+        const fig = document.createElement('figure')
+        const c = document.createElement('canvas')
+        c.width = 320 * scale
+        c.height = 160 * scale
+        const cap = document.createElement('figcaption')
+        cap.textContent = shot
+        c.style.width = 320 * scale + 'px'
+        if (q.get('bare') === '1') {
+          c.style.borderRadius = '0'
+          fig.append(c)
+        } else fig.append(c, cap)
+        document.body.append(fig)
+        const ctx = c.getContext('2d', { alpha: false })
+        const r = createScreenRenderer()
+        const stepMs = 60000 / song.bpm / 4
+        const notes = song.tracks.map((t) => [...t.notes].sort((a, b) => a.step - b.step))
+        const cursor = [0, 0, 0, 0]
+        const offs = []
+        let lastStep = -1
+        let twisted = false
+        let cost = 0
+        const frames = Math.round(tEnd * 60)
+        // skip the first bars when they are silent
+        const firstNote = Math.min(...notes.map((n) => (n[0] ? n[0].step : 1e9)))
+        const startStep = Math.floor(Math.max(0, firstNote) / 16) * 16 + 16
+        for (let i = 0; i <= frames; i++) {
+          const now = T0 + (i * 1000) / 60
+          const st = startStep + (now - T0) / stepMs
+          const whole = Math.floor(st)
+          if (whole !== lastStep) {
+            lastStep = whole
+            noteStep(whole, now)
+            useDevice.setState({ tapePosition: Math.min(1, whole / (song.bars * 16)) })
+            for (let t = 0; t < 4; t++) {
+              const list = notes[t]
+              while (cursor[t] < list.length && list[cursor[t]].step < whole) cursor[t]++
+              while (cursor[t] < list.length && list[cursor[t]].step < whole + 1) {
+                const n = list[cursor[t]++]
+                kickLevel(t, n.velocity, now)
+                if (t === track) {
+                  const k = keyIndexFor(t, n.pitch, n.drum)
+                  if (k !== null) {
+                    useDevice.setState({ keys: { ...useDevice.getState().keys, [k]: n.velocity } })
+                    offs.push({ at: whole + Math.max(0.5, n.length), k })
+                  }
+                }
+              }
+            }
+            for (let j = offs.length - 1; j >= 0; j--) {
+              if (offs[j].at <= whole) {
+                const keys = { ...useDevice.getState().keys }
+                delete keys[offs[j].k]
+                useDevice.setState({ keys })
+                offs.splice(j, 1)
+              }
+            }
+          }
+          if (tw && !twisted && i / 60 >= tEnd - 1.2) {
+            twisted = true
+            for (const part of tw.split('+')) {
+              const [e, v] = part.split(':')
+              startSweep(e, Number(v), 0.6, now, pageOf(view))
+            }
+          }
+          const b0 = performance.now()
+          r.draw(ctx, c.width, c.height, now)
+          if (i > frames - 60) cost += performance.now() - b0
+        }
+        cap.textContent = `${shot} · ${(cost / 60).toFixed(2)} ms/frame`
+      }
+      document.title = 'ready'
+    </script>
+  </body>
+</html>

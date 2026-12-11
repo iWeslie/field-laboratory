@@ -1,0 +1,90 @@
+/* te's messages (app-context.css): fixed at the bottom right on desktop — 400u wide, 60u tall, 10u padding,
+   10u radius, the one shadow te uses (0 2u 8u rgb(0 0 0/.5)); success is green, error red, neutral #e5e5e5.
+   on phones they span the width (22.5u margins), 95u tall, 7.5u radius, 5u off the bottom. */
+.toast-stack {
+  --toast-height: calc(0.193878 * var(--client-width));
+  --toast-radius: calc(0.0153061 * var(--client-width));
+  --toast-shadow: rgb(0 0 0 / 0.5) 0 calc(0.00408163 * var(--client-width)) calc(0.0163265 * var(--client-width));
+  position: fixed;
+  left: var(--space-lg);
+  right: var(--space-lg);
+  bottom: var(--space-xs);
+  z-index: calc(var(--z-modal) + 10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .toast-stack {
+    --toast-height: calc(0.0612245 * var(--client-width));
+    --toast-radius: calc(0.0102041 * var(--client-width));
+    --toast-shadow: rgb(0 0 0 / 0.5) 0 calc(0.00204082 * var(--client-width)) calc(0.00816327 * var(--client-width));
+    /* te: right of the bag overlay (2 × 0.7vw + 3.25vw), 1.25vw up */
+    left: auto;
+    right: calc(0.7vw * 2 + 3.25vw);
+    bottom: 1.25vw;
+    width: calc(0.408163 * var(--client-width));
+  }
+}
+.toast {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--toast-height);
+  padding: var(--space-sm);
+  background: var(--te-grey-100);
+  color: var(--te-black);
+  border-radius: var(--toast-radius);
+  box-shadow: var(--toast-shadow);
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  font-weight: var(--fw-light);
+  text-align: left;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: toast-in 0.2s ease-in backwards;
+  transition:
+    box-shadow 0.2s,
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+@media (min-width: 768px) {
+  .toast {
+    font-size: var(--fs-15);
+    line-height: var(--lh-15);
+  }
+}
+.toast-success {
+  background: var(--success);
+  color: #fff;
+}
+.toast-error {
+  background: var(--error);
+  color: #fff;
+}
+.toast.is-leaving {
+  box-shadow: none;
+  opacity: 0;
+  transform: translateY(25%);
+}
+.toast:focus-visible {
+  outline: 1px solid var(--te-blue);
+  outline-offset: 2px;
+}
+.toast-text {
+  overflow-wrap: anywhere;
+}
+/* te's messages carry no status dot: the colour is the status */
+.toast-dot {
+  display: none;
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(calc(100% + 1.25vw));
+  }
+  to {
+    transform: none;
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- type calibration (dev only): te's header words set with our header css at te's own positions, so the
+     inter tight sizes/weights can be measured against a te.com capture at the same width.
+     http://localhost:5178/src/ui/dev/type.html -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>type calibration</title>
+    <style>
+      html,
+      body {
+        background: #fff !important;
+        margin: 0;
+      }
+      .frame {
+        position: relative;
+        height: calc(80 * var(--u));
+        color: #000;
+      }
+      .col {
+        position: absolute;
+        top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hdr frame">
+      <span class="hdr-word">teenage<br />engineering</span>
+      <div class="col" style="left: calc(195 * var(--u))">
+        <div class="hdr-txt">
+          <span class="hdr-h">products</span>
+          <ul class="hdr-sub">
+            <li>instruments</li>
+            <li>audio</li>
+            <li>designs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col" style="left: calc(345 * var(--u))">
+        <div class="hdr-txt">
+          <span class="hdr-h">store</span>
+          <ul class="hdr-sub">
+            <li>visit store</li>
+            <li>cart &amp; checkout</li>
+            <li>deals</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col" style="left: calc(495 * var(--u))">
+        <div class="hdr-txt">
+          <span class="hdr-h">latest</span>
+          <ul class="hdr-sub">
+            <li>newsletter</li>
+            <li>instagram</li>
+            <li>now</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col" style="left: calc(645 * var(--u))">
+        <div class="hdr-txt">
+          <span class="hdr-h">finder</span>
+          <ul class="hdr-sub">
+            <li>guides &amp; downloads</li>
+            <li>support</li>
+            <li>search</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div style="padding: 0 calc(45 * var(--u))">
+      <p class="fs-15" style="margin-top: 20px">EP–2350 FX–MIC</p>
+      <p class="fs-15">59 €</p>
+      <p class="fs-15" style="margin-top: 20px; color: #767676">all products pocket operators field system</p>
+    </div>
+    <!-- te /guides/op-1 at 1280: "notice. read this first." te-40 300 at 36u, #4d4d4d on #f0efea, box top 871px -->
+    <div style="position: absolute; top: 871px; left: 0; right: 0; height: 80px; background: #f0efea; color: #4d4d4d">
+      <p class="fs-40 calib-40" style="text-align: center">notice. read this first.</p>
+    </div>
+    <!-- te /guides/op-1 header: "OP–1" te-40 thin at 36u, #4d4d4d on #f0efea (glyphs at 60..155 × 140..175) -->
+    <div
+      style="position: absolute; top: 120px; left: 0; width: 300px; height: 80px; background: #f0efea; color: #4d4d4d"
+    >
+      <p class="fs-40 calib-t40" style="padding: 10px 0 0 59px">OP–1</p>
+    </div>
+    <script type="module">
+      import '/src/ui/tokens.css'
+      import '/src/ui/components/header.css'
+      // ?sw=200&hw=200&ww=200&dy=0.5 override the sublink / heading / wordmark weights for calibration
+      const q = new URLSearchParams(location.search)
+      const css = []
+      if (q.get('sw')) css.push(`.hdr-sub { font-weight: ${q.get('sw')} !important }`)
+      if (q.get('hw')) css.push(`.hdr-h { font-weight: ${q.get('hw')} !important }`)
+      if (q.get('ww')) css.push(`.hdr-word { font-weight: ${q.get('ww')} !important }`)
+      if (q.get('w40')) css.push(`.calib-40 { font-weight: ${q.get('w40')} !important }`)
+      if (q.get('ls40')) css.push(`.calib-40 { letter-spacing: ${q.get('ls40')} !important }`)
+      if (q.get('wt40')) css.push(`.calib-t40 { font-weight: ${q.get('wt40')} !important }`)
+      if (q.get('lst40')) css.push(`.calib-t40 { letter-spacing: ${q.get('lst40')} !important }`)
+      if (q.get('sc')) css.push(`.hdr-sub { color: ${q.get('sc')} !important }`)
+      const st = document.createElement('style')
+      st.textContent = css.join('\n')
+      document.head.append(st)
+    </script>
+  </body>
+</html>

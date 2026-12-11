@@ -1,0 +1,185 @@
+/* bench, below the band: preset cards, te's spec band with the size-guide table, related effects. */
+
+/* ---------------------------------------------------------------- presets */
+.fxe-knobs {
+  width: 72%;
+  height: 72%;
+  overflow: visible;
+}
+.fxe-knob-ring {
+  fill: none;
+  stroke: var(--te-grey-300);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.fxe-knob-tick {
+  fill: none;
+  stroke: var(--te-grey-700);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.fxe-knob-ptr {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.tes-card.is-current .tes-card-act {
+  color: var(--te-grey-700);
+}
+.tes-card.is-current .tes-card-title::before {
+  content: '● ';
+  font-size: 0.7em;
+  vertical-align: 0.15em;
+  color: var(--te-black);
+}
+.fxe-del {
+  width: 28px;
+  height: 28px;
+  font-size: var(--fs-20);
+  line-height: 1;
+  color: var(--te-grey-700);
+}
+.fxe-del:hover {
+  color: var(--te-black);
+}
+
+.fxe-save {
+  gap: 0;
+}
+.fxe-save .tes-card-details {
+  text-align: center;
+}
+.fxe-save-img {
+  position: relative;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.fxe-save-img .fxe-knobs {
+  width: 52%;
+  height: 52%;
+  margin: 4% 0 8%;
+  opacity: 0.85;
+}
+.fxe-input {
+  width: 100%;
+  padding: calc(10 * var(--tu));
+  background: #fff;
+  border: 1px solid var(--te-grey-100);
+  border-radius: 0;
+  font-size: var(--fs-15);
+  line-height: 1.5em;
+  color: #000;
+  text-align: center;
+}
+.fxe-input::placeholder {
+  color: var(--te-grey-700);
+}
+.fxe-input:focus {
+  outline: none;
+  border-color: #bfbfbf;
+}
+
+/* ---------------------------------------------------------------- spec band */
+.fxe-specs {
+  margin-top: var(--space-xl);
+}
+.fxe-desc {
+  color: var(--te-black);
+}
+.fxe-midi {
+  color: var(--te-grey-700);
+}
+
+/* te's size-guide table: grey-500 cells, right-aligned, hairline #e5e5e5 tops, row heads #4d4d4d, the
+   selected column (defaults) in black */
+.fxe-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--te-grey-500);
+}
+.fxe-table th,
+.fxe-table td {
+  padding: 0.5em 0 0.5em 0.75em;
+  border-top: 1px solid var(--te-grey-100);
+  font-weight: inherit;
+  text-align: right;
+  white-space: nowrap;
+}
+.fxe-table thead th {
+  border-top: 0;
+  padding-top: 0;
+}
+.fxe-table th[scope='row'] {
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+  color: var(--te-grey-900);
+}
+.fxe-table thead th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.fxe-table .fxe-param {
+  text-align: left;
+  color: var(--te-grey-900);
+}
+.fxe-table thead th:nth-child(2) {
+  text-align: left;
+}
+.fxe-table .is-sel {
+  color: var(--te-black);
+}
+.fxe-enc-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.fxe-cap {
+  width: 0.75em;
+  height: auto;
+  flex: none;
+  color: var(--te-grey-700);
+}
+
+/* ---------------------------------------------------------------- related */
+.fxe-related {
+  margin-bottom: var(--space-xl);
+}
+.fxe-related .fxi-glass {
+  width: 84cqw;
+}
+.fxe-related .tes-card-hit:hover .fxi-glass {
+  transform: scale(1.02);
+}
+
+@media (max-width: 767px) {
+  .fxe-table-wrap {
+    overflow-x: auto;
+  }
+  .fxe-table {
+    font-size: var(--fs-15);
+  }
+  /* no keyboard on a phone */
+  .fxe-keysec {
+    display: none;
+  }
+  .fxe-related .fxi-glass {
+    width: 86cqw;
+  }
+  /* the save card reads like its neighbours: well first, caption under it */
+  .fxe-save {
+    gap: var(--tes-pad);
+  }
+  .fxe-save .tes-card-img {
+    order: -1;
+  }
+  .fxe-save .tes-card-details {
+    align-items: flex-start;
+    padding-left: var(--tes-pad);
+    text-align: left;
+  }
+  .fxe-save .fxe-input {
+    font-size: var(--fs-20);
+  }
+}

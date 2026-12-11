@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- dev-only harness for the fazer + grid screens (not part of the build): renders frames of a scripted run.
+     http://localhost:5178/dev/fazer-grid.html?id=grid&p=0.48,0.48,0.48,0.25&frames=0.5&scale=4
+       frames=t1,t2,…   capture times (s) of one continuous run from t = 0 (60 fps steps)
+       ev=t:i=v;…       encoder moves: at time t set param i to v (touched like the device host: 1 on the
+                        move, then a linear 1.5 s decay)
+       hits=t1,t2,…     audio onsets: the input level jumps to `level` and decays (grid read head, fazer drops)
+       level=0.6        steady input level (0 = silent)
+       probe=1          feed a synthetic probe (grid: head/rows/loopSec/inEnv/wetEnv; fazer: phase/env)
+       t0=5             start the screen clock at t0 (skips intros, like the effect tiles)
+       cols=4, label=0  layout
+     headless: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+       --window-size=1280,640 --virtual-time-budget=4000 --screenshot=out.png "<url>" -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        background: #1a1a1a;
+        color: #aaa;
+        font: 11px sans-serif;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+      }
+      body.lab {
+        gap: 6px;
+        padding: 6px;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        padding: 2px 0;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      // the two effects are imported directly (not via the registry) so a half-saved sibling effect can't break this page
+      const q = new URLSearchParams(location.search)
+      const id = q.get('id') ?? 'grid'
+      const def =
+        id === 'fazer'
+          ? (await import('/src/fx/effects/fazer/index.ts')).fazer
+          : (await import('/src/fx/effects/grid/index.ts')).grid
+      const scale = Number(q.get('scale') ?? 4)
+      const label = q.get('label') !== '0'
+      if (label) document.body.classList.add('lab')
+      const frames = (q.get('frames') ?? '1')
+        .split(',')
+        .map(Number)
+        .sort((a, b) => a - b)
+      const t0 = Number(q.get('t0') ?? 0)
+      const params = q.has('p') ? q.get('p').split(',').map(Number) : def.params.map((p) => p.default)
+      const evs = (q.get('ev') ?? '')
+        .split(';')
+        .filter(Boolean)
+        .map((s) => {
+          const [t, rest] = s.split(':')
+          const [i, v] = rest.split('=')
+          return { t: Number(t), i: Number(i), v: Number(v) }
+        })
+        .sort((a, b) => a.t - b.t)
+      const hits = (q.get('hits') ?? '').split(',').filter(Boolean).map(Number)
+      const steady = Number(q.get('level') ?? 0)
+      const useProbe = q.get('probe') === '1'
+      const mem = {}
+      const lastMove = [-99, -99, -99, -99]
+      const dt = 1 / 60
+      const tEnd = frames[frames.length - 1]
+      let fi = 0
+      let ei = 0
+      const probe = {}
+      for (let k = 0; k <= Math.round(tEnd / dt) + 1 && fi < frames.length; k++) {
+        const t = k * dt
+        while (ei < evs.length && evs[ei].t <= t + 1e-6) {
+          params[evs[ei].i] = evs[ei].v
+          lastMove[evs[ei].i] = evs[ei].t
+          ei++
+        }
+        const touched = lastMove.map((lt) => (t - lt < 0 ? 0 : Math.max(0, 1 - Math.max(0, t - lt - dt) / 1.5)))
+        let hitLv = 0
+        for (const h of hits) if (t >= h) hitLv = Math.max(hitLv, Math.exp(-(t - h) * 5))
+        const level = Math.min(1, steady + hitLv * 0.9)
+        if (useProbe && id === 'grid') {
+          const rows = 1 + Math.round(15 * params[1])
+          const rowSec = Math.pow(2, 7.5 * params[0]) / 1000
+          const loopSec = Math.min(2.5, rows * rowSec)
+          Object.assign(probe, {
+            head: ((t + t0) / loopSec) % 1,
+            rows,
+            rowSec,
+            loopSec,
+            row: 0,
+            inEnv: level * 0.45,
+            wetEnv: level * 0.3,
+            gain: 1.08 * Math.pow(params[2], 0.7),
+          })
+        } else if (useProbe && id === 'fazer') {
+          const rate = 0.02 * Math.pow(500, params[2])
+          Object.assign(probe, { phase: ((t + t0) * rate) % 1, env: level * 0.4, outEnv: level * 0.35 })
+        }
+        const shot = Math.abs(t - frames[fi]) < dt / 2 || (t > frames[fi] && fi < frames.length)
+        let g = null
+        let c = null
+        if (shot) {
+          c = document.createElement('canvas')
+          c.width = 320 * scale
+          c.height = 160 * scale
+          c.style.width = c.width + 'px'
+          g = c.getContext('2d')
+        } else {
+          if (!window.__scratch) {
+            const sc = document.createElement('canvas')
+            sc.width = 320 * scale
+            sc.height = 160 * scale
+            window.__scratch = sc.getContext('2d')
+          }
+          g = window.__scratch
+        }
+        g.setTransform(scale, 0, 0, scale, 0, 0)
+        g.globalAlpha = 1
+        g.fillStyle = '#0a0b09'
+        g.fillRect(0, 0, 320, 160)
+        g.save()
+        def.draw(g, {
+          t: t + t0,
+          dt,
+          params: [...params],
+          touched,
+          level,
+          probe: useProbe ? probe : null,
+          bpm: 120,
+          playing: true,
+          master: false,
+          mem,
+        })
+        g.restore()
+        if (shot) {
+          const fig = document.createElement('figure')
+          fig.append(c)
+          if (label) {
+            const cap = document.createElement('figcaption')
+            cap.textContent = `t ${frames[fi].toFixed(3)} · ${params.map((v) => v.toFixed(2)).join(' ')}`
+            fig.append(cap)
+          }
+          document.body.append(fig)
+          fi++
+        }
+      }
+      document.title = 'ready'
+    </script>
+  </body>
+</html>

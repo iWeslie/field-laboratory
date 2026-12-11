@@ -1,0 +1,699 @@
+/* guide (gd-). set like te's OP–1 field guide page (teenage.engineering/guides/op-1), measured at 1280:
+   one design unit u = 1/980 of the width (1/490 under 768). title row 100u from the top of the page
+   (20u under the 80u header), line drawing 801u wide, "notice. read this first." between full-bleed
+   hairlines, "index" with two columns of 18u links, "what you need" in 215u bordered squares, a full-bleed
+   black hairline, then the manual: 370u pages with 10u corners, two to a spread, "back to index" over each. */
+
+.gd {
+  --u: calc(var(--client-width) / 980);
+  --gd-gap: calc(10 * var(--u));
+  /* te type scale: s 9/10 · m 13/15 · l 18/20 · xl 36/40, with readable floors on small screens */
+  --gd-s: max(11px, calc(9 * var(--u)));
+  --gd-s-lh: max(12.5px, calc(10 * var(--u)));
+  --gd-m: max(13px, calc(13 * var(--u)));
+  --gd-m-lh: max(15px, calc(15 * var(--u)));
+  --gd-l: max(15px, calc(18 * var(--u)));
+  --gd-l-lh: max(17px, calc(20 * var(--u)));
+  --gd-xl: max(26px, calc(36 * var(--u)));
+  --gd-xl-lh: max(29px, calc(40 * var(--u)));
+  --gd-grey: #4d4d4d;
+  --gd-black: #0f0e12;
+  --gd-rule: #7f7f7f;
+  --gd-hair: 1px;
+  color: var(--gd-black);
+}
+/* te draws its hairlines at half a pixel on dense screens */
+@media (min-resolution: 2dppx) {
+  .gd {
+    --gd-hair: 0.5px;
+  }
+}
+
+/* display lines: te-40 light. inter tight a touch lighter and tighter, with univers' wider word space */
+.gd-title,
+.gd-notice-title,
+.gd-sechead-t,
+.gd-open-t {
+  font-size: var(--gd-xl);
+  line-height: var(--gd-xl-lh);
+  font-weight: var(--fw-light-40);
+  letter-spacing: -0.035em;
+  word-spacing: 0.06em;
+}
+
+/* ---------------------------------------------------------------- title row */
+.gd-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* one 40u line, like te: the two-line subtitle hangs below it */
+  grid-template-rows: var(--gd-xl-lh);
+  column-gap: var(--gd-gap);
+  align-items: start;
+  padding-top: calc(20 * var(--u));
+  color: var(--gd-grey);
+}
+.gd-head-name {
+  grid-column: 1 / span 3;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(8 * var(--u));
+  min-width: 0;
+}
+.gd-title {
+  color: var(--gd-grey);
+  white-space: nowrap;
+}
+.gd-head .chip {
+  flex: none;
+  height: auto;
+  margin-top: calc(6 * var(--u));
+  padding: 0.05em 0.35em 0.1em;
+  border-width: var(--gd-hair);
+  border-radius: calc(3 * var(--u));
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-grey);
+}
+.gd-head-sub,
+.gd-head-doc {
+  margin-top: calc(3 * var(--u));
+  font-size: var(--gd-l);
+  line-height: var(--gd-l-lh);
+  font-weight: var(--fw-thin);
+}
+.gd-head-sub {
+  grid-column: 4 / span 2;
+}
+.gd-head-doc {
+  grid-column: 6 / span 2;
+}
+.gd-head-ja {
+  grid-column: 8 / span 2;
+  margin-top: calc(7 * var(--u));
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  /* kana have no thin cut: the light one sets as dark as te's */
+  font-weight: var(--fw-light);
+}
+.gd-head-ver {
+  grid-column: 12;
+  justify-self: end;
+  margin: calc(5 * var(--u)) calc(10 * var(--u)) 0 0;
+  font-size: var(--gd-s);
+  line-height: var(--gd-s-lh);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- device drawing + "download as PDF" */
+.gd-figure {
+  width: calc(801 * var(--u));
+  max-width: 100%;
+  margin: calc(70 * var(--u)) auto 0;
+}
+.gd-op1 {
+  width: 100%;
+}
+.gd-pdf {
+  min-height: var(--gd-m-lh);
+  margin-top: calc(98 * var(--u));
+  text-align: right;
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+}
+.gd-pdf-a {
+  padding: 0;
+  font-weight: var(--fw-thin);
+  color: var(--gd-grey);
+}
+.gd-pdf-a:hover,
+.gd-back-a:hover,
+.gd-index-a:hover,
+.gd-a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------------------------------------------------------------- notice: full-bleed band between hairlines */
+.gd-notice {
+  margin: calc(29 * var(--u)) calc(-1 * var(--gutter)) 0;
+  padding: calc(17 * var(--u)) var(--gutter) calc(40 * var(--u));
+  border-top: var(--gd-hair) solid var(--gd-rule);
+  border-bottom: var(--gd-hair) solid var(--gd-rule);
+}
+.gd-notice-title {
+  text-align: center;
+  color: var(--gd-grey);
+}
+.gd-notice-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gd-gap);
+  row-gap: calc(20 * var(--u));
+  margin-top: calc(13 * var(--u));
+  font-size: var(--gd-s);
+  line-height: var(--gd-s-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-grey);
+}
+.gd-notice-col > * + * {
+  margin-top: var(--gd-s-lh);
+}
+.gd .status {
+  font-size: inherit;
+  gap: 0.45em;
+}
+
+/* ---------------------------------------------------------------- section heads: "index", "what you need" */
+.gd-sechead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--gd-gap);
+}
+.gd-sechead-t {
+  color: var(--gd-grey);
+}
+.gd-hint {
+  flex: none;
+  width: calc(140 * var(--u));
+  margin-top: calc(5 * var(--u));
+  font-size: var(--gd-s);
+  line-height: var(--gd-s-lh);
+  font-weight: var(--fw-thin);
+  text-align: right;
+  text-transform: lowercase;
+  color: var(--gd-grey);
+}
+
+/* ---------------------------------------------------------------- index: two columns of 18u links */
+.gd-index-wrap {
+  margin-top: calc(46 * var(--u));
+  scroll-margin-top: calc(20 * var(--u));
+}
+.gd-index-wrap:focus,
+.gd-open:focus,
+.gd-slot:focus {
+  outline: none;
+}
+.gd-index {
+  columns: 2;
+  column-gap: var(--gd-gap);
+  margin-top: calc(15.5 * var(--u));
+}
+/* flex rows: no strut under the inline-block link, so the links sit on te's 20u pitch */
+.gd-index li {
+  display: flex;
+  break-inside: avoid;
+}
+.gd-index-a {
+  display: inline-block;
+  font-size: var(--gd-l);
+  line-height: var(--gd-l-lh);
+  font-weight: var(--fw-thin);
+  color: var(--gd-grey);
+}
+
+/* ---------------------------------------------------------------- what you need: 215u squares */
+.gd-need {
+  margin-top: calc(116 * var(--u));
+}
+.gd-need-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gd-gap);
+  row-gap: calc(30 * var(--u));
+  margin-top: calc(13 * var(--u));
+}
+.gd-need-well {
+  aspect-ratio: 1;
+  border: var(--gd-hair) solid var(--gd-grey);
+}
+.gd-need-svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--gd-black);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.gd-need-svg * {
+  vector-effect: non-scaling-stroke;
+}
+.gd-need-svg .is-ink {
+  fill: var(--gd-black);
+  stroke: none;
+}
+.gd-need-svg .is-thick {
+  stroke-width: 2;
+}
+.gd-need-name {
+  margin-top: calc(18 * var(--u));
+  font-size: var(--gd-l);
+  line-height: var(--gd-l-lh);
+  font-weight: var(--fw-thin);
+  color: var(--gd-grey);
+}
+
+/* full-bleed black hairline before the manual */
+.gd-rule {
+  margin: calc(86 * var(--u)) calc(-1 * var(--gutter)) 0;
+  border: 0;
+  border-top: var(--gd-hair) solid var(--gd-black);
+}
+
+/* ---------------------------------------------------------------- the manual: spreads of two 370u pages */
+.gd-manual {
+  margin-top: calc(81 * var(--u));
+}
+.gd-row + .gd-row {
+  margin-top: calc(30 * var(--u));
+}
+.gd-back {
+  width: calc(740 * var(--u));
+  max-width: 100%;
+  margin: 0 auto calc(9 * var(--u));
+  text-align: right;
+  font-size: var(--gd-s);
+  line-height: var(--gd-s-lh);
+}
+.gd-back-a {
+  font-weight: var(--fw-thin);
+  color: #000;
+}
+.gd-spread {
+  display: grid;
+  grid-template-columns: repeat(2, calc(370 * var(--u)));
+  justify-content: center;
+}
+/* a page: four 72u columns, a title line on top and the text from 92u down, like the printed guide.
+   the outer margin is narrow, the margin at the fold wide. */
+.gd-page {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(calc(85 * var(--u)), auto) 1fr;
+  column-gap: var(--gd-gap);
+  align-content: start;
+  min-width: 0;
+  min-height: calc(256.5 * var(--u));
+  padding: calc(7 * var(--u)) calc(37 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u));
+  border: var(--gd-hair) solid var(--gd-black);
+  border-radius: calc(10 * var(--u));
+}
+.gd-page.is-r {
+  padding-left: calc(41 * var(--u));
+  padding-right: calc(10 * var(--u));
+}
+/* te's first spread is the cover alone on the right; nothing is drawn on the left */
+.gd-page.is-blank {
+  border-color: transparent;
+}
+
+/* covers: the name a third of the way down, like the printed guide's first and last pages */
+.gd-page.is-cover {
+  display: block;
+  padding: 0;
+}
+.gd-cover {
+  display: grid;
+  /* te: the name at 41u, the two grey lines from 206u of the 370u page */
+  grid-template-columns: minmax(calc(165 * var(--u)), max-content) minmax(0, 1fr);
+  align-items: start;
+  height: 100%;
+  padding: calc(84 * var(--u)) calc(37 * var(--u)) 0 calc(41 * var(--u));
+}
+.gd-cover.is-back {
+  grid-template-columns: 1fr;
+  padding-left: calc(37 * var(--u));
+}
+.gd-cover-name {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(12 * var(--u));
+  padding-right: calc(8 * var(--u));
+  white-space: nowrap;
+}
+.gd-cover-t {
+  font-size: var(--gd-xl);
+  line-height: var(--gd-xl-lh);
+  font-weight: var(--fw-light-40);
+  letter-spacing: -0.03em;
+}
+.gd-cover .chip {
+  flex: none;
+  height: auto;
+  margin-top: calc(5 * var(--u));
+  padding: 0 0.35em 0.05em;
+  border-width: var(--gd-hair);
+  border-radius: calc(2 * var(--u));
+  font-size: var(--gd-s);
+  line-height: var(--gd-s-lh);
+  font-weight: var(--fw-light);
+}
+.gd-cover-sub {
+  margin-top: calc(5 * var(--u));
+  font-size: var(--gd-s);
+  line-height: var(--gd-s-lh);
+}
+
+.gd-slot {
+  grid-column: span 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  scroll-margin-top: calc(40 * var(--u));
+}
+.gd-slot.is-wide {
+  grid-column: 1 / -1;
+}
+.gd-slot-t {
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-black);
+}
+.gd-slot-n {
+  margin-right: 0.25em;
+  color: var(--gd-rule);
+}
+.gd-slot-body {
+  min-width: 0;
+  font-size: var(--gd-s);
+  line-height: 1.24;
+  color: var(--gd-black);
+}
+.gd-slot-body > * + * {
+  margin-top: 1.1em;
+}
+.gd-open {
+  scroll-margin-top: calc(47 * var(--u));
+}
+.gd-open-t {
+  color: var(--gd-black);
+  overflow-wrap: anywhere;
+}
+.gd-open-n {
+  display: flex;
+  gap: 0.8em;
+  color: var(--gd-rule);
+}
+
+.gd-a {
+  color: var(--te-blue);
+}
+.gd-list li {
+  position: relative;
+  padding-left: 0.85em;
+}
+.gd-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+}
+.gd-steps {
+  counter-reset: gd-step;
+}
+.gd-steps li {
+  position: relative;
+  padding-left: 1.3em;
+  counter-increment: gd-step;
+}
+.gd-steps li + li,
+.gd-list li + li {
+  margin-top: 0.35em;
+}
+.gd-steps li::before {
+  content: counter(gd-step) '.';
+  position: absolute;
+  left: 0;
+  font-variant-numeric: tabular-nums;
+}
+.gd-note {
+  color: var(--gd-rule);
+}
+.gd-dot {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.45em;
+  border-radius: var(--round);
+  vertical-align: -0.03em;
+}
+.gd-tag {
+  margin-left: 0.6em;
+  color: var(--te-blue);
+}
+.gd-warn {
+  color: var(--te-red);
+}
+.gd-kbds {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}
+/* keys as the guide draws them: a thin rounded outline around the label */
+.gd .kbd {
+  height: 1.3em;
+  min-width: 1.3em;
+  padding: 0 0.3em;
+  border: var(--gd-hair) solid var(--gd-black);
+  border-radius: 0.3em;
+  background: none;
+  font-family: var(--font);
+  font-size: 0.92em;
+  vertical-align: 0.05em;
+}
+
+/* spec tables: 9u, hairline rows */
+.gd-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.gd-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.gd-table th,
+.gd-table td {
+  padding: 0.32em 0.9em 0.32em 0;
+  border-top: var(--gd-hair) solid var(--te-grey-300);
+  text-align: left;
+  vertical-align: baseline;
+  font-weight: var(--fw-light);
+}
+.gd-table th:last-child,
+.gd-table td:last-child {
+  padding-right: 0;
+}
+.gd-table thead th {
+  padding-top: 0;
+  border-top: 0;
+  color: var(--gd-rule);
+  white-space: nowrap;
+}
+.gd-table tbody tr:last-child > * {
+  border-bottom: var(--gd-hair) solid var(--te-grey-300);
+}
+/* the ten effects: a row of names, the effect in one grey line under it */
+.gd-fx tbody tr.is-sub > * {
+  padding-top: 0;
+  border-top: 0;
+}
+.gd-fx tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.gd-fx tbody:last-child tr:last-child > *,
+.gd-fx tbody:last-child th {
+  border-bottom: var(--gd-hair) solid var(--te-grey-300);
+}
+.gd-fx th,
+.gd-fx td {
+  white-space: nowrap;
+}
+.gd-fx tr.is-sub td {
+  white-space: normal;
+}
+.gd-mono {
+  font-family: var(--mono);
+  font-weight: 300;
+  font-size: 0.9em;
+  letter-spacing: 0;
+}
+.gd-nowrap {
+  white-space: nowrap;
+}
+.gd-drums tbody tr {
+  transition: background-color 0.2s var(--ease);
+}
+.gd-drums tbody tr.is-hot {
+  background: var(--te-orange);
+}
+
+/* drum keys, line art */
+.gd-keys {
+  max-width: calc(260 * var(--u));
+}
+.gd-keys svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.gd-key {
+  fill: transparent;
+  stroke: var(--gd-black);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition:
+    fill 0.2s var(--ease),
+    stroke 0.2s var(--ease);
+}
+.gd-key.is-mapped {
+  fill: var(--gd-black);
+}
+.gd-key.is-hot {
+  fill: var(--te-orange);
+  stroke: var(--te-orange);
+}
+.gd-keys-cap {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.4em;
+  color: var(--gd-rule);
+}
+
+/* ---------------------------------------------------------------- phone: te doubles every unit, pages stack */
+@media (max-width: 767px) {
+  .gd {
+    --u: calc(var(--client-width) / 490);
+  }
+
+  .gd-head {
+    row-gap: calc(4 * var(--u));
+    grid-template-rows: none;
+  }
+  .gd-head-name {
+    grid-column: 1 / span 6;
+  }
+  .gd-head-sub {
+    grid-column: 7 / span 3;
+  }
+  .gd-head-doc {
+    grid-column: 10 / span 3;
+  }
+  .gd-head-ja {
+    grid-column: 10 / span 3;
+    grid-row: 2;
+    margin-top: 0;
+  }
+  .gd-head-ver {
+    display: none;
+  }
+
+  .gd-figure {
+    width: 100%;
+    margin-top: calc(40 * var(--u));
+  }
+  .gd-pdf {
+    margin-top: calc(30 * var(--u));
+  }
+  /* te sets the notice on phones in two columns of the 13u size */
+  .gd-notice-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: var(--gd-m);
+    line-height: var(--gd-m-lh);
+  }
+  .gd-notice-col > * + * {
+    margin-top: var(--gd-m-lh);
+  }
+  .gd-need-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gd-hint {
+    width: 40%;
+  }
+
+  .gd-back {
+    width: 100%;
+  }
+  .gd-spread {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(15 * var(--u));
+  }
+  .gd-page,
+  .gd-page.is-r {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: calc(20 * var(--u));
+    min-height: 0;
+    padding: calc(7 * var(--u)) calc(10 * var(--u)) calc(12 * var(--u));
+    border-radius: calc(8 * var(--u));
+  }
+  /* the cover keeps the printed page's shape */
+  .gd-page.is-cover {
+    aspect-ratio: 370 / 256.5;
+  }
+  .gd-slot,
+  .gd-slot.is-wide {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    display: block;
+  }
+  .gd-slot-body {
+    margin-top: calc(14 * var(--u));
+  }
+  .gd-keys {
+    max-width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------- print: the manual on paper */
+@media print {
+  .gd {
+    --u: calc(100vw / 980);
+    --gutter: 0;
+    --gd-s: 7pt;
+    --gd-s-lh: 8.5pt;
+    --gd-m: 9pt;
+    --gd-m-lh: 11pt;
+    --gd-l: 10pt;
+    --gd-l-lh: 12pt;
+    --gd-xl: 18pt;
+    --gd-xl-lh: 20pt;
+    padding: 0;
+  }
+  .gd-pdf,
+  .gd-back,
+  .gd-live,
+  .gd-hint,
+  .gd-rule {
+    display: none !important;
+  }
+  .gd-figure,
+  .gd-notice,
+  .gd-need,
+  .gd-page {
+    break-inside: avoid;
+  }
+  .gd-notice {
+    margin-inline: 0;
+  }
+  .gd-index-a {
+    transition: none;
+  }
+  .gd-a {
+    color: inherit;
+  }
+  .gd-key.is-hot {
+    fill: var(--gd-black);
+    stroke: var(--gd-black);
+  }
+  .gd-drums tbody tr.is-hot {
+    background: none;
+  }
+}

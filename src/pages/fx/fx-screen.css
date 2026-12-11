@@ -1,0 +1,8 @@
+/* an effect screen canvas: 2:1, the field's near-black */
+.fxs {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  background: #0a0b08;
+}

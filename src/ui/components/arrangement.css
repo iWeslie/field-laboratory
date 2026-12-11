@@ -1,0 +1,227 @@
+/* tape overview: section band, four lanes, ruler, live head. light (paper) and dark (stage) variants. */
+.arng {
+  --arng-ink: var(--ink);
+  --arng-ink-3: var(--ink-3);
+  --arng-rule: var(--rule);
+  --arng-rule-soft: var(--rule-soft);
+  --arng-head: var(--te-orange);
+  position: relative;
+  display: flex;
+  width: 100%;
+  color: var(--arng-ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.arng.is-dark {
+  --arng-ink: #f1f2f2;
+  --arng-ink-3: #7f7f7f;
+  --arng-rule: #4d4d4d;
+  --arng-rule-soft: #272727;
+  --arng-head: var(--op-orange);
+  background: #000000;
+}
+
+/* ---------------------------------------------------------------- lane labels */
+.arng-labels {
+  flex: 0 0 auto;
+  width: 34px;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--hairline); /* matches the main column's top rule */
+}
+.arng-lane-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: max(10px, var(--fs-10));
+  line-height: 1;
+  color: var(--arng-ink);
+}
+.arng-lane-label .is-muted {
+  color: var(--arng-ink-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.arng-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--round);
+  flex: 0 0 auto;
+}
+.arng-dot-blue {
+  background: var(--op-blue);
+}
+.arng-dot-green {
+  background: var(--op-green);
+}
+.arng-dot-white {
+  background: var(--op-white);
+}
+.arng-dot-orange {
+  background: var(--op-orange);
+}
+
+/* ---------------------------------------------------------------- main column */
+.arng-main {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: var(--hairline) solid var(--arng-rule);
+  border-bottom: var(--hairline) solid var(--arng-rule);
+  touch-action: pan-y;
+}
+.arng.is-compact .arng-main {
+  border: none;
+}
+.arng.is-seekable .arng-main {
+  cursor: pointer;
+}
+.arng-main:focus-visible {
+  outline: 1px solid var(--te-blue);
+  outline-offset: 2px;
+}
+
+.arng-sections {
+  position: relative;
+  flex: 0 0 auto;
+  border-bottom: var(--hairline) solid var(--arng-rule-soft);
+}
+.arng-section {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: var(--hairline) solid var(--arng-rule);
+  padding: 4px 0 0 4px;
+  overflow: hidden;
+}
+.arng-section:first-child {
+  border-left-color: transparent;
+}
+.arng-section-name {
+  display: block;
+  font-size: max(10px, var(--fs-10));
+  line-height: 1.1;
+  color: var(--arng-ink);
+  text-transform: lowercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 4px;
+}
+.arng.is-seekable .arng-section:hover .arng-section-name {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.arng-energy {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  height: 2px;
+  width: calc((100% - 8px) * var(--energy, 0));
+  min-width: 2px;
+  background: var(--arng-ink);
+}
+
+/* compact: the band becomes a thin energy strip */
+.arng.is-compact .arng-sections {
+  border-bottom: none;
+  margin-bottom: 2px;
+}
+.arng.is-compact .arng-section {
+  padding: 0;
+  border-left: none;
+}
+.arng.is-compact .arng-section + .arng-section {
+  border-left: 1px solid transparent;
+  background-clip: padding-box;
+}
+.arng.is-compact .arng-energy {
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  height: auto;
+  width: auto;
+  opacity: calc(0.15 + 0.6 * var(--energy, 0));
+}
+
+.arng-lanes {
+  display: block;
+  width: 100%;
+  max-width: none;
+  flex: 0 0 auto;
+}
+
+.arng-ruler {
+  position: relative;
+  flex: 0 0 auto;
+  border-top: var(--hairline) solid var(--arng-rule-soft);
+}
+.arng-ruler-n {
+  position: absolute;
+  top: 3px;
+  padding-left: 3px;
+  border-left: var(--hairline) solid var(--arng-rule);
+  height: 9px;
+  font-size: 9px;
+  line-height: 9px;
+  color: var(--arng-ink-3);
+}
+
+/* ---------------------------------------------------------------- overlay: hover + head */
+.arng-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  pointer-events: none;
+}
+.arng-ph {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--arng-head);
+  will-change: left;
+}
+.arng-ph::before {
+  /* tiny tape-head cap */
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 5px;
+  height: 3px;
+  background: var(--arng-head);
+}
+.arng.is-compact .arng-ph::before {
+  display: none;
+}
+
+.arng-hover {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--arng-ink-3);
+  opacity: 0;
+  transition: opacity 0.15s var(--ease);
+}
+.arng-hover::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 2px;
+  left: 4px;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--arng-ink-3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.arng:not(.is-seekable) .arng-hover {
+  display: none;
+}

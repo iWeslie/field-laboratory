@@ -1,0 +1,285 @@
+<!doctype html>
+<!-- dev-only harness for the device screens' motion (boot, tape reels, overlays, browser, meters): runs one renderer
+     through a scripted scenario at 60 fps of simulated time and captures the canvas at the requested times.
+     http://localhost:5178/dev/screens-motion.html?sc=play&ts=0.5,0.54,0.58&scale=2&cols=3
+     sc: boot play stop rec arm countin undo help fxoff browse jog mixer out eq tempo static
+     ts: capture times (s). view=tape|mixer|… overrides the scenario's screen. bare=1: canvases only.
+     the <pre id=log> lists reel angles / speeds per capture (read it with --dump-dom). -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        background: #1a1a1a;
+        color: #888;
+        font: 11px sans-serif;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        padding: 2px 0;
+      }
+      canvas {
+        display: block;
+      }
+      pre {
+        width: 100%;
+        color: #9a9;
+        font: 10px monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import '@fontsource-variable/inter-tight/wght.css'
+      import { generateSong } from '/src/music/generator.ts'
+      import { useApp } from '/src/state/store.ts'
+      import { applyDeviceAction, keyIndexFor, resetDevice, useDevice } from '/src/device/state.ts'
+      import { kickLevel, movePage, noteStep, noteTransport, useDeviceAnim } from '/src/device/anim.ts'
+      import { createScreenRenderer } from '/src/device/screens/render.ts'
+      import { noteUndo } from '/src/device/screens/moments.ts'
+      import { setFxBypass } from '/src/audio/fxapi.ts'
+
+      const q = new URLSearchParams(location.search)
+      const sc = q.get('sc') ?? 'play'
+      const scale = Number(q.get('scale') ?? 2)
+      const cols = Number(q.get('cols') ?? 3)
+      const ts = (q.get('ts') ?? '0.5,1,1.5').split(',').map(Number)
+      const style = q.get('style') ?? 'synthwave'
+      const seed = Number(q.get('seed') ?? 7)
+      const bare = q.get('bare') === '1'
+      if (bare) document.body.style.cssText = 'padding:0;gap:0;background:#0a0b08'
+      document.body.style.width = (320 * scale + 8) * cols + 'px'
+      const song = generateSong({ styleId: style, seed })
+      useApp.setState({ songs: [song], currentSongId: song.id })
+      await document.fonts.ready
+      resetDevice()
+      const T0 = performance.now()
+      const ms = (s) => T0 + s * 1000
+      const act = (a) => applyDeviceAction(a)
+      const notes = song.tracks.map((t) => [...t.notes].sort((a, b) => a.step - b.step))
+      const firstNote = Math.min(...notes.map((n) => (n[0] ? n[0].step : 1e9)))
+      const stepMs = 60000 / song.bpm / 4
+      let playing = false
+      let playFrom = 0
+      let playStep = q.has('at')
+        ? (Number(q.get('at')) * 1000) / stepMs
+        : Math.floor(Math.max(0, firstNote) / 16) * 16 + 16
+      let lastWhole = -1
+      const cursor = [0, 0, 0, 0]
+
+      const view = q.get('view')
+      const events = []
+      const at = (s, fn) => events.push({ s, fn })
+      const play = (s, state = 'play') =>
+        at(s, (now) => {
+          act({ type: 'transport', state })
+          playing = true
+          playFrom = now
+          noteTransport(true, playStep, now)
+        })
+      const stop = (s) =>
+        at(s, (now) => {
+          act({ type: 'transport', state: 'stop' })
+          if (playing) playStep += (now - playFrom) / stepMs
+          playing = false
+          noteTransport(false, playStep, now)
+          useDevice.setState({ tapePosition: Math.min(1, playStep / (song.bars * 16)) })
+        })
+      const tape = () => {
+        act({ type: 'mode', mode: 'tape' })
+        act({ type: 'track', track: Number(q.get('track') ?? 0) })
+      }
+      useDevice.setState({ bpm: song.bpm, tapePosition: Math.min(1, playStep / (song.bars * 16)) })
+      noteTransport(false, playStep, T0)
+      switch (sc) {
+        case 'boot':
+          break
+        case 'play':
+          tape()
+          play(0.5)
+          stop(Number(q.get('stopAt') ?? 2.5))
+          break
+        case 'stop':
+          tape()
+          play(0)
+          stop(1)
+          break
+        case 'rec':
+          tape()
+          play(0.5, 'record')
+          stop(2.5)
+          break
+        case 'countin': {
+          tape()
+          const beat = 60 / song.bpm
+          for (let k = 0; k < 4; k++) at(0.3 + k * beat, () => act({ type: 'narrate', text: `${4 - k}.` }))
+          play(0.3 + 4 * beat, 'record')
+          break
+        }
+        case 'arm':
+          tape()
+          at(0.3, () => act({ type: 'button', button: 'record', down: true }))
+          play(0.8, 'record')
+          at(2, () => act({ type: 'button', button: 'record', down: false }))
+          stop(2.5)
+          break
+        case 'undo':
+          tape()
+          at(0.3, (now) => noteUndo(now))
+          break
+        case 'help':
+          tape()
+          at(0.3, () => act({ type: 'button', button: q.get('key') ?? 'tape', down: true }))
+          at(1.5, () => act({ type: 'button', button: q.get('key') ?? 'tape', down: false }))
+          break
+        case 'fxoff': {
+          const t = Number(q.get('track') ?? 2)
+          if (q.get('fx')) song.tracks[t].fx = q.get('fx')
+          act({ type: 'focus', track: t })
+          act({ type: 'track', track: 2 })
+          play(0)
+          at(0.5, () => setFxBypass(t, true))
+          at(Number(q.get('onAt') ?? 2), () => setFxBypass(t, false))
+          break
+        }
+        case 'browse': {
+          const t = Number(q.get('track') ?? 2)
+          act({ type: 'focus', track: t })
+          at(0.3, () => act({ type: 'engine', track: t, engine: q.get('to') ?? 'cluster' }))
+          break
+        }
+        case 'jog': {
+          tape()
+          const seq = [0.56, 0.47, 0.6, 0.44, 0.58, 0.5]
+          seq.forEach((v, k) => at(0.4 + k * 0.08, (now) => movePage('tape', 'blue', v, 0.04, now)))
+          break
+        }
+        case 'trick':
+          tape()
+          play(0)
+          at(Number(q.get('trickAt') ?? 0.5), (now) => {
+            act({ type: 'tape', trick: q.get('trick') ?? 'lift', amount: Number(q.get('amount') ?? 1.6) })
+            useDeviceAnim.setState({
+              trick: { trick: q.get('trick') ?? 'lift', amount: Number(q.get('amount') ?? 1.6), at: now },
+            })
+          })
+          break
+        case 'mixer':
+          act({ type: 'mode', mode: 'mixer' })
+          play(0)
+          break
+        case 'eq':
+          act({ type: 'mode', mode: 'mixer' })
+          act({ type: 'track', track: 1 })
+          play(0)
+          break
+        case 'out':
+          act({ type: 'mode', mode: 'mixer' })
+          act({ type: 'track', track: 3 })
+          play(0)
+          break
+        case 'tempo':
+          play(0)
+          act({ type: 'screen', view: 'tempo' })
+          break
+        default:
+          tape()
+      }
+      if (view) act({ type: 'screen', view })
+      // the store releases implied key presses on timers, which never fire inside this synchronous run
+      const release = () => {
+        if (sc === 'arm') useDevice.setState({ buttons: useDevice.getState().buttons.record ? { record: true } : {} })
+        else if (sc !== 'help') useDevice.setState({ buttons: {} })
+      }
+      release()
+      for (const e of events) {
+        const fn = e.fn
+        e.fn = (now) => {
+          fn(now)
+          release()
+        }
+      }
+      events.sort((a, b) => a.s - b.s)
+
+      const c = document.createElement('canvas')
+      c.width = 320 * scale
+      c.height = 160 * scale
+      const ctx = c.getContext('2d', { alpha: false })
+      const r = createScreenRenderer()
+      const log = []
+      const end = Math.max(...ts)
+      const grid = []
+      for (let i = 0; i <= Math.ceil(end * 60); i++) grid.push(i / 60)
+      const times = [...new Set([...grid, ...ts])].sort((a, b) => a - b)
+      let ev = 0
+      let prevAng = null
+      const perf = { n: 0, sum: 0, max: 0 }
+      for (const s of times) {
+        const now = ms(s)
+        while (ev < events.length && events[ev].s <= s + 1e-9) events[ev++].fn(now)
+        if (playing) {
+          const st = playStep + (now - playFrom) / stepMs
+          const whole = Math.floor(st)
+          if (whole !== lastWhole) {
+            lastWhole = whole
+            noteStep(whole, now)
+            useDevice.setState({ tapePosition: Math.min(1, whole / (song.bars * 16)) })
+            for (let t = 0; t < 4; t++) {
+              const list = notes[t]
+              while (cursor[t] < list.length && list[cursor[t]].step < whole) cursor[t]++
+              while (cursor[t] < list.length && list[cursor[t]].step < whole + 1)
+                kickLevel(t, list[cursor[t]++].velocity, now)
+            }
+          }
+        }
+        const t0 = performance.now()
+        r.draw(ctx, c.width, c.height, now)
+        const dtMs = performance.now() - t0
+        if (s > 0.2) {
+          perf.n++
+          perf.sum += dtMs
+          perf.max = Math.max(perf.max, dtMs)
+        }
+        if (ts.some((x) => Math.abs(x - s) < 1e-9)) {
+          const rl = r.memory().ext.reels
+          const deg = rl ? [(-rl.angL * 180) / Math.PI, (-rl.angR * 180) / Math.PI] : [0, 0]
+          const d = prevAng
+            ? [deg[0] - prevAng.a[0], deg[1] - prevAng.a[1]].map((x) => (x / (s - prevAng.s)).toFixed(0))
+            : ['-', '-']
+          prevAng = { a: deg, s }
+          log.push(
+            `t=${s.toFixed(3)} L=${deg[0].toFixed(1)} R=${deg[1].toFixed(1)} ccw°/s L=${d[0]} R=${d[1]} v=${rl ? rl.v.toFixed(3) : '-'} ${JSON.stringify((({ mode, track, focus, muted, view, recording, playing }) => ({ mode, track, focus, muted, view, recording, playing }))(useDevice.getState()))}`,
+          )
+          const fig = document.createElement('figure')
+          const out = document.createElement('canvas')
+          out.width = c.width
+          out.height = c.height
+          out.style.width = 320 * scale + 'px'
+          out.getContext('2d').drawImage(c, 0, 0)
+          fig.append(out)
+          if (!bare) {
+            const cap = document.createElement('figcaption')
+            cap.textContent = `${sc} t=${s.toFixed(2)}s`
+            fig.append(cap)
+          }
+          document.body.append(fig)
+        }
+      }
+      const pre = document.createElement('pre')
+      pre.id = 'log'
+      log.push(
+        `draw ms: mean ${(perf.sum / Math.max(1, perf.n)).toFixed(3)} max ${perf.max.toFixed(3)} over ${perf.n} frames`,
+      )
+      pre.textContent = log.join('\n')
+      if (!bare) document.body.append(pre)
+      document.title = 'ready'
+    </script>
+  </body>
+</html>

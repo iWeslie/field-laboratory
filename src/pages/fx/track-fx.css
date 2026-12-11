@@ -1,0 +1,34 @@
+/* compose → track controls → the track effect's four params */
+.tfx {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+}
+.tfx-encs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(52px, auto));
+  gap: var(--space-sm);
+}
+.tfx-encs .enc-label,
+.tfx-encs .enc-value {
+  max-width: 64px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tfx-open {
+  font-size: max(12px, var(--fs-15));
+  color: var(--te-blue);
+  white-space: nowrap;
+  padding-bottom: 2px;
+}
+.tfx-open:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.tfx-none {
+  font-size: max(12px, var(--fs-15));
+  color: var(--ink-3);
+  padding: 0.5em 0;
+}

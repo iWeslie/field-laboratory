@@ -1,0 +1,41 @@
+/* host of the photoreal device. the canvas fills it; the frame follows the host's aspect (pages may override
+   --op3-ar or give the host a height of their own). */
+.op3 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--op3-ar, 2.4);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.op3-product {
+  --op3-ar: 2.4;
+}
+.op3-studio {
+  --op3-ar: 16 / 9;
+}
+.op3-stage {
+  --op3-ar: 16 / 9;
+}
+
+.op3-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  /* the renderer writes pixel sizes into the style: the host decides */
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+  opacity: 0;
+  transition: opacity 0.45s ease-out;
+}
+.op3-canvas.is-on {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .op3-canvas {
+    transition: none;
+  }
+}

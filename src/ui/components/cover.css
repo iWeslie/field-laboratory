@@ -1,0 +1,17 @@
+/* generative cover art. the svg fills its box; the consumer decides the size. */
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  max-width: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cover-label text {
+  font-family: var(--font);
+  font-weight: var(--fw-light);
+  font-size: 3.4px;
+  letter-spacing: 0;
+  text-transform: lowercase;
+}

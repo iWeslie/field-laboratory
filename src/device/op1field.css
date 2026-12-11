@@ -1,0 +1,620 @@
+/* the virtual OP–1 field. three looks share one drawing; each variant mostly swaps the custom properties below.
+   line  = te's user-guide drawing: unfilled cells sharing one 0.5-unit ink hairline, black screen / knob / keys.
+   solid = te's product render: aluminium body, warm off-white keys on a black plate, coloured encoder caps.
+   dark  = stage / show mode: the same drawing in near-black with lit legends.
+   --op1-sw (the hairline in css px) is kept equal to 0.5 svg units by OP1Field, floored at half a pixel. */
+
+.op1 {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  color: var(--ink, #0f0e12);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  --op1-accent: var(--op-blue);
+  --op1-keyc: var(--op-blue);
+  --op1-hl-color: var(--te-orange, #f05a24);
+  --op1-rec: #f54e05;
+  --op1-sw: 0.6px;
+}
+.op1-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ---------------------------------------------------------------- variants */
+
+/* te user-guide line drawing: ink hairlines straight on the page (ink pinned so it reads on any page) */
+.op1-line {
+  color: var(--op1-ink, #0f0e12);
+  --op1-body: none;
+  --op1-body-stroke: currentColor;
+  --op1-plate: none;
+  --op1-plate-stroke: currentColor;
+  --op1-cell: none;
+  --op1-cell-stroke: currentColor;
+  --op1-cap: none;
+  --op1-cap-stroke: currentColor;
+  --op1-under: none;
+  --op1-glyph: currentColor;
+  --op1-wkey: none;
+  --op1-bbtn: currentColor;
+  --op1-disc: currentColor;
+  --op1-dot: currentColor;
+  --op1-glass: currentColor;
+  --op1-recess: none;
+  --op1-recess-stroke: currentColor;
+  --op1-shaft: none;
+  --op1-shaft-stroke: currentColor;
+  --op1-vol: currentColor;
+  --op1-ptr: var(--bg, #f0efea);
+  --op1-strip: currentColor;
+  --op1-led: var(--op1-accent);
+  --op1-lit-op: 1;
+  --op1-rec: currentColor;
+}
+
+/* te's product render: anodized aluminium lit from the upper left, warm off-white keys, black gaps */
+.op1-solid {
+  --op1-body: var(--op1-g-alu, #c3c3c3);
+  --op1-body-stroke: rgba(0, 0, 0, 0.16);
+  --op1-plate: #111214;
+  --op1-plate-stroke: none;
+  --op1-cell: #e0dcd9;
+  --op1-cell-stroke: #111214;
+  --op1-cap: var(--op1-g-cap, #e7e3e0);
+  --op1-cap-stroke: rgba(60, 45, 35, 0.1);
+  --op1-under: #b8b1ac;
+  --op1-glyph: #2b2a2c;
+  --op1-wkey: var(--op1-g-key, #e5e1de);
+  --op1-bbtn: #2c2c2f;
+  --op1-disc: var(--op1-g-black, #19191b);
+  --op1-dot: #1d1d1f;
+  --op1-glass: #060709;
+  --op1-recess: #dedad7;
+  --op1-recess-stroke: #ab9f99;
+  --op1-shaft: var(--op1-g-shaft, #ebe7e4);
+  --op1-shaft-stroke: rgba(60, 45, 35, 0.12);
+  --op1-vol: var(--op1-g-shaft, #ebe7e4);
+  --op1-ptr: rgba(255, 255, 255, 0.85);
+  --op1-strip: #6c6c6c;
+  --op1-led: #ff5b1f;
+  --op1-lit-op: 0.75;
+  color: #111214;
+}
+
+/* stage: near-black body, dark caps, white legends, glowing encoder caps */
+.op1-dark {
+  --op1-body: #121212;
+  --op1-body-stroke: #222222;
+  --op1-plate: #050505;
+  --op1-plate-stroke: none;
+  --op1-cell: #181818;
+  --op1-cell-stroke: #050505;
+  --op1-cap: #2a2a2a;
+  --op1-cap-stroke: #3a3a3a;
+  --op1-under: #0a0a0a;
+  --op1-glyph: #ececec;
+  --op1-wkey: #2a2a2a;
+  --op1-bbtn: #2a2a2a;
+  --op1-disc: #070707;
+  --op1-dot: #303030;
+  --op1-glass: #000000;
+  --op1-recess: #0e0e0e;
+  --op1-recess-stroke: #2c2c2c;
+  --op1-shaft: #262626;
+  --op1-shaft-stroke: #3a3a3a;
+  --op1-vol: #262626;
+  --op1-ptr: rgba(255, 255, 255, 0.92);
+  --op1-strip: #4a4a4a;
+  --op1-led: #f4f4f2;
+  --op1-lit-op: 1;
+  color: #f1f2f2;
+}
+
+/* encoder cap colours per look */
+.op1-line .op1-enc {
+  --op1-capc: currentColor;
+}
+.op1-solid .op1-enc-blue {
+  --op1-capc: var(--cap-blue, #171c30);
+}
+.op1-solid .op1-enc-green {
+  --op1-capc: var(--cap-ochre, #99714b);
+}
+.op1-solid .op1-enc-white {
+  --op1-capc: var(--cap-gray, #7a7879);
+}
+.op1-solid .op1-enc-orange {
+  --op1-capc: var(--cap-orange, #d54921);
+}
+.op1-dark .op1-enc-blue {
+  --op1-capc: var(--op-blue, #3a7bff);
+}
+.op1-dark .op1-enc-green {
+  --op1-capc: var(--op-green, #d19a4a);
+}
+.op1-dark .op1-enc-white {
+  --op1-capc: var(--op-white, #a8a5a0);
+}
+.op1-dark .op1-enc-orange {
+  --op1-capc: var(--op-orange, #ff5b1f);
+}
+
+/* ---------------------------------------------------------------- face */
+
+.op1
+  :is(
+    .op1-body,
+    .op1-plate,
+    .op1-cell,
+    .op1-cap,
+    .op1-wkey,
+    .op1-recess,
+    .op1-shaft,
+    .op1-vol,
+    .op1-tag,
+    .op1-nub,
+    .op1-vu-slot,
+    .op1-vu-cross
+  ) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--op1-sw);
+}
+.op1-body {
+  fill: var(--op1-body);
+  stroke: var(--op1-body-stroke);
+}
+.op1-nub {
+  fill: var(--op1-body);
+  stroke: var(--op1-body-stroke);
+}
+.op1-solid .op1-nub {
+  fill: #b4b4b4;
+  stroke: #8e8e8e;
+}
+.op1-dark .op1-nub {
+  fill: #1d1d1d;
+  stroke: none;
+}
+.op1-nub {
+  transition: transform 0.12s ease-out;
+}
+.op1-power {
+  cursor: pointer;
+}
+.op1-plate {
+  fill: var(--op1-plate);
+  stroke: var(--op1-plate-stroke);
+}
+.op1-cell {
+  fill: var(--op1-cell);
+  stroke: var(--op1-cell-stroke);
+}
+/* solid / dark: the gaps between cells are a wide plate-coloured stroke (1.2 units), not a hairline */
+.op1:is(.op1-solid, .op1-dark) .op1-cell {
+  stroke-width: 0.85;
+  vector-effect: none;
+}
+.op1-glass {
+  fill: var(--op1-glass);
+  stroke: none;
+}
+.op1-solid .op1-glass {
+  stroke: #111214;
+  stroke-width: 0.85;
+}
+.op1-dots {
+  fill: var(--op1-dot);
+}
+.op1-recess {
+  fill: var(--op1-recess);
+  stroke: var(--op1-recess-stroke);
+}
+.op1-hole {
+  fill: var(--op1-strip);
+}
+.op1-solid .op1-hole {
+  fill: #1d1d1f;
+}
+.op1-vu-slot {
+  fill: none;
+  stroke: var(--op1-strip);
+}
+.op1-solid .op1-vu-slot {
+  fill: #8e8c88;
+  stroke: #6a6966;
+}
+.op1-dark .op1-vu-slot {
+  fill: #0a0a0a;
+}
+/* the unlit leds in the slot (the guide drawing shows an empty slot) */
+.op1-vu-leds {
+  fill: none;
+  stroke: #575653;
+}
+.op1-line .op1-vu-leds {
+  display: none;
+}
+.op1-dark .op1-vu-leds {
+  stroke: #1e1e1e;
+}
+.op1-vu-cross {
+  fill: none;
+  stroke: var(--op1-strip);
+}
+.op1-strip-text,
+.op1-tag-text {
+  font-family: var(--font);
+  fill: var(--op1-strip);
+  stroke: none;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.op1-strip-text {
+  font-size: 7.4px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+.op1-tag {
+  fill: none;
+  stroke: var(--op1-strip);
+}
+.op1-tag-text {
+  font-size: 8.8px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+/* raised edge under caps (solid / dark): hidden in the line drawing. the render's light comes from the upper left */
+.op1-under {
+  fill: var(--op1-under);
+  stroke: none;
+}
+.op1-line .op1-under {
+  display: none;
+}
+.op1-solid .op1-under {
+  transform: translate(0.7px, 0.5px);
+}
+.op1-solid .op1-key-w .op1-under {
+  fill: #b9b2ad;
+  transform: translate(0.9px, 0.6px);
+}
+.op1-solid .op1-key-b .op1-under {
+  fill: #8f8984;
+}
+/* the render looks down on the encoders a little: a wider groove, the shaft's side showing below its top */
+.op1-solid .op1-recess {
+  r: 27.4px;
+  stroke-width: calc(var(--op1-sw) * 1.4);
+}
+.op1-solid .op1-shaft {
+  r: 13.7px;
+}
+.op1-solid .op1-enc .op1-under {
+  r: 14px;
+  fill: #cbc4bf;
+  transform: translate(0.4px, 1px);
+}
+
+/* volume knob: a black disc in the drawing, a white knob on the unit */
+.op1-vol {
+  fill: var(--op1-vol);
+  stroke: none;
+}
+.op1-solid .op1-vol {
+  stroke: var(--op1-shaft-stroke);
+}
+.op1-vol-under {
+  fill: var(--op1-under);
+}
+.op1-line .op1-vol-under {
+  display: none;
+}
+.op1-knurl {
+  fill: none;
+  stroke: #474747;
+  stroke-width: var(--op1-sw);
+  vector-effect: non-scaling-stroke;
+}
+.op1:not(.op1-dark) .op1-knurl {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.op1-btn {
+  --op1-capfill: var(--op1-cap);
+  --op1-gcol: var(--op1-glyph);
+  outline: none;
+}
+.op1-btn.is-down {
+  --op1-capfill: var(--op1-accent);
+  --op1-gcol: #ffffff;
+}
+.op1-cap {
+  fill: var(--op1-capfill);
+  stroke: var(--op1-cap-stroke);
+  transition: fill 0.08s linear;
+}
+.op1-btn.is-down .op1-cap {
+  stroke: var(--op1-accent);
+}
+.op1-press {
+  transition: transform 0.06s ease-out;
+}
+.is-down > .op1-press {
+  transform: translateY(1.1px);
+}
+
+/* legends */
+.op1-g {
+  fill: none;
+  stroke: var(--op1-gcol);
+  stroke-width: var(--op1-sw);
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.op1-gf {
+  fill: var(--op1-gcol);
+}
+.op1-gf:not(.op1-g) {
+  stroke: none;
+}
+.op1-gt {
+  fill: var(--op1-gcol);
+  stroke: none;
+  font-family: var(--font);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.op1-gt-word {
+  font-size: 10.4px;
+  font-weight: 250;
+  letter-spacing: -0.005em;
+}
+.op1-gt-unit {
+  font-size: 9.6px;
+  font-weight: 350;
+}
+.op1-line .op1-gt-unit,
+.op1:not(.op1-line) .op1-gt-guide {
+  display: none;
+}
+.op1-g-mic {
+  --op1-gcol: var(--op1-rec);
+}
+.is-down .op1-g-mic {
+  --op1-gcol: #ffffff;
+}
+.op1-g-rec {
+  fill: var(--op1-rec);
+}
+.is-down .op1-g-rec {
+  fill: #ffffff;
+}
+.op1-btn-record.is-run .op1-g-rec {
+  animation: op1-blink 1s steps(2, jump-none) infinite;
+}
+
+/* track keys: muted tracks fade in mixer mode; the stage look also lights the current numeral */
+.op1-btn-t.is-muted .op1-g {
+  opacity: 0.32;
+}
+.op1-dark .op1-btn-t.is-current:not(.is-down) {
+  --op1-gcol: var(--op1-tc);
+}
+
+/* "current" led under the cap: the stage look only (te's keys carry none) */
+.op1-led {
+  fill: var(--op1-accent);
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+.op1-btn-t .op1-led {
+  fill: var(--op1-tc);
+}
+.op1-dark .is-current > .op1-led {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------- keys */
+
+.op1-wkey {
+  fill: var(--op1-wkey);
+  stroke: var(--op1-cap-stroke);
+  transition: fill 0.06s linear;
+}
+.op1-bbtn {
+  fill: var(--op1-bbtn);
+  stroke: none;
+}
+.op1-disc {
+  fill: var(--op1-disc);
+  transition: fill 0.06s linear;
+}
+.op1-dark .op1-disc {
+  r: 11.5px;
+}
+.op1-key.is-down .op1-wkey {
+  fill: var(--op1-keyc);
+  fill-opacity: var(--op1-vel, 1);
+  stroke: var(--op1-keyc);
+}
+.op1-key.is-down :is(.op1-disc, .op1-bbtn) {
+  fill: var(--op1-keyc);
+  fill-opacity: var(--op1-vel, 1);
+}
+.op1-dark .op1-key.is-down .op1-wkey {
+  fill-opacity: 1;
+}
+
+/* ---------------------------------------------------------------- encoders */
+
+.op1-enc {
+  outline: none;
+}
+.op1-shaft {
+  fill: var(--op1-shaft);
+  stroke: var(--op1-shaft-stroke);
+}
+.op1-enc-cap {
+  fill: var(--op1-capc);
+  stroke: none;
+}
+/* te's caps are plain: the pointer only shows while a knob turns (always on the stage) */
+.op1-enc-ptr {
+  fill: none;
+  stroke: var(--op1-ptr);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.5s linear;
+}
+.op1-enc.is-turning .op1-enc-ptr,
+.op1-dark .op1-enc-ptr {
+  opacity: 1;
+  transition-duration: 0.08s;
+}
+.op1-enc-rot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+.op1-enc-glow {
+  fill: var(--op1-capc, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.op1-dark .op1-enc-glow-2 {
+  opacity: 0.16;
+}
+.op1-dark .op1-enc-glow-3 {
+  opacity: 0.07;
+}
+.op1-enc:focus-visible .op1-shaft {
+  stroke: var(--te-blue, #0071bb);
+  stroke-width: 2px;
+}
+
+/* ---------------------------------------------------------------- meters */
+
+.op1-lit {
+  fill: var(--op1-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.op1-meters {
+  opacity: var(--op1-lit-op);
+}
+.op1-vu-seg {
+  fill: var(--op1-led);
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------- interaction */
+
+.op1-hit {
+  fill: transparent;
+  stroke: none;
+}
+.op1.is-interactive .op1-ctl {
+  cursor: pointer;
+}
+.op1.is-interactive .op1-enc {
+  cursor: ns-resize;
+}
+.op1.is-interactive .op1-touch {
+  touch-action: none;
+}
+@media (hover: hover) {
+  .op1.is-interactive .op1-btn:not(.is-down):hover .op1-cap,
+  .op1.is-interactive .op1-key:not(.is-down):hover .op1-wkey {
+    stroke: var(--op1-accent);
+  }
+  .op1.is-interactive .op1-enc:hover .op1-shaft {
+    stroke: var(--op1-accent);
+  }
+}
+
+/* ---------------------------------------------------------------- guide overlays */
+
+.op1-hl {
+  fill: none;
+  stroke: var(--op1-hl-color);
+  stroke-width: calc(var(--op1-sw) * 3);
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  animation: op1-pulse 1.1s ease-in-out infinite;
+}
+/* labels like the printed guide: lowercase words, a hairline leader, a small dot on the part */
+.op1-callouts {
+  color: var(--ink, currentColor);
+}
+.op1-co-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--op1-sw);
+  vector-effect: non-scaling-stroke;
+}
+.op1-co-dot {
+  fill: currentColor;
+  stroke: var(--bg, #f0efea);
+  stroke-width: var(--op1-sw);
+  vector-effect: non-scaling-stroke;
+}
+.op1-co-t {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 8.6px;
+  letter-spacing: -0.005em;
+  fill: currentColor;
+}
+
+/* ---------------------------------------------------------------- live screen overlay */
+
+.op1-screen {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 1.5px;
+  line-height: 0;
+  background: #000;
+  pointer-events: none;
+}
+.op1-screen > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes op1-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes op1-blink {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op1-enc-rot {
+    transition-duration: 0s !important;
+  }
+  .op1-hl {
+    animation: none;
+  }
+}

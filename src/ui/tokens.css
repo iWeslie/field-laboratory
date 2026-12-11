@@ -1,0 +1,377 @@
+/* field lab design tokens.
+   values mirror the teenage engineering web system: fluid sizes derived from a 980px
+   base design width, light/thin grotesk type, flat greys, no shadows, no rounding on desktop. */
+
+@import '@fontsource-variable/inter-tight/wght.css';
+@import '@fontsource/jetbrains-mono/300.css';
+@import '@fontsource/jetbrains-mono/400.css';
+
+:root {
+  /* te: every size is calc(n * var(--client-width)) on a 980 design width (490 below 768px) */
+  --client-width: 100vw;
+  /* one design unit: 1/980 of the width on desktop, 1/490 on phones (te doubles every value below 768) */
+  --u: calc(var(--client-width) / 490);
+
+  /* palette */
+  --white: #ffffff;
+  --te-white: #f5f5f5;
+  --te-black: #0f0e12;
+  --te-grey-50: #f0efea; /* guide/paper background */
+  --te-grey-100: #e5e5e5;
+  --te-grey-200: #cccccc;
+  --te-grey-300: #b2b2b2;
+  --te-grey-500: #a1a7af;
+  --te-grey-600: #767676;
+  --te-grey-700: #7f7f7f;
+  --te-grey-900: #4d4d4d;
+  --te-grey-1000: #272727;
+  --te-blue: #0071bb;
+  --te-green: #006837;
+  --te-orange: #f05a24;
+  --te-red: #b81d13;
+  --te-yellow: #fab413;
+  --success: var(--te-green);
+  --error: #c0262c;
+
+  /* OP–1 field encoder / track colors: blue · ochre · gray · orange.
+     token names keep the original op–1 ids (green = ochre, white = gray). */
+  --op-blue: #3a7bff;
+  --op-green: #d19a4a; /* ochre */
+  --op-white: #a8a5a0; /* gray */
+  --op-orange: #ff5b1f;
+  --op-screen: #000000;
+  /* physical knob caps sampled from the field render */
+  --cap-blue: #1a1f35;
+  --cap-ochre: #9a714b;
+  --cap-gray: #7a7778;
+  --cap-orange: #d4481f;
+  --key-cap: #e5e1de;
+  --signal: #2bd36f; /* connected / live dot */
+
+  /* semantic */
+  --bg: var(--te-grey-50);
+  --surface: var(--te-white);
+  --tile: #f5f5f5; /* product image well */
+  --ink: var(--te-black);
+  --ink-2: var(--te-grey-900);
+  --ink-3: var(--te-grey-600);
+  --ink-4: var(--te-grey-300);
+  --rule: var(--te-grey-300);
+  --rule-soft: var(--te-grey-200);
+
+  /* type */
+  --font: 'Inter Tight Variable', 'Helvetica Neue', 'Hiragino Sans', 'PingFang SC', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --fw-thin: 185; /* univers thin (te 100) measured against te.com: inter tight 185 leaves the same ink */
+  --fw-light: 300;
+  /* te-40 light (fs-40 display) is narrower and lighter than inter tight 300: 265 with -0.035em tracking
+     matches "notice. read this first." on /guides/op-1 to 1px of width and 0.1% of ink */
+  --fw-light-40: 265;
+  --fw-regular: 400;
+
+  /* fluid scale (mobile first, overridden ≥768px) */
+  --fs-10: calc(0.0183673 * var(--client-width));
+  --fs-15: calc(0.0265306 * var(--client-width));
+  --fs-20: calc(0.0367347 * var(--client-width));
+  --fs-25: calc(0.0469388 * var(--client-width));
+  --fs-30: calc(0.055102 * var(--client-width));
+  --fs-40: calc(0.0734694 * var(--client-width));
+  --fs-60: calc(0.1 * var(--client-width));
+  --lh-10: calc(0.0204082 * var(--client-width));
+  --lh-15: calc(0.0306122 * var(--client-width));
+  --lh-20: calc(0.0408163 * var(--client-width));
+  --lh-25: calc(0.0612245 * var(--client-width));
+  --lh-30: calc(0.0612245 * var(--client-width));
+  --lh-40: calc(0.0816327 * var(--client-width));
+  --lh-60: calc(0.11 * var(--client-width));
+
+  --space-xs: calc(0.0102041 * var(--client-width));
+  --space-sm: calc(0.0204082 * var(--client-width));
+  --space-md: calc(0.0306122 * var(--client-width));
+  --space-lg: calc(0.0459184 * var(--client-width));
+  --space-xl: calc(0.0918367 * var(--client-width));
+
+  --gutter: max(16px, var(--space-lg));
+  --header-height: calc(0.183673 * var(--client-width));
+  --hairline: 1px;
+  --radius-device: 6px;
+  --round: 9999px;
+
+  --button-height-sm: calc(0.0714286 * var(--client-width));
+  --button-height-md: calc(0.102041 * var(--client-width));
+  --button-height-lg: calc(0.132653 * var(--client-width));
+  --field-padding: calc(0.0357143 * var(--client-width));
+  --footer-height: calc(0.0663265 * var(--client-width));
+  --tile-border-radius: calc(0.0255102 * var(--client-width));
+  --tile-padding: 2vw;
+
+  /* te's per-page chrome colours (pages may set these on :root; the header falls back to its route table) */
+  --theme-fct: var(--ink);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --z-over: 100;
+  --z-nav: 1000;
+  --z-modal: 2000;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --fs-10: calc(0.00918367 * var(--client-width));
+    --fs-15: calc(0.0132653 * var(--client-width));
+    --fs-20: calc(0.0183673 * var(--client-width));
+    --fs-25: calc(0.0234694 * var(--client-width));
+    --fs-30: calc(0.027551 * var(--client-width));
+    --fs-40: calc(0.0367347 * var(--client-width));
+    --fs-60: calc(0.055 * var(--client-width));
+    --lh-10: calc(0.0102041 * var(--client-width));
+    --lh-15: calc(0.0153061 * var(--client-width));
+    --lh-20: calc(0.0204082 * var(--client-width));
+    --lh-25: calc(0.0306122 * var(--client-width));
+    --lh-30: calc(0.0306122 * var(--client-width));
+    --lh-40: calc(0.0408163 * var(--client-width));
+    --lh-60: calc(0.06 * var(--client-width));
+
+    --space-xs: calc(0.00510204 * var(--client-width));
+    --space-sm: calc(0.0102041 * var(--client-width));
+    --space-md: calc(0.0153061 * var(--client-width));
+    --space-lg: calc(0.0229592 * var(--client-width));
+    --space-xl: calc(0.0459184 * var(--client-width));
+
+    --u: calc(var(--client-width) / 980);
+    --gutter: var(--space-xl);
+    --header-height: calc(0.0816327 * var(--client-width));
+    --button-height-sm: calc(0.0357143 * var(--client-width));
+    --button-height-md: calc(0.0510204 * var(--client-width));
+    --button-height-lg: calc(0.0663265 * var(--client-width));
+    --field-padding: calc(0.0102041 * var(--client-width));
+    --tile-border-radius: 0;
+    --tile-padding: 1vw;
+  }
+}
+/* no cap on wide screens: te keeps scaling the whole drawing with the viewport */
+
+/* ---------------------------------------------------------------- reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: var(--fw-light);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+img,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  border-radius: 0;
+}
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+li {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+::selection {
+  background: var(--te-black);
+  color: var(--te-white);
+}
+:focus-visible {
+  outline: 1px solid var(--te-blue);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- type utilities */
+.fs-10 {
+  font-size: var(--fs-10);
+  line-height: var(--lh-10);
+}
+.fs-15 {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.fs-20 {
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+}
+.fs-25 {
+  font-size: var(--fs-25);
+  line-height: var(--lh-25);
+}
+.fs-30 {
+  font-size: var(--fs-30);
+  line-height: var(--lh-30);
+}
+.fs-40 {
+  font-size: var(--fs-40);
+  line-height: var(--lh-40);
+  font-weight: var(--fw-light-40);
+  letter-spacing: -0.035em;
+}
+.fs-60 {
+  font-size: var(--fs-60);
+  line-height: var(--lh-60);
+  letter-spacing: -0.01em;
+  font-weight: var(--fw-thin);
+}
+.thin {
+  font-weight: var(--fw-thin);
+}
+.light {
+  font-weight: var(--fw-light);
+}
+.fs-40.light {
+  font-weight: var(--fw-light-40);
+}
+.regular {
+  font-weight: var(--fw-regular);
+}
+.mono {
+  font-family: var(--mono);
+  font-weight: 300;
+  letter-spacing: 0;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.dim {
+  opacity: 0.7;
+}
+.muted {
+  color: var(--ink-3);
+}
+.faint {
+  color: var(--ink-4);
+}
+.upper {
+  text-transform: uppercase;
+}
+.lower {
+  text-transform: lowercase;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.underline {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.link {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.discreet:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- layout utilities */
+.page {
+  padding: 0 var(--gutter) var(--space-xl);
+  flex: 1;
+  width: 100%;
+}
+/* te's page grid (ls-12-980-45-10-10): 12 columns of 65u with 10u gutters inside the 45u margins; the store
+   rows sit 22.5u apart */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-sm);
+  row-gap: var(--space-lg);
+}
+.rule-top {
+  border-top: var(--hairline) solid var(--rule);
+}
+.rule-bottom {
+  border-bottom: var(--hairline) solid var(--rule);
+}
+.stack-xs > * + * {
+  margin-top: var(--space-xs);
+}
+.stack-sm > * + * {
+  margin-top: var(--space-sm);
+}
+.stack-md > * + * {
+  margin-top: var(--space-md);
+}
+.stack-lg > * + * {
+  margin-top: var(--space-lg);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.wrap {
+  flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  .desktop-only {
+    display: none !important;
+  }
+}
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

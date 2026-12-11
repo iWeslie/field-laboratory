@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- dev-only harness for the nitro + punch screens (imports just those two effects, so other effects' work in
+     progress can't break it). one continuous run at the device's 30 fps; snapshots at the listed times.
+     http://localhost:5178/dev/nitro-punch.html?id=nitro&p=0.05,0.4,0.3,0.9&seq=1,1.033,1.067&level=music&scale=3
+       id     nitro | punch
+       p      four 0..1 params
+       seq    comma list of snapshot times (s); default t=2 → one frame
+       level  number (steady input level), 'music' (the fxshot wobble), 'kick' (a hit every 0.5 s), 'silent'
+       scale  px per screen unit; cols = snapshots per row -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        background: #1a1a1a;
+        color: #aaa;
+        font: 11px sans-serif;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        padding: 2px 0;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import { nitro } from '/src/fx/effects/nitro/index.ts'
+      import { punch } from '/src/fx/effects/punch/index.ts'
+      const q = new URLSearchParams(location.search)
+      const def = q.get('id') === 'punch' ? punch : nitro
+      const scale = Number(q.get('scale') ?? 3)
+      const seq = (q.get('seq') ?? q.get('t') ?? '2').split(',').map(Number)
+      const lv = q.get('level') ?? 'music'
+      const params = q.has('p') ? q.get('p').split(',').map(Number) : def.params.map((p) => p.default)
+      const level = (t) =>
+        lv === 'silent'
+          ? 0
+          : lv === 'kick'
+            ? t % 0.5 < 0.12
+              ? 0.9 * (1 - (t % 0.5) / 0.12)
+              : 0
+            : lv === 'music'
+              ? 0.6 * (0.6 + 0.4 * Math.abs(Math.sin(t * 7.3)))
+              : Number(lv)
+      await document.fonts.ready
+      const work = document.createElement('canvas')
+      work.width = 320 * scale
+      work.height = 160 * scale
+      const g = work.getContext('2d')
+      const mem = {}
+      const dt = 1 / 30
+      const end = Math.max(...seq)
+      let next = 0
+      let cost = 0
+      let n = 0
+      for (let i = 0; next < seq.length; i++) {
+        const t = i * dt
+        g.setTransform(scale, 0, 0, scale, 0, 0)
+        g.fillStyle = '#0a0b09'
+        g.fillRect(0, 0, 320, 160)
+        const t0 = performance.now()
+        def.draw(g, {
+          t,
+          dt,
+          params,
+          touched: [0, 0, 0, 0],
+          level: level(t),
+          probe: null,
+          bpm: 120,
+          playing: true,
+          master: false,
+          mem,
+        })
+        if (i > 5) ((cost += performance.now() - t0), n++)
+        while (next < seq.length && t >= seq[next] - 1e-6) {
+          const fig = document.createElement('figure')
+          const c = document.createElement('canvas')
+          c.width = work.width
+          c.height = work.height
+          c.getContext('2d').drawImage(work, 0, 0)
+          const cap = document.createElement('figcaption')
+          cap.textContent = `${def.id} t=${seq[next].toFixed(3)} · draw ${(cost / Math.max(1, n)).toFixed(3)} ms`
+          fig.append(c, cap)
+          document.body.append(fig)
+          next++
+        }
+        if (t > end + 1) break
+      }
+      document.title = 'ready'
+    </script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+/* perform · live panel. prefix prl-. te's product-page info column on black: the big light button, the plain
+   play under it, a quiet line; the selectors as te's floating-label fields. */
+.prl {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  column-gap: var(--space-sm);
+  row-gap: var(--space-lg);
+  align-items: start;
+}
+.prl-main {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+.prf .prl-go {
+  font-size: var(--fs-30);
+  line-height: var(--lh-30);
+  font-weight: var(--fw-thin);
+}
+.prf .prl-go:disabled {
+  background: #161616;
+  color: #4d4d4d;
+}
+.prl-line {
+  margin-top: var(--space-xs);
+  color: var(--ink-3);
+  min-height: calc(var(--lh-15) * 2);
+}
+
+.prl-fields {
+  grid-column: 6 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md) var(--space-xs);
+  min-width: 0;
+}
+.prl-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(5 * var(--u));
+  min-width: 0;
+}
+.prl-field:nth-child(-n + 2) {
+  grid-column: 1 / -1;
+}
+.prl-cap,
+.prl-hint {
+  font-size: var(--fs-10);
+  line-height: var(--lh-10);
+  color: var(--ink-3);
+  text-transform: lowercase;
+}
+.prl-field:nth-child(3) .prl-hint {
+  min-height: calc(var(--lh-10) * 2);
+}
+.prl-field .slider {
+  min-height: calc(30 * var(--u));
+}
+.prl-toggles {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(10 * var(--u));
+  padding-top: calc(15 * var(--u));
+}
+.prl-toggles .toggle {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+
+/* te's labelled select, inverted for the black page */
+.prf .tes-select {
+  background: #000;
+  color: var(--ink);
+  border-color: #272727;
+}
+.prf .tes-select:focus {
+  border-color: #7f7f7f;
+}
+.prf .tes-select option {
+  background: #000;
+  color: var(--ink);
+}
+.prf .tes-field-label,
+.prf .tes-field .tes-chev {
+  color: var(--ink-3);
+}
+
+@media (max-width: 767px) {
+  .prl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prl-main,
+  .prl-fields {
+    grid-column: 1 / -1;
+  }
+  .prl-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+  .prl-hint {
+    min-height: 0;
+  }
+  .prl-toggles {
+    padding-top: 0;
+    gap: var(--space-md);
+  }
+  .prl-toggles .toggle {
+    font-size: var(--fs-20);
+    line-height: var(--lh-20);
+  }
+}

@@ -1,0 +1,105 @@
+/* perform · automation: tape overview, live encoders, scope, meters. prefix aut-. te's 9px uppercase labels over
+   each part (the "EXPLORE FIELD SYSTEM™ COMPONENTS:" captions), no boxes. */
+.aut-row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-lg) var(--space-sm);
+  margin-top: var(--space-xl);
+  align-items: start;
+}
+.aut-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  font-size: var(--fs-10) !important;
+  line-height: var(--lh-10) !important;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.aut-sub {
+  color: var(--ink-3);
+}
+
+.aut-knobs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  gap: var(--space-xs);
+}
+.aut-knobs .enc-label,
+.aut-knobs .enc-value {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.aut-knobs .enc-value {
+  color: var(--ink-3);
+}
+
+.aut-scope .scope {
+  border-bottom: 1px solid #272727;
+}
+
+.aut-meters {
+  display: flex;
+  flex-direction: column;
+}
+.aut-meter {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) 2.6em;
+  align-items: center;
+  gap: var(--space-sm);
+  height: calc(var(--lh-15) + 6px);
+}
+.aut-meter-n {
+  color: var(--ink-2);
+}
+.aut-meter-rail {
+  position: relative;
+  height: 3px;
+  background: #1d1d1d;
+  overflow: visible;
+}
+.aut-meter-bar {
+  position: absolute;
+  inset: 0;
+  background: var(--aut-c);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+.aut-meter-fader {
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 11px;
+  background: var(--ink-3);
+  transform: translateX(-0.5px);
+  transition: left 0.25s var(--ease);
+}
+.aut-meter-m {
+  color: var(--te-orange);
+  text-align: right;
+}
+.aut-meter.is-muted .aut-meter-bar {
+  opacity: 0.25;
+}
+.aut-meter.is-muted .aut-meter-n {
+  color: var(--ink-3);
+}
+
+@media (max-width: 1023px) {
+  .aut-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .aut-meters {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767px) {
+  .aut-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+}

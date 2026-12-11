@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+.claude
+package-lock.json
+docs/media
+*.min.js
+# a wide matrix: padding its table cells would make every row hundreds of characters long
+docs/parity.md

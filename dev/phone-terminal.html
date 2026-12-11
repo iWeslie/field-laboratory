@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- dev-only harness for the phone + terminal effect screens (not part of the build).
+     one screen at the canvas origin (no padding), so a headless screenshot lines up with a manual crop at the same
+     px/unit:
+       /dev/phone-terminal.html?id=phone&scale=4                      static, defaults, no audio
+       &p=0.33,0.59,0.12,0.48   params        &t=2   seconds simulated at 30 fps before the last frame
+       &level=0.6   synthetic audio level (constant), 0 = silent        &touched=1&age=0.2  encoder 1 turned 0.2 s ago
+       &probe=1     feed a synthetic worklet probe (deterministic) instead of probe:null
+       &seq=16&cols=8&from=2&step=1   a montage of `seq` consecutive frames (every `step` frames from t=from), cell
+                                      scale = scale (like the burst montages of the captured footage)
+       &sweep=0:0.1,0.9  ramp encoder 0 from 0.1 to 0.9 across the sequence (one detent per frame)
+       &bars=1      draw the host's encoder bars (y 146–160)
+       &crop=x,y,w,h   show only that region (units) in every cell (keypad / crt close-ups)
+     headless: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+       --window-size=1280,640 --virtual-time-budget=4000 --screenshot=/path/out.png "<url>" -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+      }
+      #wrap {
+        display: grid;
+        gap: 0;
+      }
+      canvas {
+        display: block;
+      }
+      .lab {
+        position: absolute;
+        color: #f0f;
+        font: 10px monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wrap"></div>
+    <script type="module">
+      import '@fontsource-variable/inter-tight/wght.css'
+      import { getFxDef } from '/src/fx/registry.ts'
+      const q = new URLSearchParams(location.search)
+      const def = getFxDef(q.get('id') ?? 'phone')
+      const scale = Number(q.get('scale') ?? 4)
+      const tEnd = Number(q.get('t') ?? 2)
+      const level = Number(q.get('level') ?? 0)
+      const touchedIdx = q.has('touched') ? Number(q.get('touched')) : -1
+      const age = Number(q.get('age') ?? 0.1)
+      const seq = Number(q.get('seq') ?? 1)
+      const cols = Number(q.get('cols') ?? Math.min(seq, 4))
+      const step = Number(q.get('step') ?? 1)
+      const from = Number(q.get('from') ?? tEnd)
+      const useProbe = q.get('probe') === '1'
+      const bars = q.get('bars') === '1'
+      const params = (q.get('p') ?? def.params.map((p) => p.default).join(',')).split(',').map(Number)
+      const crop = (q.get('crop') ?? '0,0,320,160').split(',').map(Number)
+      const sweep = q.get('sweep')
+      let sw = null
+      if (sweep) {
+        const [k, r] = sweep.split(':')
+        const [a, b] = r.split(',').map(Number)
+        sw = { k: Number(k), a, b }
+      }
+      await document.fonts.ready
+      const wrap = document.getElementById('wrap')
+      wrap.style.gridTemplateColumns = `repeat(${cols}, ${crop[2] * scale}px)`
+      wrap.style.gap = crop[2] < 320 ? '4px' : '0'
+      const dt = 1 / 30
+      // synthetic probe: a deterministic beat-ish envelope + held samples, shaped like the worklets' posts
+      const rnd = (n) => {
+        let h = Math.imul(n | 0, 0x9e3779b1)
+        h ^= h >>> 15
+        h = Math.imul(h, 0x85ebca6b)
+        h ^= h >>> 13
+        return ((h >>> 0) % 10007) / 10007
+      }
+      const env = (t) => level * (0.35 + 0.65 * Math.pow(1 - ((t * 2) % 1), 2))
+      function probeAt(t, f, p) {
+        if (!useProbe) return null
+        if (def.id === 'phone') {
+          return {
+            semis: -12 + 36 * p[0],
+            grain: (t * 8) % 1,
+            grains: Math.floor(t * 16),
+            glitches: Math.floor(t * 12 * p[2] * p[2]),
+            repeat: 0,
+            hop: 0,
+            hold: 1,
+            grainSec: 0.03,
+            in: env(t),
+            out: env(t),
+          }
+        }
+        const held = new Float32Array(16)
+        for (let i = 0; i < 16; i++) held[i] = env(t) * Math.sin((f * 16 + i) * 0.7) * (0.6 + 0.4 * rnd(f * 16 + i))
+        return {
+          rate: 100 * Math.pow(200, p[0]),
+          bits: 2 + 14 * p[1],
+          model: 1 + 4 * p[2],
+          peak: env(t),
+          ring: 0,
+          in: env(t),
+          out: env(t),
+          ticks: f,
+          held,
+        }
+      }
+      const mem = {}
+      const startF = Math.round(from / dt)
+      const totalF = startF + (seq - 1) * step
+      const shots = new Map()
+      for (let f = 0; f <= totalF; f++) {
+        const t = f * dt
+        const p = params.slice()
+        let touched = [0, 1, 2, 3].map((k) =>
+          k === touchedIdx ? Math.max(0, 1 - Math.max(0, (totalF - f) * dt + age) / 1.5) : 0,
+        )
+        if (sw && f >= startF) {
+          const u = seq > 1 ? (f - startF) / ((seq - 1) * step) : 1
+          p[sw.k] = sw.a + (sw.b - sw.a) * u
+          touched = touched.map((v, k) => (k === sw.k ? 1 : v))
+        } else if (sw) p[sw.k] = sw.a
+        const isShot = f >= startF && (f - startF) % step === 0
+        let c
+        if (isShot) {
+          c = document.createElement('canvas')
+          c.width = crop[2] * scale
+          c.height = crop[3] * scale
+          wrap.append(c)
+        } else {
+          c = shots.get('scratch') ?? document.createElement('canvas')
+          c.width = c.width || 320
+          c.height = c.height || 160
+          shots.set('scratch', c)
+        }
+        const g = c.getContext('2d')
+        const k = isShot ? scale : 1
+        g.setTransform(k, 0, 0, k, isShot ? -crop[0] * k : 0, isShot ? -crop[1] * k : 0)
+        g.fillStyle = '#0a0b09'
+        g.fillRect(0, 0, 320, 160)
+        def.draw(g, {
+          t,
+          dt,
+          params: p,
+          touched,
+          level: useProbe ? env(t) : level,
+          probe: probeAt(t, f, p),
+          bpm: 120,
+          playing: true,
+          master: false,
+          mem,
+        })
+        if (bars) {
+          ;['#3a7bff', '#d19a4a', '#a8a5a0', '#ff5b1f'].forEach((col, i) => {
+            g.fillStyle = '#222'
+            g.fillRect(16 + i * 74, 151, 66, 3)
+            g.fillStyle = col
+            g.fillRect(16 + i * 74, 151, 66 * p[i], 3)
+          })
+        }
+      }
+      // timing: average draw() cost at scale 1
+      if (q.get('bench') === '1') {
+        const c = document.createElement('canvas')
+        c.width = 320 * 3
+        c.height = 160 * 3
+        const g = c.getContext('2d')
+        g.setTransform(3, 0, 0, 3, 0, 0)
+        const n = 300
+        const t0 = performance.now()
+        for (let i = 0; i < n; i++) {
+          g.fillStyle = '#0a0b09'
+          g.fillRect(0, 0, 320, 160)
+          def.draw(g, {
+            t: i * dt,
+            dt,
+            params,
+            touched: [0, 0, 0, 0],
+            level: 0.6,
+            probe: probeAt(i * dt, i, params),
+            bpm: 120,
+            playing: true,
+            master: false,
+            mem,
+          })
+        }
+        g.getImageData(0, 0, 1, 1)
+        const ms = (performance.now() - t0) / n
+        const d = document.createElement('div')
+        d.style.cssText = 'color:#0f0;font:20px monospace;padding:8px'
+        d.textContent = `${def.id} draw ${ms.toFixed(3)} ms/frame`
+        document.body.prepend(d)
+      }
+      document.title = 'ready'
+    </script>
+  </body>
+</html>

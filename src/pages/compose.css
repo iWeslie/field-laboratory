@@ -1,0 +1,774 @@
+/* /compose — te's store, as a songwriting console. the category row and tiles come from fx/store.css (tes-);
+   this file sets the style "photos", the generator band (te's product page: #f5f5f5, gallery left, info right),
+   the result (the same product grammar on white) and the spec bands (te's tech-spec grammar: a fs-30 title in
+   the first three columns, the content in the other nine, a hairline between bands). */
+.cmp {
+  padding-bottom: 0;
+}
+.cmp-blue {
+  color: var(--te-blue);
+}
+.cmp-blue:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.cmp-none {
+  margin: var(--space-xl) 0;
+  text-align: center;
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--te-grey-700);
+}
+
+/* ---------------------------------------------------------------- small building blocks */
+.cmp-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(5 * var(--tu));
+  min-width: 0;
+}
+.cmp-cap,
+.cmp-hint {
+  font-size: var(--fs-10);
+  line-height: var(--lh-10);
+  color: var(--te-grey-700);
+  text-transform: lowercase;
+}
+.cmp-hint {
+  display: block;
+}
+.cmp-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.cmp-stepper,
+.cmp-hist {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.cmp-stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(20 * var(--tu));
+  height: calc(20 * var(--tu));
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  color: var(--te-grey-700);
+}
+.cmp-stepper-btn .tes-chev {
+  width: 100%;
+  height: 100%;
+}
+.cmp-stepper-btn:hover:not(:disabled) {
+  color: var(--te-black);
+}
+.cmp-stepper-btn:disabled {
+  color: var(--te-grey-200);
+  cursor: default;
+}
+.cmp-stepper-label {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  white-space: nowrap;
+}
+.cmp-stepper-sub {
+  color: var(--te-grey-700);
+}
+
+/* ---------------------------------------------------------------- style tiles: an encoder cap seen from above
+   and the style's 16-step groove, sized in the well's own units like te's product photos */
+.cmp-sw {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12cqh;
+}
+.cmp-sw-cap {
+  position: relative;
+  width: 30cqh;
+  height: 30cqh;
+  border-radius: 50%;
+  background: var(--cmp-dot);
+  transition: transform 0.25s var(--ease);
+}
+/* the knurled shaft ring and the white pointer, flat like the manual's drawings */
+.cmp-sw-cap::before {
+  content: '';
+  position: absolute;
+  inset: -4cqh;
+  border-radius: 50%;
+  border: 1px solid var(--te-grey-300);
+}
+.cmp-sw-cap::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 0.6cqh);
+  top: 3cqh;
+  width: 1.2cqh;
+  height: 11cqh;
+  border-radius: 1cqh;
+  background: #fff;
+}
+.tes-tile:hover .cmp-sw-cap {
+  transform: rotate(40deg);
+}
+.tes-tile.is-current .cmp-sw-cap {
+  transform: rotate(135deg);
+}
+.cmp-sw-glyph {
+  width: min(56cqw, 120cqh);
+  height: auto;
+  overflow: visible;
+}
+.cmp-sw-glyph rect {
+  fill: none;
+  stroke: var(--te-grey-300);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.cmp-sw-glyph rect.is-hit {
+  fill: var(--te-black);
+  stroke: none;
+}
+.cmp-sw-glyph rect.cmp-sw-head {
+  fill: var(--te-orange);
+  stroke: none;
+  animation: cmp-sweep 2s steps(16, end) infinite;
+}
+@keyframes cmp-sweep {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(160px);
+  }
+}
+.tes-tile.is-current .tes-details {
+  color: var(--te-black);
+}
+
+/* ---------------------------------------------------------------- generator band (te's product page) */
+.cmp-band,
+.cmp-product {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin: 0 calc(var(--gutter) * -1);
+  scroll-margin-top: var(--space-lg);
+}
+.cmp-band {
+  background: var(--tes-well);
+}
+
+.cmp-gallery {
+  grid-column: 1 / span 6;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+.cmp-device {
+  display: flex;
+  flex-direction: column;
+  gap: calc(30 * var(--tu));
+  width: 70%;
+  margin-top: calc(-10 * var(--tu));
+}
+.cmp-screen {
+  overflow: hidden;
+  aspect-ratio: 2 / 1;
+  width: 100%;
+  background: #0a0b08;
+  border-radius: 2% / 4%;
+}
+.cmp-screen-svg {
+  width: 100%;
+  height: 100%;
+}
+.cmp-scr-t {
+  font-size: 12px;
+  font-weight: var(--fw-light);
+}
+.cmp-scr-s {
+  font-size: 10px;
+  font-weight: var(--fw-light);
+}
+.cmp-scr-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.18s var(--ease),
+    fill 0.18s var(--ease);
+}
+.cmp-scr-head {
+  animation: cmp-scan 2s linear infinite;
+}
+@keyframes cmp-scan {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(272px);
+  }
+}
+.cmp-encs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  align-items: start;
+}
+.cmp-encs .enc-label,
+.cmp-encs .enc-value {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.cmp-encs .enc-label {
+  color: var(--te-black);
+}
+.cmp-encs .enc-value {
+  color: var(--te-grey-900);
+}
+
+/* te's gallery chevrons and dot pager */
+.cmp-arrow {
+  position: absolute;
+  top: 50%;
+  display: block;
+  width: 4vw;
+  height: 4vw;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  transform: translateY(-50%);
+  color: var(--te-grey-700);
+}
+.cmp-arrow .tes-chev {
+  width: 100%;
+  height: 100%;
+}
+.cmp-arrow .tes-chev path {
+  stroke-width: 0.6px;
+}
+.cmp-arrow:hover {
+  color: var(--te-black);
+}
+.cmp-arrow-prev {
+  left: 0;
+}
+.cmp-arrow-next {
+  right: 0;
+}
+.cmp-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding-bottom: var(--space-lg);
+}
+.cmp-dot {
+  display: inline-block;
+  width: var(--space-xs);
+  height: var(--space-xs);
+  min-width: 5px;
+  min-height: 5px;
+  margin: 0 var(--space-xs);
+  padding: 0;
+  border-radius: 50%;
+  background: var(--te-grey-300);
+}
+.cmp-dot.is-on {
+  background: var(--te-black);
+}
+/* te's a11y click area */
+.cmp-dot {
+  position: relative;
+}
+.cmp-dot::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------------------------------------------------------------- info column (generator + result) */
+.cmp-info {
+  grid-column: 8 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: calc(15 * var(--tu));
+  min-width: 0;
+  padding: var(--space-xl) 0;
+  color: var(--te-black);
+}
+.cmp-actions {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cmp-name h2,
+.cmp-name p {
+  font-size: var(--fs-30);
+  line-height: var(--lh-30);
+  font-weight: var(--fw-light);
+  overflow-wrap: anywhere;
+}
+.cmp-stock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--lh-15);
+  margin: var(--space-xs) 0 var(--space-md);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.cmp-stock-key {
+  flex: none;
+  color: var(--te-grey-700);
+  white-space: nowrap;
+}
+.cmp-selectors {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--tu));
+  margin-bottom: calc(10 * var(--tu));
+}
+.cmp-selectors .tes-opt {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+
+/* seed: te's text field with the dice in a matching box to its right, the hold toggle under it */
+.cmp-seed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(5 * var(--tu)) var(--space-sm);
+}
+.cmp-seed-field {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-xs);
+}
+.cmp-seed-input {
+  cursor: text;
+  padding-right: calc(10 * var(--tu));
+}
+.cmp-dice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  height: 100%;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--te-grey-100);
+  color: var(--te-black);
+}
+.cmp-dice svg {
+  width: calc(20 * var(--tu));
+  height: calc(20 * var(--tu));
+  min-width: 16px;
+  min-height: 16px;
+  overflow: visible;
+}
+.cmp-dice:hover svg {
+  transform: rotate(90deg);
+  transition: transform 0.25s var(--ease);
+}
+.cmp-seed .toggle {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.cmp-seed .cmp-hint {
+  text-align: right;
+}
+
+.cmp-genbtn {
+  font-size: var(--fs-20);
+}
+.cmp-buy2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.cmp-description {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--tu));
+  margin-top: calc(15 * var(--tu));
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--te-grey-900);
+}
+.cmp-details {
+  padding-left: var(--space-md);
+}
+.cmp-details li {
+  list-style: disc;
+  overflow-wrap: anywhere;
+}
+.cmp-tagline {
+  color: var(--te-grey-700);
+}
+.cmp-description .toggle {
+  color: var(--te-black);
+}
+.cmp-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5em;
+  margin-top: var(--space-md);
+  color: var(--te-blue);
+}
+.cmp-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------------------------------------------------------------- result */
+.cmp-result-sec {
+  margin-top: var(--space-xl);
+  scroll-margin-top: var(--space-lg);
+}
+.cmp-result-sec .tes-heading-sub {
+  display: flex;
+  justify-content: center;
+  color: var(--te-grey-700);
+}
+.cmp-result {
+  animation: cmp-in 0.25s var(--ease);
+}
+@keyframes cmp-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* the cover is the product photo: a record sleeve on a #f5f5f5 well, the left half of the page */
+.cmp-cover {
+  grid-column: 1 / span 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  margin-left: var(--gutter);
+  background: var(--tes-well);
+}
+.cmp-cover-art {
+  width: 62%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.cmp-product .cmp-info {
+  padding-top: 0;
+}
+.cmp-dev {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  min-width: 0;
+}
+.cmp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-xl);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--te-grey-900);
+}
+
+/* ---------------------------------------------------------------- spec bands */
+.cmp-spec {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-sm);
+  row-gap: var(--space-lg);
+  padding: var(--space-xl) 0;
+  border-top: 1px solid var(--te-grey-300);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--te-black);
+}
+.cmp-result .cmp-spec:first-of-type {
+  margin-top: var(--space-xl);
+}
+.cmp-spec-title {
+  grid-column: 1 / span 3;
+  min-width: 0;
+}
+.cmp-spec-title h2 {
+  font-size: var(--fs-30);
+  line-height: var(--lh-30);
+  font-weight: var(--fw-light);
+}
+.cmp-spec-sub {
+  margin-top: var(--space-xs);
+  color: var(--te-grey-700);
+}
+.cmp-spec-body {
+  grid-column: 4 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+.cmp-spec-col {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.cmp-arr {
+  min-width: 0;
+  overflow: hidden;
+}
+.cmp-scope {
+  overflow: hidden;
+}
+
+/* the track list: te's category links, stacked, with the encoder colour as a dot */
+.cmp-tracklist {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: var(--space-md);
+}
+.cmp-tl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0;
+  color: var(--te-grey-600);
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  white-space: nowrap;
+}
+.cmp-tl:hover,
+.cmp-tl.is-active {
+  color: var(--te-black);
+}
+.cmp-tl-kind,
+.cmp-tl-mute {
+  font-size: var(--fs-15);
+}
+.cmp-tdot {
+  display: inline-block;
+  flex: none;
+  width: calc(8 * var(--tu));
+  height: calc(8 * var(--tu));
+  min-width: 7px;
+  min-height: 7px;
+  border-radius: 50%;
+}
+.cmp-tl:not(.is-active) .cmp-tdot {
+  opacity: 0.45;
+}
+
+.cmp-ed-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+}
+.cmp-ed-head .toggle {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.cmp-ed {
+  min-width: 0;
+}
+.cmp-roll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.cmp-ed-empty {
+  padding-top: var(--space-sm);
+  color: var(--te-grey-700);
+}
+
+.cmp-tc {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  column-gap: var(--space-sm);
+  row-gap: var(--space-lg);
+  margin-top: var(--space-md);
+}
+.cmp-tc-col {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--tu));
+  min-width: 0;
+}
+.cmp-tc-col + .cmp-tc-col {
+  grid-column: 6 / -1;
+}
+.cmp-tc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: calc(30 * var(--tu));
+}
+.cmp-tc .toggle {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.cmp-tc .tes-opt {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.cmp-tc .slider {
+  min-height: calc(30 * var(--tu));
+}
+.cmp-tc .tfx {
+  justify-content: flex-start;
+}
+
+/* mutate */
+.cmp-mutate {
+  margin-top: 0;
+}
+.cmp-mutate .slider {
+  min-height: calc(30 * var(--tu));
+}
+.cmp-mut-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--te-grey-300);
+}
+.cmp-mut-scale .is-active {
+  color: var(--te-black);
+}
+.cmp-mut-text {
+  color: var(--te-grey-900);
+}
+.cmp-mut-text p + p {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------------- phone: te's mobile store + product page */
+@media (max-width: 767px) {
+  .cmp-band,
+  .cmp-product {
+    display: block;
+    margin: 0;
+    background: none;
+  }
+  .cmp-gallery {
+    aspect-ratio: auto;
+    padding: calc(40 * var(--tu)) calc(25 * var(--tu)) calc(55 * var(--tu));
+    background: var(--tes-well);
+    border-radius: calc(12.5 * var(--tu));
+  }
+  .cmp-device {
+    width: 100%;
+    margin-top: 0;
+    gap: calc(25 * var(--tu));
+  }
+  .cmp-arrow {
+    display: none;
+  }
+  .cmp-info {
+    padding: var(--space-lg) 0 0;
+    gap: var(--space-lg);
+  }
+  .cmp-stock {
+    margin: var(--space-sm) 0 var(--space-md);
+  }
+  .cmp-selectors .tes-opt,
+  .cmp-seed .toggle,
+  .cmp-tc .toggle,
+  .cmp-tc .tes-opt,
+  .cmp-ed-head .toggle {
+    font-size: var(--fs-20);
+    line-height: var(--lh-20);
+  }
+  .cmp-description {
+    gap: var(--space-lg);
+    margin-top: 0;
+  }
+  .cmp-details {
+    padding-left: var(--space-lg);
+  }
+  .cmp-links {
+    gap: 0;
+    margin-top: 0;
+  }
+  .cmp-links > * {
+    width: 100%;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--te-grey-100);
+    text-align: left;
+  }
+
+  .cmp-cover {
+    margin-left: 0;
+    border-radius: calc(12.5 * var(--tu));
+  }
+  .cmp-product .cmp-info {
+    padding-top: var(--space-lg);
+  }
+
+  .cmp-spec {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-xl) 0;
+  }
+  .cmp-spec-title,
+  .cmp-spec-body,
+  .cmp-spec-col {
+    grid-column: 1 / -1;
+  }
+  .cmp-tracklist {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 var(--space-md);
+  }
+  .cmp-tc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmp-tc-col,
+  .cmp-tc-col + .cmp-tc-col {
+    grid-column: 1 / -1;
+  }
+  .cmp-tc-row {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmp-sw-glyph rect.cmp-sw-head,
+  .cmp-scr-head {
+    animation: none;
+  }
+}

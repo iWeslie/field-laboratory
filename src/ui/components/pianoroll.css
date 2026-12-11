@@ -1,0 +1,184 @@
+/* piano roll: hairline grid, tiny lowercase labels, notes in the track's encoder color */
+.proll {
+  --proll-c: var(--op-blue);
+  --proll-stroke: none;
+  position: relative;
+  display: flex;
+  width: 100%;
+  border-top: var(--hairline) solid var(--rule);
+  border-bottom: var(--hairline) solid var(--rule);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.proll-t1 {
+  --proll-c: var(--op-blue);
+}
+.proll-t2 {
+  --proll-c: var(--op-green);
+}
+.proll-t3 {
+  --proll-c: var(--op-white);
+}
+.proll-t4 {
+  --proll-c: var(--op-orange);
+}
+
+/* ---------------------------------------------------------------- key labels */
+.proll-keys {
+  position: relative;
+  flex: 0 0 auto;
+  border-right: var(--hairline) solid var(--rule-soft);
+  overflow: hidden;
+}
+.proll-track {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: max(10px, var(--fs-10));
+  line-height: 1.1;
+  color: var(--ink);
+}
+.proll-key {
+  position: absolute;
+  left: 0;
+  right: 4px;
+  font-size: 9px;
+  color: var(--ink-3);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.proll-key.is-black {
+  color: var(--ink-4);
+}
+.proll-key.is-c {
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------- scroll body */
+.proll-scroll {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.proll-content {
+  position: relative;
+}
+.proll-svg {
+  display: block;
+  max-width: none;
+  overflow: visible;
+}
+.proll.is-editable .proll-svg {
+  cursor: crosshair;
+}
+
+.proll-blackrows {
+  fill: var(--rule-soft);
+  opacity: 0.28;
+}
+.proll-steps {
+  stroke: var(--rule-soft);
+  stroke-width: 1;
+  opacity: 0.45;
+  fill: none;
+}
+.proll-octaves {
+  stroke: var(--rule-soft);
+  stroke-width: 1;
+  fill: none;
+}
+.proll-beats {
+  stroke: var(--rule-soft);
+  stroke-width: 1;
+  fill: none;
+}
+.proll-bars {
+  stroke: var(--rule);
+  stroke-width: 1;
+  fill: none;
+}
+.proll-headrule {
+  stroke: var(--rule-soft);
+  stroke-width: 1;
+  fill: none;
+}
+.proll-chordtick {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  fill: none;
+}
+
+.proll-bar,
+.proll-chord {
+  font-family: var(--font);
+  font-weight: var(--fw-light);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.proll-bar {
+  fill: var(--ink-3);
+}
+.proll-chord {
+  fill: var(--ink);
+}
+
+.proll-note {
+  fill: var(--proll-c);
+  stroke: var(--proll-stroke);
+  stroke-width: 1;
+}
+
+/* ---------------------------------------------------------------- overlays */
+.proll-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  transition: opacity 0.12s var(--ease);
+}
+.proll-ghost[data-mode='remove'] {
+  box-shadow: inset 0 0 0 1px var(--te-orange);
+}
+.proll-ghost::after {
+  content: attr(data-label);
+  position: absolute;
+  left: calc(100% + 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 9px;
+  line-height: 1;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.proll-ph {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--te-orange);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.proll-empty {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: max(11px, var(--fs-10));
+  color: var(--ink-3);
+  pointer-events: none;
+}

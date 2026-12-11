@@ -1,0 +1,174 @@
+<!doctype html>
+<!-- dev-only harness (not part of the build) for the engine / envelope / lfo / sequencer screens: like screens.html
+     (same shot syntax, pv, scale, t, bare) plus motion strips and input scripting.
+     http://localhost:5178/dev/engines.html?shot=synth:dimension&t=3&strip=6,0.04&scale=2
+     shot     view[:arg][@track] (one shot)
+     strip    n,dt → n frames ending at t, dt seconds apart, laid out in `cols` columns (default 3)
+     shift=1  hold shift for the whole run
+     stop=2.1 stop playing notes at 2.1 s (keys released, transport keeps the clock: silence)
+     at=blue:0.6@1.8,white:0.2@2.0   instant encoder detents on the shown page at those times
+     pv=…     preset the page's four knobs long ago (untouched)
+     notes=0  play nothing at all (silent from the start) -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        background: #1a1a1a;
+        color: #888;
+        font: 11px sans-serif;
+        display: grid;
+        gap: 4px;
+        padding: 0;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import '@fontsource-variable/inter-tight/wght.css'
+      import { generateSong } from '/src/music/generator.ts'
+      import { useApp } from '/src/state/store.ts'
+      import { applyDeviceAction, keyIndexFor, resetDevice, useDevice } from '/src/device/state.ts'
+      import { kickLevel, movePage, noteStep, noteTransport } from '/src/device/anim.ts'
+      import { createScreenRenderer } from '/src/device/screens/render.ts'
+      import { setSequencerOverride } from '/src/device/screens/seq/index.ts'
+
+      const q = new URLSearchParams(location.search)
+      const shot = q.get('shot') ?? 'synth:fm'
+      const scale = Number(q.get('scale') ?? 2)
+      const tEnd = Number(q.get('t') ?? 3)
+      const seed = Number(q.get('seed') ?? 7)
+      const style = q.get('style') ?? 'synthwave'
+      const [stripN, stripDt] = (q.get('strip') ?? '1,0').split(',').map(Number)
+      const cols = Number(q.get('cols') ?? Math.min(3, stripN))
+      const stopAt = q.has('stop') ? Number(q.get('stop')) : Infinity
+      const playNotes = q.get('notes') !== '0'
+      document.body.style.gridTemplateColumns = `repeat(${cols}, ${320 * scale}px)`
+      const song = generateSong({ styleId: style, seed })
+      if (q.has('bpm')) song.bpm = Number(q.get('bpm'))
+      useApp.setState({ songs: [song], currentSongId: song.id })
+      await document.fonts.ready
+
+      const [head, trackS] = shot.split('@')
+      const [view, arg] = head.split(':')
+      const track = trackS !== undefined ? Number(trackS) : view === 'drum' ? 0 : view === 'synth' ? 2 : 1
+      resetDevice()
+      setSequencerOverride(null)
+      if (view === 'lfo' && arg) song.tracks[track].lfo = arg
+      applyDeviceAction({ type: 'focus', track })
+      if ((view === 'synth' || view === 'drum' || view === 'envelope') && arg)
+        applyDeviceAction({ type: 'engine', track, engine: arg.replace('_', ' ') })
+      const T0 = performance.now()
+      noteTransport(true, 0, T0)
+      const page = { envelope: 'envelope', lfo: 'lfo', synth: 'engine', drum: 'engine', seq: 'seq' }[view] ?? 'engine'
+      const pvq = q.get('pv')
+      if (pvq)
+        pvq
+          .split(',')
+          .forEach(
+            (v, k) => v !== '' && movePage(page, ['blue', 'green', 'white', 'orange'][k], Number(v), 0, T0 - 60000),
+          )
+      const ats = (q.get('at') ?? '')
+        .split(',')
+        .filter(Boolean)
+        .map((s) => {
+          const [ev, tt] = s.split('@')
+          const [e, v] = ev.split(':')
+          return { e, v: Number(v), t: Number(tt), done: false }
+        })
+      useDevice.setState({ playing: true, bpm: song.bpm })
+      if (q.get('shift') === '1') useDevice.setState({ buttons: { shift: true } })
+      switch (view) {
+        case 'envelope':
+          applyDeviceAction({ type: 'track', track: 1 })
+          break
+        case 'lfo':
+          applyDeviceAction({ type: 'track', track: 3 })
+          break
+        case 'seq':
+          if (arg) setSequencerOverride(arg)
+          applyDeviceAction({ type: 'screen', view: 'sequencer' })
+          break
+      }
+      // release any key the actions pressed (mode keys would show the help bubble); hold shift if asked
+      useDevice.setState({ buttons: q.get('shift') === '1' ? { shift: true } : {} })
+      const canv = []
+      for (let k = 0; k < stripN; k++) {
+        const c = document.createElement('canvas')
+        c.width = 320 * scale
+        c.height = 160 * scale
+        c.style.width = 320 * scale + 'px'
+        document.body.append(c)
+        canv.push(c)
+      }
+      const work = document.createElement('canvas')
+      work.width = 320 * scale
+      work.height = 160 * scale
+      const ctx = work.getContext('2d', { alpha: false })
+      const r = createScreenRenderer()
+      const stepMs = 60000 / song.bpm / 4
+      const notes = song.tracks.map((t) => [...t.notes].sort((a, b) => a.step - b.step))
+      const cursor = [0, 0, 0, 0]
+      const offs = []
+      let lastStep = -1
+      const fps = Number(q.get('fps') ?? 60)
+      const frames = Math.round(tEnd * fps)
+      const firstNote = notes[track][0] ? notes[track][0].step : Math.min(...notes.map((n) => (n[0] ? n[0].step : 1e9)))
+      const startStep = Math.floor(Math.max(0, firstNote) / 16) * 16 + Number(q.get('skip') ?? 16)
+      const snapAt = []
+      for (let k = 0; k < stripN; k++) snapAt.push(Math.round((tEnd - (stripN - 1 - k) * stripDt) * fps))
+      let cost = 0
+      for (let i = 0; i <= frames; i++) {
+        const now = T0 + (i * 1000) / fps
+        const secs = i / fps
+        for (const a of ats)
+          if (!a.done && secs >= a.t) {
+            a.done = true
+            movePage(page, a.e, a.v, 0, now)
+          }
+        const st = startStep + (now - T0) / stepMs
+        const whole = Math.floor(st)
+        if (whole !== lastStep) {
+          lastStep = whole
+          noteStep(whole, now)
+          useDevice.setState({ tapePosition: Math.min(1, whole / (song.bars * 16)) })
+          for (let t = 0; t < 4; t++) {
+            const list = notes[t]
+            while (cursor[t] < list.length && list[cursor[t]].step < whole) cursor[t]++
+            while (cursor[t] < list.length && list[cursor[t]].step < whole + 1) {
+              const n = list[cursor[t]++]
+              if (!playNotes || secs >= stopAt) continue
+              kickLevel(t, n.velocity, now)
+              if (t === track) {
+                const k = keyIndexFor(t, n.pitch, n.drum)
+                if (k !== null) {
+                  useDevice.setState({ keys: { ...useDevice.getState().keys, [k]: n.velocity } })
+                  offs.push({ at: whole + Math.max(0.5, n.length), k })
+                }
+              }
+            }
+          }
+          for (let j = offs.length - 1; j >= 0; j--) {
+            if (offs[j].at <= whole || secs >= stopAt) {
+              const keys = { ...useDevice.getState().keys }
+              delete keys[offs[j].k]
+              useDevice.setState({ keys })
+              offs.splice(j, 1)
+            }
+          }
+        }
+        const b0 = performance.now()
+        r.draw(ctx, work.width, work.height, now)
+        cost = Math.max(cost * 0.98, performance.now() - b0)
+        const si = snapAt.indexOf(i)
+        if (si >= 0) canv[si].getContext('2d').drawImage(work, 0, 0)
+      }
+      document.title = 'ready ' + cost.toFixed(2) + ' ms'
+      console.log('cost', cost.toFixed(3))
+    </script>
+  </body>
+</html>

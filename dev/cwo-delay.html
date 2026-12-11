@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- dev-only harness (not part of the build) for the cwo + delay screens: renders frames against a scripted probe so
+     they can be compared 1:1 with the guide and with device footage.
+     ?id=cwo|delay                       effect
+     &p=0.8,0.1212,0.4848,0.3            params (00–99 readouts / 99)
+     &t=2                                seconds simulated (60 fps) before the shot
+     &wet=0.05&in=0.05                   scripted probe levels (0 = silent). &hit=0.5,1.2 → input transients at those times
+     &phase=1                            feed a scripted oscillator phase (else the screen integrates freq itself)
+     &touched=-1                         encoder being turned (index) for the last 0.3 s
+     &echo=0.4                           wet = echoes of each &hit every 0.4 s, decaying with the feedback param
+     &sweep=1,0.6,0.1,1,2                param 1 glides 0.6 → 0.1 between t 1 and 2 (touched while moving)
+     &seed=1                             deterministic Math.random
+     crop in guide units (cwo only: undoes the screen's y stretch so it overlays the guide 1:1):
+     &u=60,18,60,50&ppu=20
+     sequence: &seq=12&step=0.0333&cols=6&scale=2   frames t, t+step, … in a contact sheet
+     &rawscale=3                         plain 320×160 frame at that scale (default when no u/seq) -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        background: #0a0b09;
+        color: #8a8;
+        font: 10px sans-serif;
+      }
+      .sheet {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+        background: #222;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        padding: 1px 0;
+        color: #aaa;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import '@fontsource-variable/inter-tight/wght.css'
+      import { getFxDef } from '/src/fx/registry.ts'
+      const q = new URLSearchParams(location.search)
+      const id = q.get('id') ?? 'cwo'
+      const def = getFxDef(id)
+      const params = (q.get('p') ?? def.params.map((p) => p.default).join(',')).split(',').map(Number)
+      const tEnd = Number(q.get('t') ?? 2)
+      const wet = Number(q.get('wet') ?? 0)
+      const inLv = Number(q.get('in') ?? wet)
+      const hits = (q.get('hit') ?? '').split(',').filter(Boolean).map(Number)
+      const usePhase = q.get('phase') === '1'
+      const touchedIdx = Number(q.get('touched') ?? -1)
+      if (q.has('seed')) {
+        let a = (Number(q.get('seed')) * 2654435761) >>> 0
+        Math.random = () => {
+          a = (a + 0x6d2b79f5) >>> 0
+          let r = Math.imul(a ^ (a >>> 15), 1 | a)
+          r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r
+          return ((r ^ (r >>> 14)) >>> 0) / 4294967296
+        }
+      }
+      await document.fonts.ready
+      const freqHz = (p) => Math.pow(5001, p) - 1
+      const mem = {}
+      let phase = 0
+      const dt = 1 / 60
+      const echo = Number(q.get('echo') ?? 0)
+      const sweep = q.has('sweep') ? q.get('sweep').split(',').map(Number) : null
+      function state(t) {
+        const touched = [0, 1, 2, 3].map((k) => (k === touchedIdx && t > tEnd - 0.3 ? 1 : 0))
+        if (sweep) {
+          const [si, a, b, t0, t1] = sweep
+          const u = Math.min(1, Math.max(0, (t - t0) / (t1 - t0)))
+          params[si] = a + (b - a) * u
+          if (t >= t0 && t <= t1 + 0.05) touched[si] = 1
+        }
+        let w = wet
+        if (echo > 0) {
+          w = 0
+          for (const h of hits)
+            for (let k = 0; k < 40; k++) {
+              const x = t - h - k * echo
+              if (x >= 0) w += 0.2 * Math.pow(params[2], k) * Math.exp(-x / 0.06)
+            }
+        }
+        let i = inLv
+        for (const h of hits) if (t >= h && t < h + 0.05) i = Math.max(i, 0.2)
+        phase = (phase + freqHz(params[0]) * dt * (params[3] < 0.5 ? -1 : 1)) % 1
+        const probe =
+          wet > 0 || inLv > 0 || hits.length
+            ? {
+                wet: w,
+                out: w,
+                in: i,
+                phase: usePhase ? (phase + 1) % 1 : undefined,
+                delayMs: echo > 0 ? echo * 1000 : undefined,
+              }
+            : null
+        return { t, dt, params, touched, level: Math.max(wet, i), probe, bpm: 120, playing: true, master: false, mem }
+      }
+      function paint(g, t, xf) {
+        g.setTransform(1, 0, 0, 1, 0, 0)
+        g.fillStyle = '#0a0b09'
+        g.fillRect(0, 0, g.canvas.width, g.canvas.height)
+        g.setTransform(...xf)
+        def.draw(g, state(t))
+      }
+      function canvas(w, h, label) {
+        const fig = document.createElement('figure')
+        const c = document.createElement('canvas')
+        c.width = w
+        c.height = h
+        c.style.width = w + 'px'
+        fig.append(c)
+        if (label) {
+          const cap = document.createElement('figcaption')
+          cap.textContent = label
+          fig.append(cap)
+        }
+        return [fig, c.getContext('2d')]
+      }
+      // advance to the start time silently
+      const start = Number(q.get('t0') ?? tEnd)
+      const scratch = document.createElement('canvas').getContext('2d')
+      scratch.canvas.width = 320
+      scratch.canvas.height = 160
+      let t = 0
+      for (; t < start - 1e-9; t += dt) {
+        scratch.setTransform(1, 0, 0, 1, 0, 0)
+        def.draw(scratch, state(t))
+      }
+      if (q.has('bench')) {
+        // &bench=600 → mean ms per draw at 3× (state stepping included)
+        const n = Number(q.get('bench'))
+        const c = document.createElement('canvas')
+        c.width = 960
+        c.height = 480
+        const g = c.getContext('2d')
+        const t0 = performance.now()
+        for (let k = 0; k < n; k++) {
+          g.setTransform(3, 0, 0, 3, 0, 0)
+          def.draw(g, state(t))
+          t += dt
+        }
+        g.getImageData(0, 0, 1, 1)
+        const pre = document.createElement('pre')
+        pre.id = 'bench'
+        pre.textContent = `${id} ${((performance.now() - t0) / n).toFixed(3)} ms/frame`
+        document.body.append(pre)
+      } else if (q.has('seq')) {
+        const n = Number(q.get('seq'))
+        const step = Number(q.get('step') ?? 1 / 30)
+        const sc = Number(q.get('scale') ?? 2)
+        const sheet = document.createElement('div')
+        sheet.className = 'sheet'
+        sheet.style.width = (320 * sc + 4) * Number(q.get('cols') ?? 4) + 'px'
+        document.body.append(sheet)
+        for (let k = 0; k < n; k++) {
+          const tk = start + k * step
+          while (t < tk - 1e-9) {
+            scratch.setTransform(1, 0, 0, 1, 0, 0)
+            def.draw(scratch, state(t))
+            t += dt
+          }
+          const [fig, g] = canvas(320 * sc, 160 * sc, `${tk.toFixed(3)}s`)
+          paint(g, t, [sc, 0, 0, sc, 0, 0])
+          t += dt
+          sheet.append(fig)
+        }
+      } else if (q.has('u')) {
+        const [ux0, uy0, uw, uh] = q.get('u').split(',').map(Number)
+        const ppu = Number(q.get('ppu') ?? 20)
+        const SY = 160 / 154.69
+        const [fig, g] = canvas(Math.round(uw * ppu), Math.round(uh * ppu))
+        document.body.append(fig)
+        // guide units: x as is, y without the canvas stretch
+        paint(g, t, [ppu, 0, 0, ppu / SY, -ux0 * ppu, -uy0 * ppu])
+      } else {
+        const sc = Number(q.get('rawscale') ?? 3)
+        const [fig, g] = canvas(320 * sc, 160 * sc)
+        document.body.append(fig)
+        paint(g, t, [sc, 0, 0, sc, 0, 0])
+      }
+      document.title = 'ready'
+    </script>
+  </body>
+</html>

@@ -1,0 +1,283 @@
+/* /fx/:id — te's store product page. a full-bleed #f5f5f5 band on a 12-column grid without gutters: the gallery
+   takes the left half (a 50vw square), one column of air, the info column takes four, one more of air. */
+.fxe {
+  padding-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- band */
+.fxe-band {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin: 0 calc(var(--gutter) * -1);
+  background: var(--tes-well);
+}
+
+/* ---------------------------------------------------------------- gallery */
+.fxe-gallery {
+  grid-column: 1 / span 6;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+.fxe-device {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(30 * var(--tu));
+  width: 70%;
+  margin-top: calc(-10 * var(--tu));
+}
+/* the manual's screen: a black panel with soft corners (2% of its width), no bezel */
+.fxe-glass {
+  overflow: hidden;
+  background: #0a0b08;
+  border-radius: 2% / 4%;
+}
+.fxe-glass .fxs {
+  width: 100%;
+}
+.fxe-encs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+}
+.fxe-enc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(4 * var(--tu));
+  min-width: 0;
+}
+.fxe-enc .enc-label,
+.fxe-enc .enc-value {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.fxe-enc .enc-label {
+  color: var(--te-black);
+}
+.fxe-enc .enc-value {
+  color: var(--te-grey-900);
+}
+.fxe-keys {
+  font-size: var(--fs-10);
+  line-height: var(--lh-10);
+  color: var(--te-grey-700);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* te's gallery chevrons: thin, grey-700, 4vw, at the edges */
+.fxe-arrow {
+  position: absolute;
+  top: 50%;
+  display: block;
+  width: 4vw;
+  height: 4vw;
+  min-width: 28px;
+  min-height: 28px;
+  transform: translateY(-50%);
+  color: var(--te-grey-700);
+}
+.fxe-arrow .tes-chev {
+  width: 100%;
+  height: 100%;
+}
+.fxe-arrow .tes-chev path {
+  stroke-width: 0.6px;
+}
+.fxe-arrow:hover {
+  color: var(--te-black);
+}
+.fxe-arrow-prev {
+  left: 0;
+}
+.fxe-arrow-next {
+  right: 0;
+}
+
+/* te's dot pager: 5-unit dots, grey-300, the current one black */
+.fxe-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding-bottom: var(--space-lg);
+}
+.fxe-dot {
+  display: inline-block;
+  width: var(--space-xs);
+  height: var(--space-xs);
+  min-width: 5px;
+  min-height: 5px;
+  margin: 0 var(--space-xs);
+  border-radius: 50%;
+  background: var(--te-grey-300);
+}
+.fxe-dot.is-on {
+  background: var(--te-black);
+}
+
+/* ---------------------------------------------------------------- info column */
+.fxe-info {
+  grid-column: 8 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: calc(15 * var(--tu));
+  min-width: 0;
+  padding: var(--space-xl) 0;
+  color: var(--te-black);
+}
+.fxe-actions {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fxe-title h1,
+.fxe-title p {
+  font-size: var(--fs-30);
+  line-height: var(--lh-30);
+  font-weight: var(--fw-light);
+}
+.fxe-stock {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--lh-15);
+  margin: var(--space-xs) 0 var(--space-md);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.fxe-stock .tes-stock {
+  align-self: center;
+}
+.fxe-bpm {
+  flex: none;
+  color: var(--te-grey-700);
+}
+
+.fxe-description {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--tu));
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--te-grey-900);
+}
+.fxe-lede {
+  font-weight: var(--fw-light);
+}
+.fxe-details {
+  padding-left: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.fxe-details li {
+  list-style: disc;
+}
+.fxe-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5em;
+  margin-top: var(--space-md);
+  color: var(--te-blue);
+}
+.fxe-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fxe-apply {
+  color: var(--te-grey-900);
+}
+.fxe-apply a {
+  color: var(--te-blue);
+}
+.fxe-apply-sub {
+  color: var(--te-grey-700);
+}
+
+/* ---------------------------------------------------------------- phone: te's mobile product page */
+@media (max-width: 767px) {
+  .fxe-band {
+    display: block;
+    margin: 0;
+    background: none;
+  }
+  .fxe-gallery {
+    aspect-ratio: auto;
+    padding: calc(40 * var(--tu)) calc(30 * var(--tu)) calc(55 * var(--tu));
+    background: var(--tes-well);
+    border-radius: calc(12.5 * var(--tu));
+  }
+  .fxe-device {
+    width: 100%;
+    margin-top: 0;
+    gap: calc(25 * var(--tu));
+  }
+  .fxe-arrow {
+    display: none;
+  }
+  .fxe-keys {
+    display: none;
+  }
+  .fxe-info {
+    padding: var(--space-lg) 0 0;
+    gap: var(--space-lg);
+  }
+  .fxe-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'title title' 'selectors selectors' 'stock buy';
+    column-gap: var(--space-sm);
+  }
+  .fxe-title {
+    grid-area: title;
+    margin-bottom: var(--space-md);
+  }
+  .fxe-selectors {
+    grid-area: selectors;
+  }
+  .fxe-stock {
+    grid-area: stock;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    margin: var(--space-md) 0 0;
+    gap: 0;
+  }
+  .fxe-stock .tes-stock span {
+    white-space: normal;
+  }
+  .fxe-buy {
+    grid-area: buy;
+    margin-top: var(--space-md);
+  }
+  .fxe-description {
+    gap: var(--space-lg);
+  }
+  .fxe-lede {
+    column-count: 2;
+    column-gap: var(--space-xs);
+  }
+  .fxe-details {
+    padding-left: var(--space-lg);
+  }
+  .fxe-links {
+    gap: 0;
+    margin-top: 0;
+  }
+  .fxe-links > * {
+    width: 100%;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--te-grey-100);
+  }
+}

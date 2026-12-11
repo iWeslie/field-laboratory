@@ -1,0 +1,299 @@
+/* te's header. desktop: one drawing on a 980×80 unit frame (1u = client-width / 980), every position below is
+   te's own: wordmark at x 45 with baselines 25 / 46, headings 19.5u thin on baseline 25, three 9u links on
+   baselines 48 / 58 / 68, pictograms 58u tall from y 11, the japanese block at y 10.5, the mark ending at x 935.
+   it is not sticky: in flow, exactly --header-height tall (te: absolute header + a spacer of the same height). */
+.hdr {
+  position: relative;
+  z-index: var(--z-nav);
+  height: var(--header-height);
+  color: var(--theme-mc, var(--hdr-mc, var(--ink)));
+  background: var(--theme-bc, var(--hdr-bc, transparent));
+  font-weight: 100;
+}
+@media (max-width: 767px) {
+  /* phones: the header is the fixed bar; the band behind the desktop drawing has nothing to sit behind */
+  .hdr {
+    background: none;
+  }
+  /* …so a banded page (te's store item) carries the band on the fixed bar instead */
+  .hdr[data-band] .hdr-m {
+    background: var(--hdr-bc);
+  }
+}
+.hdr a {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------- desktop drawing */
+.hdr-d {
+  position: absolute;
+  inset: 0;
+}
+.hdr-word,
+.hdr-h {
+  font-size: calc(19.5 * var(--u));
+  /* te: univers thin (100). inter tight's 100 is a hairline; 185 puts the same amount of ink on the page
+     (measured against te.com at 1280: "products" 258.6 vs 259.1 px of ink) */
+  font-weight: 185;
+  /* univers is narrower than inter tight: this brings word widths back to te's (products: 72.7u) */
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.hdr-word {
+  position: absolute;
+  left: calc(45 * var(--u));
+  /* baselines at 25 and 46: line box 21u, inter's baseline sits 0.364em below the box middle (+0.7u lands the
+     glyph bottoms on te's pixel rows) */
+  top: calc(25.7 * var(--u) - 10.5 * var(--u) - 0.3638 * 19.5 * var(--u));
+  line-height: calc(21 * var(--u));
+}
+.hdr-nav {
+  position: absolute;
+  top: 0;
+  /* te: 17u from the end of the wordmark to the first pictogram, 9u from the last link to the japanese block.
+     te sets four columns on a 150u pitch; our six share that run with the same 17u between columns */
+  left: calc(145 * var(--u));
+  right: calc(198 * var(--u));
+  height: calc(80 * var(--u));
+  display: flex;
+  justify-content: space-between;
+}
+.hdr-item {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(6.5 * var(--u));
+}
+.hdr-ico {
+  display: block;
+  margin-top: calc(11 * var(--u));
+  height: calc(58 * var(--u));
+}
+.hdr-ico svg,
+.hdr-ico .ico-plug {
+  height: 100%;
+  width: auto;
+}
+.hdr-txt {
+  display: flex;
+  flex-direction: column;
+}
+.hdr-h {
+  display: block;
+  line-height: calc(20 * var(--u));
+  /* baseline 25 (+0.7u, see the wordmark) */
+  margin-top: calc(25.7 * var(--u) - 10 * var(--u) - 0.3638 * 19.5 * var(--u));
+}
+.hdr-sub {
+  /* first link baseline 48, then 58 and 68 */
+  margin-top: calc(
+    48 * var(--u) - 5 * var(--u) - 0.3638 * 9 * var(--u) - (25 * var(--u) - 10 * var(--u) - 0.3638 * 19.5 * var(--u)) -
+      20 * var(--u)
+  );
+  font-size: calc(9 * var(--u));
+  line-height: calc(10 * var(--u));
+  /* te's 9u links are univers thin too; at 180 inter tight leaves the same ink ("instruments" 68.2 vs 68.8) */
+  font-weight: 180;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.hdr-sub a,
+.hdr-h,
+.hdr-word {
+  text-decoration: none;
+}
+.hdr-jp {
+  /* te's block: 56.72 × 58.29u, nine lines of twelve full-width glyphs, 29u before the mark */
+  position: absolute;
+  left: calc(791.3 * var(--u));
+  top: calc(10.47 * var(--u));
+  width: calc(56.72 * var(--u));
+  height: calc(58.29 * var(--u));
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', 'Meiryo', sans-serif;
+  font-size: calc(4.7 * var(--u));
+  line-height: calc(6.477 * var(--u));
+  /* te's glyphs are drawn a touch taller than wide and a weight darker than hiragino w3 */
+  font-weight: 500;
+  transform: scaleY(1.03);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.hdr-jp span {
+  display: block;
+}
+
+.hdr-mark {
+  position: absolute;
+  left: calc(877 * var(--u));
+  top: calc(11 * var(--u));
+  width: calc(58 * var(--u));
+  height: calc(58 * var(--u));
+}
+.hdr-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* the tape reels spin with te's pinwheel physics (Header sets --spin) */
+.hdr .spin {
+  transform: rotate(var(--spin, 0deg));
+  transform-box: view-box;
+}
+
+/* the plug's status window lights when a device is connected */
+.ico-plug {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+.ico-plug > svg {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+.ico-plug-led {
+  position: absolute;
+  inset: 0;
+  fill: transparent;
+}
+.ico-plug.is-lit .ico-plug-led {
+  fill: var(--signal);
+}
+
+/* ---------------------------------------------------------------- phones: te's fixed bar */
+.hdr-m {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-lg);
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.hdr-m > * {
+  pointer-events: auto;
+}
+.hdr-m.is-hidden {
+  opacity: 0;
+}
+.hdr-m.is-hidden > * {
+  pointer-events: none;
+}
+.hdr-m-device {
+  display: block;
+  height: 10vw;
+}
+.hdr-m-device .ico-plug,
+.hdr-m-device .ico-plug > svg {
+  height: 100%;
+}
+.hdr-m-dots {
+  display: flex;
+  justify-content: flex-end;
+  width: 20%;
+  height: 10vw;
+  color: inherit;
+  transform: translateX(4%);
+}
+.hdr-m-dots svg {
+  height: 100%;
+  width: auto;
+}
+
+/* the menu: full-screen black, te's 2-up groups (title fs-20 dim, links fs-25) */
+.hdr-menu {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-nav) + 1);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  overscroll-behavior: none;
+  background: var(--te-black);
+  color: var(--te-white);
+  font-weight: var(--fw-light);
+}
+.hdr-menu-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-lg);
+  padding-bottom: calc(var(--space-lg) * 2);
+  background: var(--te-black);
+  box-shadow: 0 var(--space-xs) var(--space-xs) var(--te-black);
+}
+.hdr-menu-head .hdr-m-device {
+  color: var(--te-white);
+}
+.hdr-menu-mark {
+  position: absolute;
+  left: 50%;
+  top: var(--space-lg);
+  height: calc(0.102041 * var(--client-width));
+  transform: translateX(-50%);
+  color: var(--te-white);
+}
+.hdr-menu-mark svg {
+  height: 100%;
+  width: auto;
+}
+.hdr-menu-close {
+  display: flex;
+  justify-content: flex-end;
+  width: 20%;
+  height: 10vw;
+  color: var(--te-white);
+}
+.hdr-menu-close svg {
+  height: 100%;
+  width: auto;
+}
+.hdr-menu-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  padding: var(--space-xs) var(--space-lg) var(--space-xl);
+}
+.hdr-menu-group {
+  min-width: calc(50% - var(--space-lg));
+}
+.hdr-menu-title {
+  margin-bottom: var(--space-lg);
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  opacity: 0.7;
+}
+.hdr-menu-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.hdr-menu-group a {
+  font-size: var(--fs-25);
+  line-height: var(--lh-25);
+}
+.hdr-menu-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: auto;
+  padding: var(--space-lg);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  opacity: 0.7;
+}
+.hdr-menu-status i {
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: var(--round);
+  border: 1px solid currentColor;
+}
+.hdr-menu-status i.is-on {
+  background: var(--signal);
+  border-color: var(--signal);
+}

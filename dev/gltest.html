@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <body style="margin: 0; background: #ddd">
+    <canvas id="c" width="600" height="300"></canvas>
+    <script type="module">
+      import * as THREE from 'three'
+      const r = new THREE.WebGLRenderer({
+        canvas: document.getElementById('c'),
+        antialias: true,
+        preserveDrawingBuffer: true,
+      })
+      const s = new THREE.Scene()
+      s.background = new THREE.Color('#d0d1d2')
+      const cam = new THREE.PerspectiveCamera(30, 2, 1, 1000)
+      cam.position.set(0, 120, 160)
+      cam.lookAt(0, 0, 0)
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(80, 10, 30),
+        new THREE.MeshStandardMaterial({ color: '#c8c8c8', metalness: 0.8, roughness: 0.4 }),
+      )
+      s.add(m)
+      s.add(new THREE.HemisphereLight('#fff', '#888', 2))
+      const d = new THREE.DirectionalLight('#fff', 2)
+      d.position.set(-50, 100, 50)
+      s.add(d)
+      r.render(s, cam)
+      document.title = 'ok ' + r.capabilities.isWebGL2
+    </script>
+  </body>
+</html>

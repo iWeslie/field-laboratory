@@ -1,0 +1,6 @@
+/* scope canvas: fills its width, height set inline */
+.scope {
+  display: block;
+  width: 100%;
+  max-width: none;
+}

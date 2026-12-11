@@ -1,0 +1,317 @@
+<!doctype html>
+<!-- dev-only harness (not part of the build): the photoreal <OP1Field3D/> on its own, for screenshots and poking.
+     http://localhost:5178/dev/op1-3d.html?preset=product&interactive=1
+     preset   product | studio | stage                      interactive  1 = playable (default 1)
+     screen   1 = live oled (default 1)                     w            host width in css px (default: fill)
+     bg       page colour (default per preset)              strict       0 = no StrictMode (default on)
+     hold     key indexes held, e.g. 0,4,7                  btn          held buttons, e.g. play,t1
+     enc      knob values, e.g. blue:0.1,orange:0.9         vol          volume knob 0..1
+     view     screen view: tape mixer synth drum …          play         1 = transport running (screen motion)
+     meter    0..1 = keep note hits coming so the vu leds light
+     hero     1 / 0 = te's product-shot screen until first played (default: the component's — on for product and
+              studio — but off when view / play / hold / btn / enc ask for a live state)
+     framing  auto | full                                   fill   1 = the host fills the window (any aspect)
+     ar       host aspect ratio, e.g. 1.11 (overrides the preset's)
+     oled     1 = only the screen texture's 2d canvas, big and flat (no webgl): checks the hero / live screen fast
+     stats    1 = idle-cost readout (view renders / gl draws a second, oled store, refinement), also on the console
+     oledw    grow the oled backing store to this width, e.g. 1024 (filtering comparisons)
+     zoom     volume:8 | blue:6 | key:3:5 | screen:4 … = narrow the camera onto one control or the display (×factor)
+     poke     key:5@1500,play@2500 … = a real pointer press (150 ms) on a control at a time (ms after mount)
+     standin  model,look,stage | all — swap the real builders for src/device3d/standin.ts while they are in progress
+     fail     1 = make the stage throw (shows the svg fallback)
+     window.__op3 = { applyDeviceAction, useDevice, setPreset(p), project(control) } for scripted pokes -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>op1 3d</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: 11px sans-serif;
+        color: #888;
+      }
+      /* tokens.css makes #app a min-height:100vh column: centre the device in it */
+      #app {
+        width: 100%;
+        justify-content: center;
+      }
+      #bar {
+        position: fixed;
+        left: 8px;
+        top: 6px;
+        z-index: 2;
+        display: flex;
+        gap: 8px;
+      }
+      #bar a {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bar"></div>
+    <div id="app"></div>
+    <script type="module">
+      import '@fontsource-variable/inter-tight/wght.css'
+      import '/src/ui/tokens.css'
+      import { StrictMode, createElement as h, useState } from 'react'
+      import { createRoot } from 'react-dom/client'
+      import { generateSong } from '/src/music/generator.ts'
+      import { useApp } from '/src/state/store.ts'
+      import { applyDeviceAction, useDevice } from '/src/device/state.ts'
+      import { noteTransport, noteStep, kickLevel } from '/src/device/anim.ts'
+      import { OP1Field3D } from '/src/device3d/OP1Field3D.tsx'
+      import { overrideFactories } from '/src/device3d/factories.ts'
+      import { setVolumeValue } from '/src/device3d/controls.ts'
+      import { Box3, Vector3 } from 'three'
+
+      const q = new URLSearchParams(location.search)
+      const preset0 = q.get('preset') ?? 'product'
+      const flag = (k, d) => (q.has(k) ? q.get(k) !== '0' : d)
+      const interactive = flag('interactive', true)
+      const showScreen = flag('screen', true)
+      const BG = { product: '#f5f5f5', studio: '#000000', stage: '#000000' }
+      document.body.style.background = q.get('bg') ?? BG[preset0] ?? '#d9d9d9'
+      const app = document.getElementById('app')
+      if (q.get('w')) app.style.width = q.get('w') + 'px'
+      // host shape: fill the window (studio's squarish crop) or a given aspect
+      const hostStyle = document.createElement('style')
+      if (q.get('fill') === '1')
+        hostStyle.textContent = '#app { height: 100vh; } #app .op3 { height: 100%; aspect-ratio: auto; }'
+      else if (q.get('ar')) hostStyle.textContent = `#app .op3 { --op3-ar: ${Number(q.get('ar'))}; }`
+      document.head.append(hostStyle)
+
+      // builders: stand-ins while model/ and look/ are in progress
+      const standin = q.get('standin')
+      if (standin || q.get('fail') === '1') {
+        const s = await import('/src/device3d/standin.ts')
+        const want = standin === 'all' || standin === '1' ? ['model', 'look', 'stage'] : (standin ?? '').split(',')
+        const f = {}
+        if (want.includes('model')) f.buildOP1Model = s.buildStandInModel
+        if (want.includes('look')) f.createLook = s.createStandInLook
+        if (want.includes('stage')) f.createStage = s.createStandInStage
+        if (q.get('fail') === '1')
+          f.createStage = () => {
+            throw new Error('forced failure (?fail=1)')
+          }
+        overrideFactories(f)
+      }
+
+      // a song, so the screen has something to show
+      const song = generateSong({ styleId: q.get('style') ?? 'synthwave', seed: Number(q.get('seed') ?? 7) })
+      useApp.setState({ songs: [song], currentSongId: song.id })
+      useDevice.setState({ bpm: song.bpm })
+      if (q.get('view')) applyDeviceAction({ type: 'screen', view: q.get('view') })
+      if (q.get('play') === '1') {
+        const T0 = performance.now()
+        noteTransport(true, 0, T0)
+        useDevice.setState({ playing: true })
+        const stepMs = 60000 / song.bpm / 4
+        let step = 0
+        setInterval(() => noteStep(++step, T0 + step * stepMs), stepMs)
+      }
+      if (q.get('enc'))
+        for (const part of q.get('enc').split(',')) {
+          const [encoder, v] = part.split(':')
+          applyDeviceAction({ type: 'encoder', encoder, value: Number(v), duration: 0 })
+        }
+      // meter=0.8: keep the synthetic level up (note hits) so the vu leds light without audio
+      if (q.get('meter')) setInterval(() => kickLevel(0, Math.round(127 * Number(q.get('meter')))), 90)
+      if (q.get('vol')) setVolumeValue(Number(q.get('vol')), false)
+      if (q.get('hold'))
+        useDevice.setState({
+          keys: Object.fromEntries(
+            q
+              .get('hold')
+              .split(',')
+              .map((k) => [Number(k), 100]),
+          ),
+        })
+      if (q.get('btn'))
+        useDevice.setState({
+          buttons: Object.fromEntries(
+            q
+              .get('btn')
+              .split(',')
+              .map((b) => [b, true]),
+          ),
+        })
+
+      // the hero screen stands in for the device until it is played: a live state asked for in the url wins
+      const liveAsked = ['view', 'play', 'hold', 'btn', 'enc'].some((k) => q.has(k))
+      const hero = q.has('hero') ? q.get('hero') !== '0' : liveAsked ? false : undefined
+      const framing = q.get('framing') ?? undefined
+
+      let setPresetOut = () => undefined
+      function Harness() {
+        const [preset, setPreset] = useState(preset0)
+        setPresetOut = setPreset
+        return h(OP1Field3D, { preset, interactive, showScreen, hero, framing })
+      }
+      window.__op3 = { applyDeviceAction, useDevice, setPreset: (p) => setPresetOut(p) }
+
+      const bar = document.getElementById('bar')
+      if (q.get('bar') !== '0')
+        for (const p of ['product', 'studio', 'stage']) {
+          const a = document.createElement('a')
+          a.textContent = p
+          a.href = '#'
+          a.onclick = (e) => {
+            e.preventDefault()
+            document.body.style.background = BG[p]
+            setPresetOut(p)
+          }
+          bar.append(a)
+        }
+
+      // a multi-file edit saved importer-first (a new export used before its module has it) fails the hot update
+      // and leaves the page on stale modules with that error in the console: reload once the edit has settled. a page
+      // that is broken for real fails on load, not in a hot update, so this never loops
+      if (import.meta.hot) {
+        const logError = console.error.bind(console)
+        let healing = 0
+        console.error = (...args) => {
+          logError(...args)
+          if (!healing && args.some((a) => typeof a === 'string' && a.includes('Failed to reload')))
+            healing = setTimeout(() => location.reload(), 1500)
+        }
+      }
+
+      await document.fonts.ready
+      if (q.get('oled') === '1') {
+        const { createScreenTexture } = await import('/src/device3d/screenTexture.ts')
+        const sc = createScreenTexture({ hero: hero ?? true })
+        sc.setOn(true)
+        sc.fit(1600)
+        const cv = sc.texture.image
+        cv.style.cssText = 'width: min(96vw, 192vh); aspect-ratio: 2; display: block'
+        app.replaceChildren(cv)
+        const loop = (t) => {
+          sc.draw(t)
+          requestAnimationFrame(loop)
+        }
+        requestAnimationFrame(loop)
+        window.__oled = sc
+      } else {
+        const tree = h(Harness)
+        createRoot(app).render(flag('strict', true) ? h(StrictMode, null, tree) : tree)
+        // stats=1: a readout of what the loop costs while idle — view renders and gl draws a second (both 0 once the
+        // still frame has converged), the oled backing store, the stage's refinement, the hero
+        if (q.get('stats') === '1') {
+          const out = document.createElement('pre')
+          out.id = 'stats'
+          out.style.cssText =
+            'position: fixed; left: 8px; bottom: 6px; margin: 0; z-index: 2; font: 11px ui-monospace, monospace; color: #888'
+          document.body.append(out)
+          let prev = null
+          const lines = []
+          setInterval(() => {
+            const v = [...(window.__op3views ?? [])].pop()
+            if (!v) return
+            const t = performance.now()
+            const r = v.stats.renders
+            const g = v.stage.renderer.info.render.frame
+            const ref = v.stage.refinement
+            const rate = (a, b) => (prev ? (((a - b) * 1000) / (t - prev.t)).toFixed(0) : '–')
+            lines.push(
+              `${(t / 1000).toFixed(1)}s renders ${r} (${rate(r, prev?.r)}/s) · gl ${g} (${rate(g, prev?.g)}/s)` +
+                ` · oled ${v.screen.size.w}×${v.screen.size.h} hero ${v.screen.hero} still ${v.screen.still}` +
+                (ref ? ` · refine ${ref.frames}/${ref.target}` : ''),
+            )
+            out.textContent = lines.slice(-6).join('\n')
+            console.info('[op3 stats] ' + lines[lines.length - 1])
+            prev = { r, g, t }
+          }, 1000)
+        }
+        // poke: pointer events on the canvas at the control's projected centre (the interaction's own path)
+        const controlOf = (name, arg) =>
+          name === 'volume'
+            ? { kind: 'volume' }
+            : name === 'key'
+              ? { kind: 'key', index: Number(arg) }
+              : ['blue', 'green', 'white', 'orange'].includes(name)
+                ? { kind: 'encoder', color: name }
+                : { kind: 'button', id: name }
+        for (const item of (q.get('poke') ?? '').split(',').filter(Boolean)) {
+          const [what, at] = item.split('@')
+          const [name, arg] = what.split(':')
+          setTimeout(
+            () => {
+              const v = [...(window.__op3views ?? [])].pop()
+              const canvas = document.querySelector('.op3-canvas')
+              if (!v || !canvas) return
+              const p = v.project(controlOf(name, arg))
+              const ev = (type) =>
+                new PointerEvent(type, {
+                  clientX: p.x,
+                  clientY: p.y,
+                  pointerId: 9,
+                  bubbles: true,
+                  isPrimary: true,
+                  button: 0,
+                  buttons: type === 'pointerup' ? 0 : 1,
+                  pointerType: 'mouse',
+                })
+              canvas.dispatchEvent(ev('pointerdown'))
+              setTimeout(() => {
+                canvas.dispatchEvent(ev('pointerup'))
+                window.dispatchEvent(ev('pointerup'))
+              }, 150)
+            },
+            Number(at) || 1000,
+          )
+        }
+        // zoom: the stage frames on resize only, so a narrowed camera holds until the next resize
+        // oledw=1024: grow the oled backing store to this width (compare filtering / oversampling at one framing;
+        // a width under the fit's own is not taken)
+        if (q.get('oledw'))
+          setInterval(() => {
+            for (const v of window.__op3views ?? []) {
+              if (v.screen.size.w >= Number(q.get('oledw'))) continue
+              v.screen.fit(Number(q.get('oledw')) / 2 - 1)
+              v.invalidate()
+            }
+          }, 200)
+        if (q.get('zoom')) {
+          const parts = q.get('zoom').split(':')
+          const factor = Number(parts[parts.length - 1]) || 6
+          const control =
+            parts[0] === 'volume'
+              ? { kind: 'volume' }
+              : parts[0] === 'key'
+                ? { kind: 'key', index: Number(parts[1]) }
+                : ['blue', 'green', 'white', 'orange'].includes(parts[0])
+                  ? { kind: 'encoder', color: parts[0] }
+                  : { kind: 'button', id: parts[0] }
+          // (re-)applied whenever the stage re-frames (fonts, strict mode's second mount, a resize)
+          setInterval(() => {
+            for (const v of window.__op3views ?? []) {
+              const cam = v.stage.camera
+              if (cam.userData.zoomed === cam.fov) continue
+              cam.fov /= factor
+              cam.lookAt(
+                parts[0] === 'screen'
+                  ? new Box3().setFromObject(v.model.screen).getCenter(new Vector3())
+                  : v.model.centerOf(control),
+              )
+              cam.updateProjectionMatrix()
+              cam.updateMatrixWorld()
+              cam.userData.zoomed = cam.fov
+              // a zoomed display wants the oled's finest backing store (fit follows the unzoomed size)
+              if (parts[0] === 'screen') v.screen?.fit(1e4)
+              v.invalidate()
+            }
+          }, 200)
+        }
+      }
+    </script>
+  </body>
+</html>

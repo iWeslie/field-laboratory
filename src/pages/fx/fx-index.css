@@ -1,0 +1,44 @@
+/* /fx index: te's store grid. the "product" in each well is the effect's black screen, sized like te's photos:
+   about half the well's width on the wide tiles, most of it on the narrow ones, never touching the edges. */
+.fxi {
+  padding-bottom: 0;
+}
+
+/* the manual's screen: a black panel with soft corners (2% of its width) straight on the grey, no bezel */
+.fxi-glass {
+  display: block;
+  width: min(56cqw, 100cqh);
+  overflow: hidden;
+  background: #0a0b08;
+  border-radius: 2% / 4%;
+  transition: transform 0.6s var(--ease);
+}
+.fxi-tile.is-narrow .fxi-glass {
+  width: min(78cqw, 100cqh);
+}
+.fxi-glass .fxs {
+  width: 100%;
+}
+
+.fxi-none {
+  padding: var(--space-xl) 0;
+  text-align: center;
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  color: var(--te-grey-900);
+}
+
+/* the explainer is te's tech-spec band, closed by the page's hairline */
+.fxi-specs {
+  border-top: 1px solid var(--te-grey-100);
+}
+
+@media (max-width: 767px) {
+  .fxi-glass,
+  .fxi-tile.is-narrow .fxi-glass {
+    width: 82cqw;
+  }
+  .fxi-tile.is-wide .fxi-glass {
+    width: 76cqw;
+  }
+}

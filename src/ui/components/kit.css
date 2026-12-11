@@ -1,0 +1,748 @@
+/* ---------------------------------------------------------------- button
+   te button.css: flex, full width, padding 0 1em, square, black/#f5f5f5; md 50u fs-20, sm 35u fs-15,
+   lg 65u fs-30; hover opacity .7; disabled #b2b2b2 on #f5f5f5. as-link: blue, underline on hover. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  height: var(--button-height-md);
+  padding: 0 1em;
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  font-weight: var(--fw-light);
+  background: var(--te-black);
+  color: var(--te-white);
+  /* te: --field-border-radius, 10 units on phones, square on desktop */
+  border-radius: var(--field-border-radius);
+  white-space: nowrap;
+  user-select: none;
+}
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+.btn:hover:not(:disabled) {
+  opacity: 0.7;
+}
+.btn:disabled {
+  background: var(--te-grey-300);
+  color: var(--te-white);
+  cursor: default;
+}
+.btn-sm {
+  height: var(--button-height-sm);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+}
+.btn-lg {
+  height: var(--button-height-lg);
+  font-size: var(--fs-30);
+  line-height: var(--lh-30);
+}
+.btn-blue {
+  background: var(--te-blue);
+}
+.btn-orange {
+  background: var(--te-orange);
+}
+.btn-grey {
+  background: var(--te-grey-100);
+  color: var(--te-grey-900);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.btn-outline:disabled {
+  background: transparent;
+  color: var(--ink-4);
+}
+.btn-link {
+  background: transparent;
+  color: var(--te-blue);
+  padding: 0;
+  height: auto;
+  width: fit-content;
+}
+.btn-link:disabled {
+  background: transparent;
+  color: var(--te-grey-300);
+}
+.btn-link:hover:not(:disabled) {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.btn-icon {
+  display: inline-flex;
+  width: 1em;
+  height: 1em;
+}
+.btn-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* te's blue accent link ("explore", "back to store", "visit the guide"): no underline until hover */
+.te-link {
+  color: var(--te-blue);
+}
+.te-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------------------------------------------------------------- badge
+   te: <p class="fs-15 fs-10:md badge">, pill, padding .5em .75em; black/white, white/black, yellow, purple */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5em 0.75em;
+  border-radius: var(--round);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  font-weight: var(--fw-light);
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .badge {
+    font-size: var(--fs-10);
+    line-height: var(--lh-10);
+  }
+}
+.badge-black {
+  background: var(--te-black);
+  color: #fff;
+}
+.badge-white {
+  background: #fff;
+  color: var(--te-black);
+}
+.badge-yellow {
+  background: var(--te-yellow);
+  color: var(--te-black);
+}
+.badge-purple {
+  background: #9a01a6;
+  color: #fff;
+}
+.badge-green {
+  background: var(--te-green);
+  color: #fff;
+}
+.badge-red {
+  background: var(--te-red);
+  color: #fff;
+}
+.badge-outline {
+  box-shadow: inset 0 0 0 1px currentColor;
+  color: var(--te-black);
+}
+
+/* ---------------------------------------------------------------- headings */
+.statement {
+  padding: var(--space-xl) 0 var(--space-lg);
+}
+.statement-center {
+  text-align: center;
+}
+.statement h1 {
+  font-weight: var(--fw-light-40);
+  letter-spacing: -0.035em;
+}
+.statement-sub {
+  margin-top: var(--space-sm);
+}
+
+/* te's guide head (/guides/op-1): "OP–1 [field]" fs-40 light at col 1, thin fs-20 text from col 5, the version
+   (fs-10 light) ending at the last column, 22.5u under the header. four tracks on te's grid: 4 columns (290u) ·
+   3 · 3 · 2 columns (140u), 10u gutters — meta starts at 345u like te's "user guide". */
+.titlerow {
+  display: grid;
+  grid-template-columns: calc(290 * var(--u)) minmax(0, 1fr) minmax(0, 1fr) calc(140 * var(--u));
+  align-items: start;
+  column-gap: var(--space-sm);
+  row-gap: var(--space-md);
+  padding: var(--space-lg) 0;
+}
+.titlerow-main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.titlerow-title {
+  font-size: var(--fs-40);
+  line-height: var(--lh-40);
+  /* te-40 light, see .fs-40 in tokens.css */
+  font-weight: var(--fw-light-40);
+  letter-spacing: -0.035em;
+}
+/* te: the thin text sits 1.5u lower than the title box, the version 4u lower */
+.titlerow-meta {
+  grid-column: span 2;
+  margin-top: calc(1.5 * var(--u));
+  color: var(--ink-2);
+}
+.titlerow-right {
+  grid-column: -2 / -1;
+  justify-self: end;
+  margin-top: calc(4 * var(--u));
+  color: var(--ink-2);
+}
+@media (max-width: 767px) {
+  .titlerow {
+    grid-template-columns: 1fr;
+  }
+  .titlerow-meta,
+  .titlerow-right {
+    grid-column: auto;
+    margin-top: 0;
+  }
+  .titlerow-right {
+    justify-self: start;
+  }
+}
+
+.sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: var(--hairline) solid var(--rule);
+  padding: var(--space-sm) 0 var(--space-md);
+  scroll-margin-top: var(--space-lg);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 1.5em;
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: var(--fs-15);
+  line-height: 1;
+  font-weight: var(--fw-light);
+  white-space: nowrap;
+  margin-top: 0.35em;
+}
+.chip-blue {
+  color: var(--te-blue);
+}
+.chip-green {
+  color: var(--te-green);
+}
+.chip-orange {
+  color: var(--te-orange);
+}
+.chip-white {
+  color: var(--ink-3);
+}
+.chip-black {
+  background: var(--ink);
+  color: var(--te-white);
+  border-color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- tiles
+   te store tile (app-context.css): a grid "image image" / "details buy" with a --tile-padding gap (1vw, 2vw on
+   phones). the #f5f5f5 well is 260u tall at every span on desktop (span 6 → 440×260, span 3 → 215×260) and a
+   rounded square on phones; name + price under it at fs-15 (fs-20 on phones) light; the "+" (10u, 25u on
+   phones) sits in the buy cell 5u down and scales ×1.5 on hover. */
+.tile {
+  --add-icon-size: calc(0.0510204 * var(--client-width));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  gap: var(--tile-padding);
+  align-content: start;
+  container-type: inline-size;
+}
+.tile-hit {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+}
+.tile-media {
+  grid-column: 1 / -1;
+  position: relative;
+  background: var(--tile);
+  aspect-ratio: 1;
+  border-radius: var(--tile-border-radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tile-badges {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+}
+.tile-caption {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  padding-left: var(--tile-padding);
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+  font-weight: var(--fw-light);
+}
+.tile-name,
+.tile-meta {
+  color: var(--te-black);
+}
+/* te's .price box is 1em tall (the line overflows it), so the caption is lh-15 + 1em, not two full lines */
+.tile-meta {
+  height: 1em;
+  white-space: nowrap;
+}
+.tile-action {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: var(--add-icon-size);
+  height: var(--add-icon-size);
+  margin-top: var(--space-xs);
+  color: var(--te-black);
+  transition:
+    transform 0.25s,
+    opacity 0.15s;
+}
+.tile-action:hover {
+  transform: scale(1.5);
+}
+.tile-action > * {
+  width: 100%;
+  height: 100%;
+}
+.tile-action:not(:has(svg)) {
+  font-size: var(--fs-20);
+  line-height: 1;
+  justify-content: center;
+  align-items: center;
+  font-weight: var(--fw-thin);
+}
+.plus-ico {
+  overflow: visible;
+}
+@media (min-width: 768px) {
+  .tile {
+    --add-icon-size: calc(10 * var(--u));
+  }
+  .tile-media {
+    height: calc(260 * var(--u));
+    aspect-ratio: auto;
+  }
+  .tile-caption {
+    padding-left: 0;
+    font-size: var(--fs-15);
+    line-height: var(--lh-15);
+  }
+  /* narrower than te's span 3 (215u): keep the span-6 proportion instead of a 260u-tall sliver */
+  @container (max-width: 20vw) {
+    .tile-media {
+      height: auto;
+      aspect-ratio: 440 / 260;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------- filter bar
+   te /store: lowercase category links at fs-15 light, 10u apart, #767676 → #0f0e12 active, count at far right */
+.filterbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0 var(--space-lg);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  font-weight: var(--fw-light);
+}
+.filterbar-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-sm);
+}
+.filterbar-item {
+  color: var(--te-grey-600);
+  padding: 0;
+  white-space: nowrap;
+}
+.filterbar-item:hover,
+.filterbar-item.is-active {
+  color: var(--te-black);
+}
+.filterbar-count {
+  color: #000;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- spec table
+   te size guide (store-slug.css): hairline #e5e5e5 top rules, cells padded .5em 0 .5em .75em;
+   row header left in #4d4d4d, values in #0f0e12 */
+.spec {
+  display: grid;
+  column-gap: var(--space-lg);
+}
+.spec-cols-2 {
+  grid-template-columns: 1fr 1fr;
+}
+.spec-row {
+  display: grid;
+  grid-template-columns: minmax(8em, 1fr) 2fr;
+  gap: 0.75em;
+  padding: 0.5em 0;
+  border-top: var(--hairline) solid var(--te-grey-100);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  font-weight: var(--fw-light);
+}
+.spec-row:last-child {
+  border-bottom: var(--hairline) solid var(--te-grey-100);
+}
+.spec-row dt {
+  color: var(--te-grey-900);
+}
+.spec-row dd {
+  color: var(--te-black);
+}
+@media (max-width: 767px) {
+  .spec-cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- form controls
+   te form.css: 1u #e5e5e5 border, 10u padding, fs-15 at 1.5em on desktop (white, square); on phones fs-20,
+   #f5f5f5 and a 10-unit radius. focus only darkens the border. a labelled field floats its lowercase label
+   inside the box (fs-10, fs-15 on phones) and pads the value down: label padding 15u / 5u (22.5u / 12.5u). */
+:root {
+  --field-font-size: var(--fs-20);
+  --field-line-height: 1.5em;
+  --field-background: var(--te-white);
+  --field-border: calc(0.00102041 * var(--client-width)) solid var(--te-grey-100);
+  --field-border-radius: calc(0.0204082 * var(--client-width));
+  --field-label-padding-top: calc(0.0459184 * var(--client-width));
+  --field-label-padding-bottom: calc(0.0255102 * var(--client-width));
+  --field-size: calc(var(--field-font-size) * 1.5 + var(--field-padding) * 2);
+}
+@media (min-width: 768px) {
+  :root {
+    --field-font-size: var(--fs-15);
+    --field-background: #fff;
+    --field-border-radius: 0;
+    --field-label-padding-top: calc(0.0153061 * var(--client-width));
+    --field-label-padding-bottom: calc(0.00510204 * var(--client-width));
+  }
+}
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.00408163 * var(--client-width));
+  min-width: 0;
+  text-transform: lowercase;
+}
+.field-label {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--te-grey-700);
+}
+.field-hint {
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--te-grey-900);
+}
+@media (min-width: 768px) {
+  .field-label,
+  .field-hint {
+    font-size: var(--fs-10);
+    line-height: var(--lh-10);
+  }
+}
+/* te's floating label: inside the field, top-left, nudged up half a padding */
+.field:has(> .select, > .input) .field-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: var(--field-padding);
+  transform: translateY(calc(var(--field-padding) * -0.5));
+  pointer-events: none;
+}
+.field:has(> .select, > .input) .select select,
+.field:has(> .select, > .input) > .input {
+  padding-top: var(--field-label-padding-top);
+  padding-bottom: var(--field-label-padding-bottom);
+}
+
+.input,
+.select select {
+  width: 100%;
+  padding: var(--field-padding);
+  font-size: var(--field-font-size);
+  line-height: var(--field-line-height);
+  font-weight: var(--fw-light);
+  color: #000;
+  background: var(--field-background);
+  border: var(--field-border);
+  border-radius: var(--field-border-radius);
+}
+.input::placeholder {
+  color: var(--te-grey-700);
+}
+.input:focus,
+.select select:focus {
+  outline: none;
+  border-color: #bfbfbf;
+}
+.input:disabled,
+.select select:disabled {
+  background: var(--te-grey-100);
+  color: var(--te-grey-300);
+  cursor: not-allowed;
+}
+.input[aria-invalid='true'] {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.select {
+  position: relative;
+  display: block;
+}
+.select select {
+  padding-right: var(--field-size);
+  text-transform: lowercase;
+  cursor: pointer;
+}
+/* te's chevron: a 24-box "M18 9L12 15L6 9" in #7f7f7f, drawn in a field-size square at the right */
+.select-chev {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: var(--field-size);
+  height: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--te-grey-700);
+}
+
+.slider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+}
+.slider input {
+  flex: 1;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+  --track: linear-gradient(to right, var(--accent) 0 var(--pct), var(--te-grey-200) var(--pct) 100%);
+}
+.slider input::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--track);
+}
+.slider input::-moz-range-track {
+  height: 1px;
+  background: var(--track);
+}
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -5px;
+  border-radius: var(--round);
+  background: var(--accent);
+  border: none;
+}
+.slider input::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: var(--round);
+  background: var(--accent);
+  border: none;
+}
+.slider-val {
+  min-width: 3.5em;
+  text-align: right;
+  font-size: max(11px, var(--fs-10));
+  color: var(--ink-2);
+}
+
+/* te toggle switch (te013.css): a 44×20u box (66×30 phone units) holding a 47×22 drawing — #ccc pill, white
+   knob; on → blue pill, knob slides 24 drawing units. the label sits a space-sm to the right at fs-15. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  padding: 0;
+  text-align: left;
+}
+.toggle-track {
+  flex: none;
+  display: block;
+  width: calc(0.134694 * var(--client-width));
+  height: calc(0.0612245 * var(--client-width));
+}
+.toggle-track svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.toggle-bg {
+  fill: var(--te-grey-200);
+  transition: fill 0.15s;
+}
+.toggle-thumb {
+  fill: var(--white);
+  transition: transform 0.15s;
+}
+.toggle.is-on .toggle-bg {
+  fill: var(--te-blue);
+}
+.toggle.is-on .toggle-thumb {
+  transform: translateX(24px);
+}
+@media (min-width: 768px) {
+  .toggle-track {
+    width: calc(0.044898 * var(--client-width));
+    height: calc(0.0204082 * var(--client-width));
+  }
+}
+
+/* te's option chips (store-slug.css): 1u black border, 30u tall (49u on phones), equal widths; hover and the
+   checked option invert to black with white text */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--ink);
+}
+.seg-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(0.1 * var(--client-width));
+  padding: 0 0.9em;
+  font-size: max(12px, var(--fs-15));
+  line-height: var(--lh-15);
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.seg-item + .seg-item {
+  border-left: 1px solid var(--ink);
+}
+.seg-item:hover,
+.seg-item.is-active {
+  background: var(--ink);
+  color: var(--bg, var(--te-white));
+}
+@media (min-width: 768px) {
+  .seg-item {
+    min-height: calc(0.0306122 * var(--client-width));
+  }
+}
+
+/* ---------------------------------------------------------------- misc */
+/* te's stock line (store-slug.css): an 8u round dot 5u from the text, --success green when on, --error red */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.00510204 * var(--client-width));
+  color: var(--ink-3);
+  font-size: max(12px, var(--fs-15));
+}
+.status i {
+  flex: none;
+  display: inline-block;
+  width: max(5px, calc(0.00816327 * var(--client-width)));
+  height: max(5px, calc(0.00816327 * var(--client-width)));
+  border-radius: var(--round);
+  border: 1px solid currentColor;
+}
+.status.is-on {
+  color: var(--ink);
+}
+.status.is-on.status-green i {
+  background: var(--success);
+  border-color: var(--success);
+}
+.status.is-on.status-orange i {
+  background: var(--op-orange);
+  border-color: var(--op-orange);
+}
+.status.is-on.status-blue i {
+  background: var(--op-blue);
+  border-color: var(--op-blue);
+}
+
+.empty {
+  padding: var(--space-xl) 0;
+  text-align: center;
+  color: var(--ink-2);
+}
+.empty-action {
+  margin: var(--space-md) auto 0;
+  max-width: 320px;
+}
+
+.numbered {
+  display: grid;
+  grid-template-columns: 4em 1fr;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-top: var(--hairline) solid var(--rule-soft);
+}
+.numbered-n {
+  color: var(--ink-3);
+  padding-top: 0.25em;
+}
+.numbered-body {
+  margin-top: var(--space-xs);
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+.numbered-body p + p {
+  margin-top: 0.8em;
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7em;
+  height: 1.7em;
+  padding: 0 0.35em;
+  border: 1px solid var(--ink-3);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.8em;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--surface);
+}

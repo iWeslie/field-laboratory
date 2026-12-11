@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.log
+.claude/worktrees/
+*.tsbuildinfo
+coverage
+.vite
+.env
+.env.*
+!.env.example

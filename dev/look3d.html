@@ -1,0 +1,165 @@
+<!doctype html>
+<!-- dev-only harness for src/device3d/look: renders the OP–1 field (real model if built, else the stand-in) with a preset.
+     http://localhost:5178/dev/look3d.html?preset=product|studio|stage&w=1600&h=900&dpr=1&model=standin|real&q=high|low
+     &bg=transparent|#hex  &press=k3,t1,key5  &knob=0.2  &ao=0..  (ao blend override)  &out=ao (gtao debug)
+     headless: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --use-angle=swiftshader
+       --enable-unsafe-swiftshader --hide-scrollbars --window-size=1600,900 --virtual-time-budget=8000 --screenshot=out.png "<url>" -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #777;
+      }
+      canvas {
+        display: block;
+      }
+      #info {
+        position: fixed;
+        left: 6px;
+        bottom: 4px;
+        font: 10px monospace;
+        color: #888;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div id="info"></div>
+    <script type="module">
+      import * as THREE from 'three'
+      import { createStage, createLook, PRESETS } from '/src/device3d/look/index.ts'
+      import { buildStandInModel } from '/dev/look3d-standin.ts'
+      const q = new URLSearchParams(location.search)
+      const W = Number(q.get('w') ?? innerWidth),
+        H = Number(q.get('h') ?? innerHeight)
+      const dpr = Number(q.get('dpr') ?? 1)
+      const canvas = document.getElementById('c')
+      canvas.style.width = W + 'px'
+      canvas.style.height = H + 'px'
+      // &set=key.irradiance:3.1,env.gain.metal:0.5,areas.0.intensity:2  (tuning overrides on the preset)
+      for (const kv of (q.get('set') ?? '').split(',').filter(Boolean)) {
+        const [path, val] = kv.split(':')
+        const ks = path.split('.')
+        let o = PRESETS[q.get('preset') ?? 'product']
+        for (const k of ks.slice(0, -1)) o = o[k]
+        const last = ks[ks.length - 1]
+        o[last] = typeof o[last] === 'number' ? Number(val) : val
+      }
+      const stage = createStage(canvas, q.get('preset') ?? 'product')
+      if (q.has('bg')) stage.setBackground(q.get('bg') === 'transparent' ? null : q.get('bg'))
+      if (q.get('q') === 'low') stage.setQuality('low')
+      const look = createLook(stage)
+      let model
+      if (q.get('model') === 'real') {
+        const { buildOP1Model } = await import('/src/device3d/model/index.ts')
+        model = buildOP1Model({ quality: 'high' })
+      } else {
+        try {
+          if (q.get('model') !== 'standin') {
+            const { buildOP1Model } = await import('/src/device3d/model/index.ts')
+            model = buildOP1Model({ quality: 'high' })
+          }
+        } catch (e) {
+          console.warn('real model unavailable, using stand-in', e)
+        }
+        model ??= buildStandInModel()
+      }
+      look.apply(model.root)
+      stage.scene.add(model.root)
+      // the model's printed legends (atlas) resolve after fonts / images
+      await Promise.race([model.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 3000))]).catch(
+        () => undefined,
+      )
+      // a mock tape screen
+      const sc = document.createElement('canvas')
+      sc.width = 640
+      sc.height = 320
+      const g = sc.getContext('2d')
+      g.fillStyle = '#000'
+      g.fillRect(0, 0, 640, 320)
+      g.strokeStyle = '#ece8e2'
+      g.fillStyle = '#ece8e2'
+      g.lineWidth = 3
+      for (const cx of [210, 430]) {
+        g.beginPath()
+        g.arc(cx, 120, 70, 0, 7)
+        g.stroke()
+        g.beginPath()
+        g.arc(cx, 120, 34, 0, 7)
+        g.fill()
+      }
+      g.fillStyle = '#ed230d'
+      g.fillRect(60, 260, 220, 8)
+      g.fillRect(380, 260, 220, 8)
+      g.fillStyle = '#3471ab'
+      g.fillRect(280, 260, 100, 8)
+      g.fillStyle = '#ece8e2'
+      g.font = '300 34px sans-serif'
+      g.fillText('2 29 15', 260, 40)
+      const tex = new THREE.CanvasTexture(sc)
+      tex.colorSpace = THREE.SRGBColorSpace
+      look.setScreenTexture(tex)
+      // interaction probes
+      const knob = Number(q.get('knob') ?? 0.5)
+      for (const c of Object.values(model.encoders)) c.knob.rotation.y = -(knob - 0.5) * 2 * ((135 * Math.PI) / 180)
+      for (const p of (q.get('press') ?? '').split(',').filter(Boolean)) {
+        const o = p.startsWith('key') ? model.keys[Number(p.slice(3))] : model.buttons.get(p)
+        if (o) o.position.y -= p.startsWith('key') ? model.keyTravel : model.buttonTravel
+      }
+      stage.resize(W, H, dpr)
+      stage.frame(model)
+      if (q.has('ao')) stage.scene.userData.aoOverride = Number(q.get('ao'))
+      const t0 = performance.now()
+      // &single: one fresh frame, no refinement (what a moving part looks like)
+      if (q.has('single')) stage.refinement.auto = false
+      stage.render()
+      if (!q.has('single')) for (let i = 0; i < stage.refinement.target; i++) stage.render()
+      if (q.has('noinfo')) document.getElementById('info').remove()
+      else
+        document.getElementById('info').textContent =
+          `${stage.preset} · ${(performance.now() - t0).toFixed(0)} ms · ${stage.renderer.info.render.calls} calls`
+      window.stage = stage
+      window.look = look
+      window.model = model
+      const { probe } = await import('/dev/look3d-probe.js')
+      window.probe = (r = 1, frames) => probe(stage, W, H, dpr, r, frames)
+      // show a region of the render (css px of the render) scaled into the viewport: show() = whole frame
+      window.show = (x = 0, y = 0, w = W, h = H, frames = stage.refinement.target + 1) => {
+        for (let i = 0; i < frames; i++) stage.render()
+        let o = document.getElementById('ov')
+        if (!o) {
+          o = document.createElement('canvas')
+          o.id = 'ov'
+          o.style.cssText = 'position:fixed;left:0;top:0;z-index:5;background:#888'
+          document.body.appendChild(o)
+        }
+        const k = Math.min(innerWidth / w, innerHeight / h)
+        o.width = Math.round(w * k)
+        o.height = Math.round(h * k)
+        const g = o.getContext('2d')
+        g.imageSmoothingQuality = 'high'
+        g.drawImage(canvas, x * dpr, y * dpr, w * dpr, h * dpr, 0, 0, o.width, o.height)
+        return `${o.width}x${o.height} @${k.toFixed(2)}`
+      }
+      window.hide = () => document.getElementById('ov')?.remove()
+      // re-tune live: window.tune({ 'key.irradiance': 3 }) then probe()
+      window.tune = (kv) => {
+        const spec = PRESETS[stage.preset]
+        for (const [path, val] of Object.entries(kv)) {
+          const ks = path.split('.')
+          let o = spec
+          for (const k of ks.slice(0, -1)) o = o[k]
+          o[ks[ks.length - 1]] = val
+        }
+        stage.refresh()
+        return probe(stage, W, H, dpr)
+      }
+      document.title = 'ready'
+    </script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- dev-only harness (not part of the build): renders effect screens for visual checks.
+     http://localhost:5178/dev/fxshot.html?id=cwo&p=0.2,0.5,0.7,1&t=2&level=0.6&touched=2&scale=3
+     id=all → contact sheet of every effect.
+     type specimen (the screen face, src/device/screens/type.ts):
+     ?type=SONG BPM~10|125~32~1.1|1.4:1~32&scale=6&w=200  (lines "text~cap[~pen][~f]", f = figure spacing)
+     headless capture:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+       --window-size=1000,520 --virtual-time-budget=3000 --screenshot=/path/out.png "<url>" -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        background: #1a1a1a;
+        color: #aaa;
+        font: 11px sans-serif;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        padding: 2px 0;
+      }
+      canvas {
+        display: block;
+        image-rendering: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import '@fontsource-variable/inter-tight/wght.css'
+      import { FX_DEFS, getFxDef } from '/src/fx/registry.ts'
+      import { drawText } from '/src/device/screens/type.ts'
+      const q = new URLSearchParams(location.search)
+      if (q.has('type')) {
+        const sc = Number(q.get('scale') ?? 6)
+        const W = Number(q.get('w') ?? 160)
+        const col = q.get('color') ?? '#9a9c99'
+        for (const ln of q.get('type').split('|')) {
+          const [txt, capS, lwS, f] = ln.split('~')
+          const cap = Number(capS ?? 10)
+          const c = document.createElement('canvas')
+          const h = Math.ceil(cap * 1.6 + 4)
+          c.width = W * sc
+          c.height = h * sc
+          c.style.width = W * sc + 'px'
+          document.body.append(c)
+          const g = c.getContext('2d')
+          g.fillStyle = '#0a0b09'
+          g.fillRect(0, 0, c.width, c.height)
+          g.setTransform(sc, 0, 0, sc, 0, 0)
+          const opts = { figures: f === 'f' || /^[0-9.:%]+$/.test(txt) }
+          if (lwS) opts.lw = Number(lwS)
+          drawText(g, txt, 4, (h - cap) / 2, cap, col, opts)
+        }
+        document.title = 'ready'
+        throw new Error('specimen done')
+      }
+      const id = q.get('id') ?? 'all'
+      const scale = Number(q.get('scale') ?? (id === 'all' ? 1.5 : 3))
+      const tEnd = Number(q.get('t') ?? 2)
+      const level = Number(q.get('level') ?? 0.6)
+      const touchedIdx = q.has('touched') ? Number(q.get('touched')) : -1
+      const master = q.get('master') === '1'
+      const pq = q.get('p')
+      const defs = id === 'all' ? FX_DEFS : [getFxDef(id)].filter(Boolean)
+      await document.fonts.ready
+      for (const def of defs) {
+        const params = pq ? pq.split(',').map(Number) : def.params.map((p) => p.default)
+        const fig = document.createElement('figure')
+        const c = document.createElement('canvas')
+        c.width = 320 * scale
+        c.height = 160 * scale
+        c.style.width = 320 * scale + 'px'
+        const cap = document.createElement('figcaption')
+        cap.textContent = `${def.id} · ${params.map((v) => v.toFixed(2)).join(' ')}`
+        fig.append(c, cap)
+        document.body.append(fig)
+        const g = c.getContext('2d')
+        const mem = {}
+        const dt = 1 / 60
+        const frames = Math.max(1, Math.round(tEnd / dt))
+        for (let i = 0; i <= frames; i++) {
+          const t = i * dt
+          const touched = [0, 1, 2, 3].map((k) => (k === touchedIdx ? Math.max(0, 1 - (tEnd - t) / 1.5) : 0))
+          g.setTransform(scale, 0, 0, scale, 0, 0)
+          g.fillStyle = '#0a0b09'
+          g.fillRect(0, 0, 320, 160)
+          const lv = level * (0.6 + 0.4 * Math.abs(Math.sin(t * 7.3)))
+          def.draw(g, { t, dt, params, touched, level: lv, probe: null, bpm: 120, playing: true, master, mem })
+          // host encoder bars
+          ;['#3a7bff', '#d19a4a', '#a8a5a0', '#ff5b1f'].forEach((col, k) => {
+            g.fillStyle = '#222'
+            g.fillRect(16 + k * 74, 151, 66, 3)
+            g.fillStyle = col
+            g.fillRect(16 + k * 74, 151, 66 * params[k], 3)
+          })
+        }
+      }
+      document.title = 'ready'
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1042 @@
+/* device (dv-). the connection guide, set in the grammar of te's OP–1 field guide page: the page shell
+   (title row, line drawing, "notice. read this first.", index, black hairline, "back to index", 36u heads)
+   comes from guide.css (.gd), this file only sets the live parts. sizes are te design units: u = 1/980 of
+   the width (1/490 under 768), type 9 / 13 / 18 / 36u, hairlines #b2b2b2, rows on the 10u block grid.
+   the track rows are filled like te's guides index, one colour per row: the field's encoder caps. */
+
+.dv {
+  --dv-soft: var(--te-grey-300);
+  --dv-row-h: calc(30 * var(--u));
+  padding-bottom: calc(120 * var(--u));
+}
+
+.dv-ja {
+  margin-left: 0.5em;
+  font-size: var(--gd-m);
+  font-weight: var(--fw-thin);
+  color: var(--gd-rule);
+}
+.dv-hint {
+  font-size: var(--gd-s);
+  line-height: var(--gd-s-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-rule);
+}
+.dv-warn {
+  color: var(--te-orange);
+}
+.dv-link {
+  padding: 0;
+  font-size: inherit;
+  color: var(--te-blue);
+  cursor: pointer;
+}
+.dv-link:hover,
+.dv-test-quiet:hover:not(:disabled),
+.dv-check:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+/* a bare select: the field's text and te's chevron, no box. used in the filled rows and the tables */
+.dv-bare {
+  --field-padding: 0px;
+  --field-font-size: 1em;
+  --field-line-height: inherit;
+  --field-size: 1.5em;
+  display: block;
+}
+.dv-bare select {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-weight: inherit;
+}
+.dv-bare select:hover:not(:disabled) {
+  opacity: 0.7;
+}
+.dv-bare select:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+.dv-bare select option {
+  color: var(--gd-black);
+  background: var(--te-white);
+}
+.dv-bare .select-chev {
+  color: currentColor;
+  opacity: 0.6;
+}
+
+/* title row: "OP–1 field" runs a column longer than te's "OP–1", so the three lines after it move one over */
+@media (min-width: 768px) {
+  .dv .gd-head-sub {
+    grid-column: 4 / span 3;
+  }
+  .dv .gd-head-doc {
+    grid-column: 7 / span 3;
+  }
+  .dv .gd-head-ja {
+    grid-column: 10 / span 2;
+  }
+}
+/* phones: the name takes the line, the three small lines go under it in two columns */
+@media (max-width: 767px) {
+  .dv .gd-head-name {
+    grid-column: 1 / -1;
+  }
+  .dv .gd-head-sub {
+    grid-column: 1 / span 6;
+    grid-row: 2;
+  }
+  .dv .gd-head-doc {
+    grid-column: 7 / span 6;
+    grid-row: 2;
+  }
+  .dv .gd-head-ja {
+    grid-column: 7 / span 6;
+    grid-row: 3;
+  }
+}
+
+/* the caption takes the place of te's "download as PDF" */
+.dv-figure-cap {
+  color: var(--gd-grey);
+  font-weight: var(--fw-thin);
+}
+
+/* ---------------------------------------------------------------- notice: the six setup steps in te's 9u columns */
+.dv-notice {
+  scroll-margin-top: calc(20 * var(--u));
+}
+.dv-notice .gd-notice-cols {
+  row-gap: calc(30 * var(--u));
+}
+.dv-step-t {
+  color: var(--gd-black);
+}
+.dv-step .kbd {
+  font-size: 1em;
+}
+.dv-step.is-done > :not(.dv-check) {
+  color: var(--te-grey-300);
+}
+.dv-step.is-done .dv-step-t .kbd {
+  border-color: var(--te-grey-300);
+}
+.dv-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: var(--fw-light);
+  color: var(--te-blue);
+}
+.dv-check i {
+  position: relative;
+  flex: none;
+  width: max(9px, calc(8 * var(--u)));
+  height: max(9px, calc(8 * var(--u)));
+  border: 1px solid currentColor;
+}
+.dv-check[aria-pressed='true'] {
+  color: var(--te-green);
+}
+.dv-check[aria-pressed='true'] i {
+  background: var(--te-green);
+}
+.dv-check[aria-pressed='true'] i::after {
+  content: '';
+  position: absolute;
+  left: 32%;
+  top: 8%;
+  width: 30%;
+  height: 62%;
+  border: solid var(--te-white);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+/* ---------------------------------------------------------------- sections: "back to index", 36u title + hint */
+.dv .gd-index-wrap {
+  margin-top: calc(46 * var(--u));
+}
+.dv .gd-rule {
+  margin-top: calc(86 * var(--u));
+}
+.dv-section {
+  margin-top: calc(116 * var(--u));
+  scroll-margin-top: calc(20 * var(--u));
+}
+.dv .gd-rule + .dv-section {
+  margin-top: calc(81 * var(--u));
+}
+/* te sets "back to index" over each spread; here the section runs the full measure */
+.dv .dv-back {
+  width: auto;
+  margin: 0 0 calc(9 * var(--u));
+}
+.dv-section > .gd-sechead + * {
+  margin-top: calc(13 * var(--u));
+}
+
+/* 12 columns of 65u with 10u gutters, like every te page */
+.dv-connect,
+.dv-portgrid,
+.dv-monitor,
+.dv-panic-body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gd-gap);
+}
+
+/* ---------------------------------------------------------------- connect */
+.dv-connect {
+  row-gap: calc(30 * var(--u));
+}
+.dv-connect-main {
+  grid-column: 1 / span 6;
+  min-width: 0;
+}
+.dv-connect-side {
+  grid-column: 8 / span 5;
+  min-width: 0;
+}
+.dv .status {
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-grey);
+}
+.dv-statusline {
+  margin-top: calc(10 * var(--u));
+  font-size: var(--gd-xl);
+  line-height: var(--gd-xl-lh);
+  font-weight: var(--fw-light-40);
+  letter-spacing: -0.035em;
+  word-spacing: 0.06em;
+  color: var(--gd-grey);
+}
+.dv-sub {
+  margin-top: calc(10 * var(--u));
+  max-width: calc(430 * var(--u));
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-grey);
+}
+.dv-sub em {
+  font-style: normal;
+  color: var(--gd-black);
+}
+.dv-connect-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gd-gap);
+  max-width: calc(290 * var(--u));
+  margin-top: calc(30 * var(--u));
+}
+.dv-connect-actions:empty {
+  display: none;
+}
+.dv-connect-actions > .btn:only-child {
+  grid-column: 1 / -1;
+}
+.dv-connect-actions .btn-sm {
+  grid-column: 1;
+  justify-self: start;
+}
+.dv-error {
+  margin-top: calc(10 * var(--u));
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  color: var(--error);
+}
+/* te spec rows: 13u, a hairline over each */
+.dv .spec-row {
+  padding: calc(6 * var(--u)) 0 calc(7 * var(--u));
+  border-top: var(--gd-hair) solid var(--dv-soft);
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+}
+.dv .spec-row:last-child {
+  border-bottom: var(--gd-hair) solid var(--dv-soft);
+}
+.dv .spec-row dt {
+  color: var(--gd-rule);
+}
+.dv .spec-row dd {
+  color: var(--gd-black);
+  overflow-wrap: anywhere;
+}
+
+/* ports: outputs | inputs */
+.dv-portgrid {
+  row-gap: calc(30 * var(--u));
+  margin-top: calc(50 * var(--u));
+}
+.dv-ports {
+  grid-column: span 6;
+  min-width: 0;
+}
+.dv-ports-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: calc(10 * var(--u));
+  font-size: var(--gd-l);
+  line-height: var(--gd-l-lh);
+  font-weight: var(--fw-light);
+}
+.dv-ports-head .muted {
+  font-size: var(--gd-s);
+  color: var(--gd-rule);
+}
+.dv-ports-select {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  padding-bottom: calc(10 * var(--u));
+}
+.dv-ports-select .select,
+.dv-row .select {
+  --field-font-size: var(--gd-m);
+  --field-size: calc(var(--gd-m) * 1.5 + var(--field-padding) * 2);
+}
+.dv-portlist {
+  border-bottom: var(--gd-hair) solid var(--dv-soft);
+}
+.dv-port-empty {
+  padding: calc(7 * var(--u)) 0;
+  border-top: var(--gd-hair) solid var(--dv-soft);
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  color: var(--gd-rule);
+}
+.dv-port {
+  display: grid;
+  grid-template-columns: 1.3em minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: var(--gd-gap);
+  width: 100%;
+  min-height: var(--dv-row-h);
+  padding: calc(4 * var(--u)) calc(5 * var(--u));
+  border-top: var(--gd-hair) solid var(--dv-soft);
+  text-align: left;
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-black);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+/* te's guide contents: the row fills orange on hover */
+.dv-port:hover:not(:disabled) {
+  background: var(--te-orange);
+  color: var(--te-white);
+}
+.dv-port:hover:not(:disabled) .dv-port-maker,
+.dv-port:hover:not(:disabled) .dv-port-state,
+.dv-port:hover:not(:disabled) .dv-port-auto {
+  color: var(--te-white);
+}
+.dv-port.is-gone {
+  color: var(--te-grey-300);
+  cursor: default;
+}
+.dv-radio {
+  width: max(7px, calc(8 * var(--u)));
+  height: max(7px, calc(8 * var(--u)));
+  border: 1px solid currentColor;
+  border-radius: var(--round);
+}
+.dv-port.is-active .dv-radio {
+  background: currentColor;
+}
+.dv-port-name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2em 0.6em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dv-port-name .chip {
+  margin-top: 0;
+  font-size: var(--gd-s);
+}
+.dv-port-auto,
+.dv-port-maker,
+.dv-port-state {
+  font-size: var(--gd-s);
+  color: var(--gd-rule);
+  white-space: nowrap;
+}
+.dv-ports-off {
+  margin-top: calc(30 * var(--u));
+  padding-top: calc(7 * var(--u));
+  border-top: var(--gd-hair) solid var(--dv-soft);
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-rule);
+}
+
+/* ---------------------------------------------------------------- mapping: groups of hairline rows */
+.dv-group {
+  margin-top: calc(50 * var(--u));
+  scroll-margin-top: calc(20 * var(--u));
+}
+.dv-section > .gd-sechead + .dv-group {
+  margin-top: calc(23 * var(--u));
+}
+.dv-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--gd-gap);
+  padding-bottom: calc(10 * var(--u));
+  font-size: var(--gd-l);
+  line-height: var(--gd-l-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-black);
+}
+.dv-group-right {
+  font-size: var(--gd-s);
+  line-height: var(--gd-s-lh);
+  font-weight: var(--fw-light);
+  text-align: right;
+  color: var(--gd-rule);
+}
+.dv-group-right .muted {
+  color: inherit;
+}
+
+/* label + hint over four columns, the control over the other eight */
+.dv-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gd-gap);
+  align-items: center;
+  min-height: calc(50 * var(--u));
+  padding: calc(8 * var(--u)) 0;
+  border-top: var(--gd-hair) solid var(--dv-soft);
+}
+.dv-group > .dv-row:last-child {
+  border-bottom: var(--gd-hair) solid var(--dv-soft);
+}
+.dv-row-label {
+  grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--u));
+  min-width: 0;
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-black);
+}
+.dv-row-ctl {
+  grid-column: 5 / -1;
+  min-width: 0;
+}
+.dv-narrow {
+  max-width: calc(140 * var(--u));
+}
+.dv-wide {
+  max-width: calc(365 * var(--u));
+}
+.dv .slider-val {
+  font-size: var(--gd-s);
+  color: var(--gd-grey);
+}
+
+/* tracks: te's guides index. full-bleed 30u rows, each filled with its encoder cap's colour, 18u text on the
+   page columns: name · sound slot (the "user guide" column) · channel (the "en" column) · 9u note · test */
+.dv-tracks {
+  margin: 0 calc(-1 * var(--gutter));
+}
+.dv-track {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gd-gap);
+  align-items: center;
+  min-height: calc(var(--dv-row-h) + var(--gd-hair));
+  padding: calc(2 * var(--u)) var(--gutter);
+  background: var(--dv-row, var(--gd-grey));
+  color: var(--te-white);
+  border-bottom: var(--gd-hair) solid rgb(15 14 18 / 0.25);
+  font-size: var(--gd-l);
+  line-height: var(--gd-l-lh);
+  font-weight: var(--fw-thin);
+}
+.dv-track-name {
+  grid-column: 1 / span 4;
+  display: flex;
+  gap: 0.4em;
+  min-width: 0;
+}
+.dv-track-slot {
+  grid-column: 5 / span 3;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dv-track-mixer {
+  display: contents;
+}
+.dv-track-mixer .dv-ro {
+  grid-column: 8 / span 2;
+}
+.dv-track-mixer .dv-hint {
+  grid-column: 10 / span 2;
+}
+.dv-track-test {
+  grid-column: 12;
+  justify-self: end;
+}
+.dv-track .dv-hint,
+.dv-track .dv-warn {
+  color: inherit;
+  opacity: 0.75;
+}
+.dv-ro {
+  font-variant-numeric: tabular-nums;
+}
+
+/* quiet test: a text button, te blue on the page, the row's own colour in a filled row */
+.dv-test-quiet {
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  color: var(--te-blue);
+  white-space: nowrap;
+}
+.dv-test-quiet:disabled {
+  color: var(--te-grey-300);
+  cursor: default;
+}
+.dv-test-quiet.is-sent {
+  color: var(--te-green);
+}
+.dv-track .dv-test-quiet {
+  color: inherit;
+}
+.dv-track .dv-test-quiet:disabled {
+  color: inherit;
+  opacity: 0.45;
+}
+
+/* options: three columns of te toggles, 13u label, 9u hint under it */
+.dv-toggles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gd-gap);
+  row-gap: calc(20 * var(--u));
+  padding: calc(15 * var(--u)) 0 calc(20 * var(--u));
+  border-top: var(--gd-hair) solid var(--dv-soft);
+}
+.dv-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(4 * var(--u));
+  min-width: 0;
+}
+.dv .toggle {
+  gap: calc(10 * var(--u));
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-black);
+}
+.dv-toggle .dv-hint {
+  padding-left: calc(54 * var(--u));
+}
+
+/* drum keys: the field's 24 keys, F3–E5, two octaves of hairline cells */
+.dv-keys {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  border-top: var(--gd-hair) solid var(--gd-rule);
+  border-left: var(--gd-hair) solid var(--gd-rule);
+  margin-bottom: calc(20 * var(--u));
+}
+.dv-key {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-width: 0;
+  height: calc(50 * var(--u));
+  padding: calc(3 * var(--u)) calc(4 * var(--u));
+  border-right: var(--gd-hair) solid var(--gd-rule);
+  border-bottom: var(--gd-hair) solid var(--gd-rule);
+  font-size: var(--gd-s);
+  line-height: var(--gd-s-lh);
+  font-weight: var(--fw-light);
+  color: var(--te-grey-300);
+  text-align: left;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.dv-key:disabled {
+  cursor: default;
+}
+.dv-key.is-set {
+  color: var(--gd-black);
+  background: var(--te-white);
+}
+.dv-key.is-set:hover:not(:disabled),
+.dv-key.is-lit {
+  background: var(--te-orange);
+  color: var(--te-white);
+}
+.dv-key-n {
+  color: inherit;
+  opacity: 0.6;
+}
+.dv-key-v {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* tables: 9u heads, 13u rows on 30u, hairlines */
+.dv-table {
+  border-bottom: var(--gd-hair) solid var(--dv-soft);
+}
+.dv-thead,
+.dv-tr {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gd-gap);
+  align-items: center;
+}
+.dv-thead {
+  padding-bottom: calc(5 * var(--u));
+  font-size: var(--gd-s);
+  line-height: var(--gd-s-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-rule);
+}
+.dv-tr {
+  min-height: var(--dv-row-h);
+  padding: calc(4 * var(--u)) 0;
+  border-top: var(--gd-hair) solid var(--dv-soft);
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  font-weight: var(--fw-light);
+  color: var(--gd-black);
+}
+.dv-tr > * {
+  min-width: 0;
+}
+.dv .muted {
+  color: var(--gd-rule);
+}
+
+.dv-drums .dv-tr {
+  transition: background-color 0.2s var(--ease);
+}
+.dv-drums .dv-tr:hover {
+  background: rgb(255 255 255 / 0.45);
+}
+.dv-drums [role='row'] > :nth-child(1) {
+  grid-column: 1 / span 3;
+}
+.dv-drums [role='row'] > :nth-child(2) {
+  grid-column: 4 / span 3;
+}
+.dv-drums [role='row'] > :nth-child(3) {
+  grid-column: 8 / span 2;
+}
+.dv-drums [role='row'] > :nth-child(4) {
+  grid-column: 11 / span 2;
+  justify-self: end;
+}
+.dv-drum-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.dv-custom {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--round);
+  background: var(--te-blue);
+}
+.dv-drum-note {
+  color: var(--gd-rule);
+}
+
+.dv-ref [role='row'] > :nth-child(1) {
+  grid-column: 1 / span 4;
+}
+.dv-ref [role='row'] > :nth-child(2) {
+  grid-column: 5 / span 5;
+}
+.dv-ref [role='row'] > :nth-child(3) {
+  grid-column: 10 / span 3;
+}
+.dv-ref .dv-ja {
+  font-size: var(--gd-s);
+}
+.dv-ccs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1em;
+}
+.dv-cc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+.dv-cc-dot {
+  display: inline-block;
+  flex: none;
+  width: max(6px, calc(6 * var(--u)));
+  height: max(6px, calc(6 * var(--u)));
+  border-radius: var(--round);
+}
+.dv-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.1em;
+  margin-top: calc(10 * var(--u));
+}
+.dv-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+/* ---------------------------------------------------------------- monitor */
+.dv-monitor {
+  row-gap: calc(30 * var(--u));
+}
+.dv-mon-log {
+  grid-column: 1 / span 8;
+  min-width: 0;
+}
+.dv-mon-device {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  min-width: 0;
+}
+.dv-mon-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gd-gap);
+}
+.dv .seg-item {
+  min-height: var(--dv-row-h);
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  font-weight: var(--fw-light);
+}
+.dv-mon-buttons {
+  display: flex;
+  gap: var(--gd-gap);
+}
+.dv-mon-buttons .btn {
+  min-width: calc(65 * var(--u));
+  height: var(--dv-row-h);
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+}
+.dv-mon-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(5 * var(--u)) calc(20 * var(--u));
+  margin: calc(10 * var(--u)) 0;
+}
+.dv-mon-count {
+  margin-left: auto;
+  font-size: var(--gd-s);
+  line-height: var(--gd-s-lh);
+  color: var(--gd-rule);
+}
+
+.dv-log {
+  height: clamp(300px, calc(400 * var(--u)), 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: var(--gd-hair) solid var(--gd-black);
+  border-bottom: var(--gd-hair) solid var(--gd-rule);
+  font-family: var(--mono);
+  font-weight: 300;
+  font-size: max(11px, calc(10 * var(--u)));
+  line-height: 1.35;
+}
+.dv-log-head,
+.dv-log-row {
+  display: grid;
+  grid-template-columns: 3.4em 6.4em 13.5em minmax(0, 1fr);
+  column-gap: 0.9em;
+  align-items: baseline;
+}
+.dv-log-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: calc(5 * var(--u)) 0;
+  background: var(--bg);
+  border-bottom: var(--gd-hair) solid var(--dv-soft);
+  font-family: var(--font);
+  font-size: var(--gd-s);
+  font-weight: var(--fw-light);
+  color: var(--gd-rule);
+}
+.dv-log-row {
+  padding: 3px 0;
+  border-bottom: var(--gd-hair) solid color-mix(in srgb, var(--dv-soft) 45%, transparent);
+}
+.dv-log-dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--gd-rule);
+}
+.dv-log-dir i {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--round);
+  flex: none;
+}
+.dv-log-in .dv-log-dir i {
+  background: var(--te-blue);
+}
+.dv-log-out .dv-log-dir i {
+  background: var(--te-orange);
+}
+.dv-log-time {
+  color: var(--gd-rule);
+  text-align: right;
+}
+.dv-log-hex {
+  color: var(--gd-grey);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dv-log-text {
+  color: var(--gd-black);
+  overflow-wrap: anywhere;
+}
+.dv-log-count {
+  color: var(--gd-rule);
+}
+.dv-log-empty {
+  padding: calc(120 * var(--u)) calc(30 * var(--u));
+  text-align: center;
+  font-family: var(--font);
+  font-size: var(--gd-l);
+  line-height: var(--gd-l-lh);
+  font-weight: var(--fw-thin);
+  color: var(--gd-rule);
+}
+
+.dv-mon-hint {
+  max-width: 40ch;
+}
+.dv-mon-device .spec-row {
+  grid-template-columns: minmax(6em, 1fr) 2fr;
+}
+.dv-ctrl {
+  padding-top: calc(7 * var(--u));
+  border-top: var(--gd-hair) solid var(--dv-soft);
+  font-size: var(--gd-m);
+  line-height: var(--gd-m-lh);
+  font-weight: var(--fw-light);
+}
+.dv-ctrl summary {
+  color: var(--te-blue);
+  cursor: pointer;
+  list-style: none;
+}
+.dv-ctrl summary::-webkit-details-marker {
+  display: none;
+}
+.dv-ctrl summary::before {
+  content: '+ ';
+}
+.dv-ctrl[open] summary::before {
+  content: '– ';
+}
+.dv-ctrl summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.dv-ctrl ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gd-gap);
+  margin-top: calc(10 * var(--u));
+}
+.dv-ctrl li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding: 3px 0;
+  border-top: var(--gd-hair) solid var(--dv-soft);
+  font-size: var(--gd-s);
+  line-height: var(--gd-s-lh);
+  color: var(--gd-grey);
+}
+
+/* ---------------------------------------------------------------- panic: te's black button, four columns */
+.dv-panic-body {
+  row-gap: calc(20 * var(--u));
+  align-items: end;
+}
+.dv-panic-body .dv-sub {
+  grid-column: 1 / span 6;
+  margin-top: 0;
+}
+.dv-panic-body .btn {
+  grid-column: 9 / span 4;
+}
+.dv-panic .kbd {
+  font-size: 1em;
+}
+
+/* ---------------------------------------------------------------- phone: te doubles every unit, columns stack */
+@media (max-width: 767px) {
+  .dv-connect-main,
+  .dv-connect-side,
+  .dv-ports,
+  .dv-mon-log,
+  .dv-mon-device,
+  .dv-panic-body .dv-sub,
+  .dv-panic-body .btn {
+    grid-column: 1 / -1;
+  }
+  .dv-connect-actions {
+    max-width: none;
+  }
+
+  .dv-port {
+    grid-template-columns: 1.3em minmax(0, 1fr) auto;
+  }
+  .dv-port-maker {
+    display: none;
+  }
+
+  .dv-row {
+    row-gap: calc(8 * var(--u));
+  }
+  .dv-row-label,
+  .dv-row-ctl {
+    grid-column: 1 / -1;
+  }
+  .dv-narrow,
+  .dv-wide {
+    max-width: none;
+  }
+
+  .dv-track {
+    row-gap: calc(2 * var(--u));
+    padding-block: calc(6 * var(--u));
+  }
+  .dv-track-name {
+    grid-column: 1 / span 9;
+  }
+  .dv-track-test {
+    grid-column: 10 / span 3;
+    grid-row: 1;
+  }
+  .dv-track-slot {
+    grid-column: 1 / span 8;
+  }
+  .dv-track-mixer .dv-ro {
+    grid-column: 9 / span 4;
+    justify-self: end;
+  }
+  .dv-track-mixer .dv-hint {
+    grid-column: 1 / -1;
+  }
+
+  .dv-toggles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dv-keys {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .dv-drums [role='row'] > :nth-child(1) {
+    grid-column: 1 / span 5;
+  }
+  .dv-drums [role='row'] > :nth-child(2) {
+    grid-column: 6 / span 4;
+  }
+  .dv-drums [role='row'] > :nth-child(4) {
+    grid-column: 10 / span 3;
+  }
+
+  .dv-ref .dv-thead {
+    display: none;
+  }
+  .dv-ref [role='row'] > :nth-child(1) {
+    grid-column: 1 / span 8;
+  }
+  .dv-ref [role='row'] > :nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .dv-ref [role='row'] > :nth-child(3) {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+    justify-self: end;
+    text-align: right;
+  }
+
+  .dv-log {
+    height: 340px;
+  }
+  .dv-log-head {
+    display: none;
+  }
+  .dv-log-row {
+    grid-template-columns: 2.9em 5.4em minmax(0, 1fr);
+    grid-template-areas: 'dir time text' 'dir time hex';
+    column-gap: 0.6em;
+    padding: 5px 0;
+  }
+  .dv-log-dir {
+    grid-area: dir;
+  }
+  .dv-log-time {
+    grid-area: time;
+  }
+  .dv-log-text {
+    grid-area: text;
+  }
+  .dv-log-hex {
+    grid-area: hex;
+    color: var(--gd-rule);
+  }
+}
+
+@media print {
+  .dv-check,
+  .dv-figure-cap,
+  .dv-mon-bar,
+  .dv-panic {
+    display: none !important;
+  }
+}

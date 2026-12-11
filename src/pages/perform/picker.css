@@ -1,0 +1,132 @@
+/* perform · song picker. prefix pck-. te's black home: huge thin type in the middle, one light button; the
+   library below as te's /guides index rows (full-width hairline rows, the hover fills orange). */
+.pck {
+  padding-bottom: var(--space-xl);
+}
+.pck-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(120 * var(--u)) 0 calc(110 * var(--u));
+  text-align: center;
+}
+.pck-title {
+  font-size: var(--fs-60);
+  line-height: var(--lh-60);
+  font-weight: var(--fw-thin);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.pck-ja {
+  margin-top: var(--space-sm);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--ink-3);
+}
+.pck-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+.prf .pck-go-btn {
+  min-width: calc(260 * var(--u));
+  padding: 0 2em;
+  font-size: var(--fs-20);
+  line-height: var(--lh-20);
+}
+
+.pck-list {
+  margin-top: 0;
+}
+.pck-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--ink-3);
+}
+.pck-head h2 {
+  font-size: var(--fs-30);
+  line-height: var(--lh-30);
+  font-weight: var(--fw-light);
+  color: var(--ink);
+}
+.pck-rows {
+  border-bottom: 1px solid #4d4d4d;
+}
+.pck-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr) minmax(0, 2fr) 1.5em;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: calc(30 * var(--u));
+  padding: 0.35em var(--space-xs);
+  border-top: 1px solid #4d4d4d;
+  text-align: left;
+  font-size: var(--fs-15);
+  line-height: var(--lh-15);
+  color: var(--ink);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.pck-row:hover,
+.pck-row:focus-visible {
+  background: var(--te-orange);
+  color: #000;
+  outline: none;
+}
+.pck-row:hover .pck-style,
+.pck-row:hover .pck-num,
+.pck-row:focus-visible .pck-style,
+.pck-row:focus-visible .pck-num {
+  color: #000;
+}
+.pck-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pck-style,
+.pck-num {
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.pck-go {
+  justify-self: end;
+  opacity: 0;
+  transition: opacity 0.12s var(--ease);
+}
+.pck-row:hover .pck-go,
+.pck-row:focus-visible .pck-go {
+  opacity: 1;
+}
+.pck-row.is-current .pck-name::after {
+  content: ' ·  on stage';
+  color: var(--te-orange);
+}
+.pck-row.is-current:hover .pck-name::after,
+.pck-row.is-current:focus-visible .pck-name::after {
+  color: #000;
+}
+
+@media (max-width: 767px) {
+  .pck-hero {
+    padding: calc(60 * var(--u)) 0;
+  }
+  .pck-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    min-height: 44px;
+    font-size: var(--fs-20);
+    line-height: var(--lh-20);
+  }
+  .pck-go {
+    display: none;
+  }
+}

@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-labelledby="ttl dsc">
+<title id="ttl">field laboratory · data flow</title>
+<desc id="dsc">how input, songs, time, sound and midi move through the app: user input → input layer → dispatcher → device model / state → screens and 3d view; compose → library → perform → transport, with the tape and the sequencers; transport → preview engine → speakers or offline render, → web midi out → OP–1 field; midi in / clock → sync → transport; the event bus carries timed notes, steps and cues back to the device state.</desc>
+<style>
+svg{background:#f0efea}
+text{font-family:'Inter Tight', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-weight:300;fill:#1f1f1d}
+.t{font-size:15px}
+.d{font-size:12px;fill:#3d3d3a}
+.f{font-family:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;font-size:10px;fill:#77766f}
+.n{font-family:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;font-size:10px;fill:#77766f}
+.lbl{font-size:10.5px;fill:#77766f}
+.box{fill:#f8f7f3;stroke:#c8c6be;stroke-width:1}
+.wire{fill:none;stroke-width:1.1}
+.dash{stroke-dasharray:4 4}
+.pulse{fill:none;stroke-width:7.5;stroke-linecap:round;stroke-dasharray:0.01 400;opacity:0}
+.flash{opacity:0}
+.ph{opacity:.28}
+@media (prefers-reduced-motion: reduce){.pulse,.flash,.ph{animation:none!important}.ph{opacity:1}}
+@keyframes p-e1{0%{opacity:0;stroke-dashoffset:0}0.000%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}3.929%{opacity:1;stroke-dashoffset:-100}4.329%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e1{animation:p-e1 14.0s linear infinite}@keyframes p-e2{0%{opacity:0;stroke-dashoffset:0}3.909%{opacity:0;stroke-dashoffset:0}3.929%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}7.857%{opacity:1;stroke-dashoffset:-100}8.257%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e2{animation:p-e2 14.0s linear infinite}@keyframes p-e3{0%{opacity:0;stroke-dashoffset:0}7.837%{opacity:0;stroke-dashoffset:0}7.857%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}11.786%{opacity:1;stroke-dashoffset:-100}12.186%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e3{animation:p-e3 14.0s linear infinite}@keyframes p-e4{0%{opacity:0;stroke-dashoffset:0}11.766%{opacity:0;stroke-dashoffset:0}11.786%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}15.714%{opacity:1;stroke-dashoffset:-100}16.114%{opacity:0;stroke-dashoffset:-100}67.480%{opacity:0;stroke-dashoffset:0}67.500%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}71.071%{opacity:1;stroke-dashoffset:-100}71.471%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e4{animation:p-e4 14.0s linear infinite}@keyframes p-e5{0%{opacity:0;stroke-dashoffset:0}7.837%{opacity:0;stroke-dashoffset:0}7.857%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}17.143%{opacity:1;stroke-dashoffset:-100}17.543%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e5{animation:p-e5 14.0s linear infinite}@keyframes p-e6{0%{opacity:0;stroke-dashoffset:0}7.837%{opacity:0;stroke-dashoffset:0}7.857%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}14.286%{opacity:1;stroke-dashoffset:-100}14.686%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e6{animation:p-e6 14.0s linear infinite}@keyframes p-e7{0%{opacity:0;stroke-dashoffset:0}19.980%{opacity:0;stroke-dashoffset:0}20.000%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}23.929%{opacity:1;stroke-dashoffset:-100}24.329%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e7{animation:p-e7 14.0s linear infinite}@keyframes p-e8{0%{opacity:0;stroke-dashoffset:0}23.909%{opacity:0;stroke-dashoffset:0}23.929%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}27.857%{opacity:1;stroke-dashoffset:-100}28.257%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e8{animation:p-e8 14.0s linear infinite}@keyframes p-e9{0%{opacity:0;stroke-dashoffset:0}27.837%{opacity:0;stroke-dashoffset:0}27.857%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}32.857%{opacity:1;stroke-dashoffset:-100}33.257%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e9{animation:p-e9 14.0s linear infinite}@keyframes p-e10{0%{opacity:0;stroke-dashoffset:0}27.837%{opacity:0;stroke-dashoffset:0}27.857%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}32.857%{opacity:1;stroke-dashoffset:-100}33.257%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e10{animation:p-e10 14.0s linear infinite}@keyframes p-e11{0%{opacity:0;stroke-dashoffset:0}35.694%{opacity:0;stroke-dashoffset:0}35.714%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}38.929%{opacity:1;stroke-dashoffset:-100}39.329%{opacity:0;stroke-dashoffset:-100}86.409%{opacity:0;stroke-dashoffset:0}86.429%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}89.643%{opacity:1;stroke-dashoffset:-100}90.043%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e11{animation:p-e11 14.0s linear infinite}@keyframes p-e12{0%{opacity:0;stroke-dashoffset:0}48.194%{opacity:0;stroke-dashoffset:0}48.214%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}52.143%{opacity:1;stroke-dashoffset:-100}52.543%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e12{animation:p-e12 14.0s linear infinite}@keyframes p-e13{0%{opacity:0;stroke-dashoffset:0}48.194%{opacity:0;stroke-dashoffset:0}48.214%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}52.857%{opacity:1;stroke-dashoffset:-100}53.257%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e13{animation:p-e13 14.0s linear infinite}@keyframes p-e14{0%{opacity:0;stroke-dashoffset:0}56.409%{opacity:0;stroke-dashoffset:0}56.429%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}60.000%{opacity:1;stroke-dashoffset:-100}60.400%{opacity:0;stroke-dashoffset:-100}86.409%{opacity:0;stroke-dashoffset:0}86.429%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}90.000%{opacity:1;stroke-dashoffset:-100}90.400%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e14{animation:p-e14 14.0s linear infinite}@keyframes p-e15{0%{opacity:0;stroke-dashoffset:0}59.980%{opacity:0;stroke-dashoffset:0}60.000%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}63.929%{opacity:1;stroke-dashoffset:-100}64.329%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e15{animation:p-e15 14.0s linear infinite}@keyframes p-e16{0%{opacity:0;stroke-dashoffset:0}56.409%{opacity:0;stroke-dashoffset:0}56.429%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}63.929%{opacity:1;stroke-dashoffset:-100}64.329%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e16{animation:p-e16 14.0s linear infinite}@keyframes p-e17{0%{opacity:0;stroke-dashoffset:0}63.909%{opacity:0;stroke-dashoffset:0}63.929%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}67.500%{opacity:1;stroke-dashoffset:-100}67.900%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e17{animation:p-e17 14.0s linear infinite}@keyframes p-e19{0%{opacity:0;stroke-dashoffset:0}74.266%{opacity:0;stroke-dashoffset:0}74.286%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}77.857%{opacity:1;stroke-dashoffset:-100}78.257%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e19{animation:p-e19 14.0s linear infinite}@keyframes p-e20{0%{opacity:0;stroke-dashoffset:0}77.837%{opacity:0;stroke-dashoffset:0}77.857%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}81.786%{opacity:1;stroke-dashoffset:-100}82.186%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e20{animation:p-e20 14.0s linear infinite}@keyframes p-e21{0%{opacity:0;stroke-dashoffset:0}81.766%{opacity:0;stroke-dashoffset:0}81.786%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}86.429%{opacity:1;stroke-dashoffset:-100}86.829%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-e21{animation:p-e21 14.0s linear infinite}@keyframes p-c0{0%{opacity:0;stroke-dashoffset:0}38.909%{opacity:0;stroke-dashoffset:0}38.929%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}42.000%{opacity:1;stroke-dashoffset:-100}42.400%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-c0{animation:p-c0 14.0s linear infinite}@keyframes p-c1{0%{opacity:0;stroke-dashoffset:0}41.980%{opacity:0;stroke-dashoffset:0}42.000%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}45.071%{opacity:1;stroke-dashoffset:-100}45.471%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-c1{animation:p-c1 14.0s linear infinite}@keyframes p-c2{0%{opacity:0;stroke-dashoffset:0}45.051%{opacity:0;stroke-dashoffset:0}45.071%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}48.143%{opacity:1;stroke-dashoffset:-100}48.543%{opacity:0;stroke-dashoffset:-100}100%{opacity:0;stroke-dashoffset:-100}}#p-c2{animation:p-c2 14.0s linear infinite}@keyframes f-input{0%{opacity:0}0.000%{opacity:0.16}4.000%{opacity:0}100%{opacity:0}}#f-input{animation:f-input 14.0s linear infinite}@keyframes f-layer{0%{opacity:0}3.919%{opacity:0}3.929%{opacity:0.16}7.929%{opacity:0}100%{opacity:0}}#f-layer{animation:f-layer 14.0s linear infinite}@keyframes f-disp{0%{opacity:0}7.847%{opacity:0}7.857%{opacity:0.16}11.857%{opacity:0}100%{opacity:0}}#f-disp{animation:f-disp 14.0s linear infinite}@keyframes f-state{0%{opacity:0}11.776%{opacity:0}11.786%{opacity:0.16}15.786%{opacity:0}67.490%{opacity:0}67.500%{opacity:0.16}71.500%{opacity:0}100%{opacity:0}}#f-state{animation:f-state 14.0s linear infinite}@keyframes f-view{0%{opacity:0}15.704%{opacity:0}15.714%{opacity:0.16}19.714%{opacity:0}71.061%{opacity:0}71.071%{opacity:0.16}75.071%{opacity:0}100%{opacity:0}}#f-view{animation:f-view 14.0s linear infinite}@keyframes f-tapeseq{0%{opacity:0}14.276%{opacity:0}14.286%{opacity:0.16}18.286%{opacity:0}100%{opacity:0}}#f-tapeseq{animation:f-tapeseq 14.0s linear infinite}@keyframes f-transport{0%{opacity:0}17.133%{opacity:0}17.143%{opacity:0.16}21.143%{opacity:0}32.847%{opacity:0}32.857%{opacity:0.16}36.857%{opacity:0}86.419%{opacity:0}86.429%{opacity:0.16}90.429%{opacity:0}100%{opacity:0}}#f-transport{animation:f-transport 14.0s linear infinite}@keyframes f-compose{0%{opacity:0}19.990%{opacity:0}20.000%{opacity:0.16}24.000%{opacity:0}100%{opacity:0}}#f-compose{animation:f-compose 14.0s linear infinite}@keyframes f-lib{0%{opacity:0}23.919%{opacity:0}23.929%{opacity:0.16}27.929%{opacity:0}100%{opacity:0}}#f-lib{animation:f-lib 14.0s linear infinite}@keyframes f-perform{0%{opacity:0}27.847%{opacity:0}27.857%{opacity:0.16}31.857%{opacity:0}100%{opacity:0}}#f-perform{animation:f-perform 14.0s linear infinite}@keyframes f-engine{0%{opacity:0}38.919%{opacity:0}38.929%{opacity:0.16}42.929%{opacity:0}89.633%{opacity:0}89.643%{opacity:0.16}93.643%{opacity:0}100%{opacity:0}}#f-engine{animation:f-engine 14.0s linear infinite}@keyframes f-speakers{0%{opacity:0}52.133%{opacity:0}52.143%{opacity:0.16}56.143%{opacity:0}100%{opacity:0}}#f-speakers{animation:f-speakers 14.0s linear infinite}@keyframes f-render{0%{opacity:0}52.847%{opacity:0}52.857%{opacity:0.16}56.857%{opacity:0}100%{opacity:0}}#f-render{animation:f-render 14.0s linear infinite}@keyframes f-midiout{0%{opacity:0}59.990%{opacity:0}60.000%{opacity:0.16}64.000%{opacity:0}89.990%{opacity:0}90.000%{opacity:0.16}94.000%{opacity:0}100%{opacity:0}}#f-midiout{animation:f-midiout 14.0s linear infinite}@keyframes f-field{0%{opacity:0}63.919%{opacity:0}63.929%{opacity:0.16}67.929%{opacity:0}74.276%{opacity:0}74.286%{opacity:0.16}78.286%{opacity:0}100%{opacity:0}}#f-field{animation:f-field 14.0s linear infinite}@keyframes f-bus{0%{opacity:0}63.919%{opacity:0}63.929%{opacity:0.16}67.929%{opacity:0}100%{opacity:0}}#f-bus{animation:f-bus 14.0s linear infinite}@keyframes f-midiin{0%{opacity:0}77.847%{opacity:0}77.857%{opacity:0.16}81.857%{opacity:0}100%{opacity:0}}#f-midiin{animation:f-midiin 14.0s linear infinite}@keyframes f-sync{0%{opacity:0}81.776%{opacity:0}81.786%{opacity:0.16}85.786%{opacity:0}100%{opacity:0}}#f-sync{animation:f-sync 14.0s linear infinite}@keyframes ph1{0%{opacity:.28}0.000%{opacity:.28}0.010%{opacity:1}18.571%{opacity:1}19.071%{opacity:.28}100%{opacity:.28}}#ph1{animation:ph1 14.0s linear infinite}@keyframes ph2{0%{opacity:.28}19.980%{opacity:.28}20.010%{opacity:1}34.286%{opacity:1}34.786%{opacity:.28}100%{opacity:.28}}#ph2{animation:ph2 14.0s linear infinite}@keyframes ph3{0%{opacity:.28}35.694%{opacity:.28}35.724%{opacity:1}54.286%{opacity:1}54.786%{opacity:.28}100%{opacity:.28}}#ph3{animation:ph3 14.0s linear infinite}@keyframes ph4{0%{opacity:.28}56.409%{opacity:.28}56.439%{opacity:1}72.143%{opacity:1}72.643%{opacity:.28}100%{opacity:.28}}#ph4{animation:ph4 14.0s linear infinite}@keyframes ph5{0%{opacity:.28}74.266%{opacity:.28}74.296%{opacity:1}90.714%{opacity:1}91.214%{opacity:.28}100%{opacity:.28}}#ph5{animation:ph5 14.0s linear infinite}</style>
+<rect width="1200" height="700" fill="#f0efea"/>
+<defs>
+<marker id="mb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L7 4 L0 7.2" fill="none" stroke="#4d6d8b" stroke-width="1.2"/></marker>
+<marker id="mo" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L7 4 L0 7.2" fill="none" stroke="#91724d" stroke-width="1.2"/></marker>
+<marker id="mg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L7 4 L0 7.2" fill="none" stroke="#697377" stroke-width="1.2"/></marker>
+<marker id="mr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8 L7 4 L0 7.2" fill="none" stroke="#e55337" stroke-width="1.2"/></marker>
+</defs>
+<text x="22" y="38" style="font-size:24px;font-weight:200">field laboratory <tspan fill="#77766f">/ data flow</tspan></text>
+<line x1="22" x2="1178" y1="54" y2="54" stroke="#c8c6be" stroke-width="1"/>
+<rect x="520" y="27" width="9" height="9" fill="#4d6d8b"/>
+<text x="535" y="35.5" class="lbl" style="fill:#1f1f1d">device</text>
+<rect x="599.6" y="27" width="9" height="9" fill="#91724d"/>
+<text x="614.6" y="35.5" class="lbl" style="fill:#1f1f1d">songs</text>
+<rect x="672.6" y="27" width="9" height="9" fill="#e55337"/>
+<text x="687.6" y="35.5" class="lbl" style="fill:#1f1f1d">sound</text>
+<rect x="745.6" y="27" width="9" height="9" fill="#697377"/>
+<text x="760.6" y="35.5" class="lbl" style="fill:#1f1f1d">midi · time</text>
+<text x="1178" y="35.5" class="lbl" text-anchor="end">react · vite · three.js · web audio · web midi</text>
+<path d="M230 121.0 H257" class="wire" stroke="#4d6d8b" marker-end="url(#mb)"/>
+<path d="M467 121.0 H494" class="wire" stroke="#4d6d8b" marker-end="url(#mb)"/>
+<path d="M704 121.0 H731" class="wire" stroke="#4d6d8b" marker-end="url(#mb)"/>
+<path d="M941 121.0 H968" class="wire" stroke="#4d6d8b" marker-end="url(#mb)"/>
+<path d="M522 168 V190 H481.5 V389.0 H494" class="wire" stroke="#4d6d8b" marker-end="url(#mb)"/>
+<path d="M678 168 V190 H837.0 V214" class="wire" stroke="#4d6d8b" marker-end="url(#mb)"/>
+<path d="M230 263.0 H257" class="wire" stroke="#91724d" marker-end="url(#mo)"/>
+<path d="M467 263.0 H494" class="wire" stroke="#91724d" marker-end="url(#mo)"/>
+<path d="M600.0 310 V358" class="wire" stroke="#91724d" marker-end="url(#mo)"/>
+<path d="M763 310 V326 H674 V358" class="wire" stroke="#91724d" marker-end="url(#mo)"/>
+<path d="M704 421.0 H731" class="wire" stroke="#e55337" marker-end="url(#mr)"/>
+<path d="M837.0 454 V502" class="wire" stroke="#e55337" marker-end="url(#mr)"/>
+<path d="M1074.0 454 V502" class="wire dash" stroke="#e55337" marker-end="url(#mr)"/>
+<path d="M600.0 454 V502" class="wire" stroke="#697377" marker-end="url(#mg)"/>
+<path d="M496 551.0 H469" class="wire" stroke="#697377" marker-end="url(#mg)"/>
+<path d="M704 389.0 H718.5 V342 H1074.0 V312" class="wire" stroke="#697377" marker-end="url(#mg)"/>
+<path d="M1000 216 V194 H911 V170" class="wire" stroke="#697377" marker-end="url(#mg)"/>
+<path d="M126.0 504 V456" class="wire" stroke="#697377" marker-end="url(#mg)"/>
+<path d="M230 407.0 H257" class="wire" stroke="#697377" marker-end="url(#mg)"/>
+<path d="M467 421.0 H494" class="wire" stroke="#697377" marker-end="url(#mg)"/>
+<g id="b-input">
+<rect x="22.5" y="74.5" width="207" height="93" class="box"/>
+<rect id="f-input" class="flash" x="23" y="75" width="206" height="92" fill="#4d6d8b"/>
+<rect x="22" y="74" width="3" height="94" fill="#4d6d8b"/>
+<text x="36" y="96" class="t">user input</text>
+<text x="220" y="95" class="n" text-anchor="end">01</text>
+<text x="36" y="116" class="d">svg device · 3d device</text>
+<text x="36" y="132" class="d">qwerty · pointer · touch</text>
+<text x="36" y="157" class="f">OP1Field.tsx · device3d/</text>
+</g>
+<g id="b-layer">
+<rect x="259.5" y="74.5" width="207" height="93" class="box"/>
+<rect id="f-layer" class="flash" x="260" y="75" width="206" height="92" fill="#4d6d8b"/>
+<rect x="259" y="74" width="3" height="94" fill="#4d6d8b"/>
+<text x="273" y="96" class="t">input layer</text>
+<text x="457" y="95" class="n" text-anchor="end">02</text>
+<text x="273" y="116" class="d">gestures: press · hold · turn</text>
+<text x="273" y="132" class="d">shift latch · chords · taps</text>
+<text x="273" y="157" class="f">input.ts · controller.ts</text>
+</g>
+<g id="b-disp">
+<rect x="496.5" y="74.5" width="207" height="93" class="box"/>
+<rect id="f-disp" class="flash" x="497" y="75" width="206" height="92" fill="#4d6d8b"/>
+<rect x="496" y="74" width="3" height="94" fill="#4d6d8b"/>
+<text x="510" y="96" class="t">dispatcher</text>
+<text x="694" y="95" class="n" text-anchor="end">03</text>
+<text x="510" y="116" class="d">act() = screen + sinks</text>
+<text x="510" y="132" class="d">mode / track / key / knob rules</text>
+<text x="510" y="157" class="f">device/dispatch.ts</text>
+</g>
+<g id="b-state">
+<rect x="733.5" y="74.5" width="207" height="93" class="box"/>
+<rect id="f-state" class="flash" x="734" y="75" width="206" height="92" fill="#4d6d8b"/>
+<rect x="733" y="74" width="3" height="94" fill="#4d6d8b"/>
+<text x="747" y="96" class="t">device model · state</text>
+<text x="931" y="95" class="n" text-anchor="end">04</text>
+<text x="747" y="116" class="d">slots · octave · mixer · tape</text>
+<text x="747" y="132" class="d">applyDeviceAction (zustand)</text>
+<text x="747" y="157" class="f">model.ts · state.ts</text>
+</g>
+<g id="b-view">
+<rect x="970.5" y="74.5" width="207" height="93" class="box"/>
+<rect id="f-view" class="flash" x="971" y="75" width="206" height="92" fill="#4d6d8b"/>
+<rect x="970" y="74" width="3" height="94" fill="#4d6d8b"/>
+<text x="984" y="96" class="t">screens · 3d view</text>
+<text x="1168" y="95" class="n" text-anchor="end">05</text>
+<text x="984" y="116" class="d">320×160 oled · keys · knobs</text>
+<text x="984" y="132" class="d">reads state + analysers</text>
+<text x="984" y="157" class="f">screens/render.ts · device3d/</text>
+</g>
+<g id="b-compose">
+<rect x="22.5" y="216.5" width="207" height="93" class="box"/>
+<rect id="f-compose" class="flash" x="23" y="217" width="206" height="92" fill="#91724d"/>
+<rect x="22" y="216" width="3" height="94" fill="#91724d"/>
+<text x="36" y="238" class="t">compose</text>
+<text x="220" y="237" class="n" text-anchor="end">06</text>
+<text x="36" y="258" class="d">style → generator → song</text>
+<text x="36" y="274" class="d">4 tracks · seeded · pure</text>
+<text x="36" y="299" class="f">pages/Compose.tsx · music/</text>
+</g>
+<g id="b-lib">
+<rect x="259.5" y="216.5" width="207" height="93" class="box"/>
+<rect id="f-lib" class="flash" x="260" y="217" width="206" height="92" fill="#91724d"/>
+<rect x="259" y="216" width="3" height="94" fill="#91724d"/>
+<text x="273" y="238" class="t">library</text>
+<text x="457" y="237" class="n" text-anchor="end">07</text>
+<text x="273" y="258" class="d">songs + settings, persisted</text>
+<text x="273" y="274" class="d">localStorage · .mid export</text>
+<text x="273" y="299" class="f">state/store.ts · midi/smf.ts</text>
+</g>
+<g id="b-perform">
+<rect x="496.5" y="216.5" width="207" height="93" class="box"/>
+<rect id="f-perform" class="flash" x="497" y="217" width="206" height="92" fill="#91724d"/>
+<rect x="496" y="216" width="3" height="94" fill="#91724d"/>
+<text x="510" y="238" class="t">perform · show mode</text>
+<text x="694" y="237" class="n" text-anchor="end">08</text>
+<text x="510" y="258" class="d">choreography → cue script</text>
+<text x="510" y="274" class="d">macros · tape session</text>
+<text x="510" y="299" class="f">perform/director.ts · live.ts</text>
+</g>
+<g id="b-tapeseq">
+<rect x="733.5" y="216.5" width="207" height="93" class="box"/>
+<rect id="f-tapeseq" class="flash" x="734" y="217" width="206" height="92" fill="#91724d"/>
+<rect x="733" y="216" width="3" height="94" fill="#91724d"/>
+<text x="747" y="238" class="t">tape · sequencers</text>
+<text x="931" y="237" class="n" text-anchor="end">09</text>
+<text x="747" y="258" class="d">takes → derived song</text>
+<text x="747" y="274" class="d">seq notes as timed cues</text>
+<text x="747" y="299" class="f">device/tape/ · device/seq/</text>
+</g>
+<g id="b-bus">
+<rect x="970.5" y="216.5" width="207" height="93" class="box"/>
+<rect id="f-bus" class="flash" x="971" y="217" width="206" height="92" fill="#697377"/>
+<rect x="970" y="216" width="3" height="94" fill="#697377"/>
+<text x="984" y="238" class="t">event bus</text>
+<text x="1168" y="237" class="n" text-anchor="end">10</text>
+<text x="984" y="258" class="d">note · transport:step</text>
+<text x="984" y="274" class="d">device:action · midi:* · input</text>
+<text x="984" y="299" class="f">core/bus.ts</text>
+</g>
+<g id="b-midiin">
+<rect x="22.5" y="360.5" width="207" height="93" class="box"/>
+<rect id="f-midiin" class="flash" x="23" y="361" width="206" height="92" fill="#697377"/>
+<rect x="22" y="360" width="3" height="94" fill="#697377"/>
+<text x="36" y="382" class="t">midi in</text>
+<text x="220" y="381" class="n" text-anchor="end">11</text>
+<text x="36" y="402" class="d">parse · echo guard</text>
+<text x="36" y="418" class="d">→ midi:raw · device:input</text>
+<text x="36" y="443" class="f">midi/midi.ts · midi/input.ts</text>
+</g>
+<g id="b-sync">
+<rect x="259.5" y="360.5" width="207" height="93" class="box"/>
+<rect id="f-sync" class="flash" x="260" y="361" width="206" height="92" fill="#697377"/>
+<rect x="259" y="360" width="3" height="94" fill="#697377"/>
+<text x="273" y="382" class="t">clock sync · midi in</text>
+<text x="457" y="381" class="n" text-anchor="end">12</text>
+<text x="273" y="402" class="d">24 ppqn follower · spp</text>
+<text x="273" y="418" class="d">notes → the live sound</text>
+<text x="273" y="443" class="f">io/sync.ts · io/midiin.ts</text>
+</g>
+<g id="b-transport">
+<rect x="496.5" y="360.5" width="207" height="93" class="box"/>
+<rect id="f-transport" class="flash" x="497" y="361" width="206" height="92" fill="#1f1f1d"/>
+<rect x="496" y="360" width="3" height="94" fill="#1f1f1d"/>
+<text x="510" y="382" class="t">transport</text>
+<text x="694" y="381" class="n" text-anchor="end">13</text>
+<text x="510" y="402" class="d">lookahead scheduler</text>
+<text x="510" y="418" class="d">notes · steps · cues → sinks</text>
+<text x="510" y="443" class="f">audio/transport.ts</text>
+</g>
+<g id="b-engine">
+<rect x="733.5" y="360.5" width="444" height="93" class="box"/>
+<rect id="f-engine" class="flash" x="734" y="361" width="443" height="92" fill="#e55337"/>
+<rect x="733" y="360" width="3" height="94" fill="#e55337"/>
+<text x="747" y="382" class="t">preview engine · audio.sink</text>
+<text x="1168" y="381" class="n" text-anchor="end">14</text>
+<text x="747" y="443" class="f">audio/engine.ts · synths · drums · track · fxslot · master</text>
+</g>
+<g id="b-field">
+<rect x="22.5" y="504.5" width="444" height="93" class="box"/>
+<rect id="f-field" class="flash" x="23" y="505" width="443" height="92" fill="#697377"/>
+<rect x="22" y="504" width="3" height="94" fill="#697377"/>
+<text x="36" y="526" class="t">OP–1 field</text>
+<text x="457" y="525" class="n" text-anchor="end">15</text>
+<text x="36" y="546" class="d">usb midi · monotimbral</text>
+<text x="36" y="562" class="d">cc 46–93 · pc 0–15 · cc 7 / 9 / 10</text>
+<text x="36" y="587" class="f">the real device</text>
+</g>
+<g id="b-midiout">
+<rect x="496.5" y="504.5" width="207" height="93" class="box"/>
+<rect id="f-midiout" class="flash" x="497" y="505" width="206" height="92" fill="#697377"/>
+<rect x="496" y="504" width="3" height="94" fill="#697377"/>
+<text x="510" y="526" class="t">web midi out · midi.sink</text>
+<text x="694" y="525" class="n" text-anchor="end">16</text>
+<text x="510" y="546" class="d">routing · timed queue</text>
+<text x="510" y="562" class="d">notes · pc · cc · clock</text>
+<text x="510" y="587" class="f">midi/midi.ts · routing.ts</text>
+</g>
+<g id="b-speakers">
+<rect x="733.5" y="504.5" width="207" height="93" class="box"/>
+<rect id="f-speakers" class="flash" x="734" y="505" width="206" height="92" fill="#e55337"/>
+<rect x="733" y="504" width="3" height="94" fill="#e55337"/>
+<text x="747" y="526" class="t">speakers</text>
+<text x="931" y="525" class="n" text-anchor="end">17</text>
+<text x="747" y="546" class="d">AudioContext destination</text>
+<text x="747" y="562" class="d">meters · scope taps</text>
+<text x="747" y="587" class="f">master → destination</text>
+</g>
+<g id="b-render">
+<rect x="970.5" y="504.5" width="207" height="93" class="box"/>
+<rect id="f-render" class="flash" x="971" y="505" width="206" height="92" fill="#e55337"/>
+<rect x="970" y="504" width="3" height="94" fill="#e55337"/>
+<text x="984" y="526" class="t">offline render</text>
+<text x="1168" y="525" class="n" text-anchor="end">18</text>
+<text x="984" y="546" class="d">same graph, OfflineAudioContext</text>
+<text x="984" y="562" class="d">tape → wav · zip download</text>
+<text x="984" y="587" class="f">audio/render.ts · io/export.ts</text>
+</g>
+<rect x="747.5" y="394.5" width="69" height="25" fill="none" stroke="#e55337" stroke-width="1"/>
+<text x="782.0" y="411" class="d" text-anchor="middle">voices</text>
+<rect x="837.5" y="394.5" width="103" height="25" fill="none" stroke="#e55337" stroke-width="1"/>
+<text x="889.0" y="411" class="d" text-anchor="middle">track · fx slot</text>
+<rect x="961.5" y="394.5" width="115" height="25" fill="none" stroke="#e55337" stroke-width="1"/>
+<text x="1019.0" y="411" class="d" text-anchor="middle">fader · mute · pan</text>
+<rect x="1097.5" y="394.5" width="61" height="25" fill="none" stroke="#e55337" stroke-width="1"/>
+<text x="1128.0" y="411" class="d" text-anchor="middle">master</text>
+<path d="M817 407.0 H835" class="wire" stroke="#e55337" marker-end="url(#mr)"/>
+<path d="M941 407.0 H959" class="wire" stroke="#e55337" marker-end="url(#mr)"/>
+<path d="M1077 407.0 H1095" class="wire" stroke="#e55337" marker-end="url(#mr)"/>
+<g fill="none" stroke="#1f1f1d" stroke-width="1"><rect x="285.5" y="534.5" width="134" height="44"/><rect x="293.5" y="541.5" width="26" height="14"/><line x1="293" x2="412" y1="564.5" y2="564.5"/><line x1="300.4" x2="300.4" y1="564.5" y2="574.5"/><line x1="307.9" x2="307.9" y1="564.5" y2="574.5"/><line x1="315.3" x2="315.3" y1="564.5" y2="574.5"/><line x1="322.7" x2="322.7" y1="564.5" y2="574.5"/><line x1="330.1" x2="330.1" y1="564.5" y2="574.5"/><line x1="337.6" x2="337.6" y1="564.5" y2="574.5"/><line x1="345.0" x2="345.0" y1="564.5" y2="574.5"/><line x1="352.4" x2="352.4" y1="564.5" y2="574.5"/><line x1="359.9" x2="359.9" y1="564.5" y2="574.5"/><line x1="367.3" x2="367.3" y1="564.5" y2="574.5"/><line x1="374.7" x2="374.7" y1="564.5" y2="574.5"/><line x1="382.2" x2="382.2" y1="564.5" y2="574.5"/><line x1="389.6" x2="389.6" y1="564.5" y2="574.5"/><line x1="397.0" x2="397.0" y1="564.5" y2="574.5"/><line x1="404.4" x2="404.4" y1="564.5" y2="574.5"/><line x1="293" x2="412" y1="574.5" y2="574.5"/></g>
+<circle cx="335" cy="548.5" r="5" fill="#4d6d8b"/>
+<circle cx="353" cy="548.5" r="5" fill="#91724d"/>
+<circle cx="371" cy="548.5" r="5" fill="#697377"/>
+<circle cx="389" cy="548.5" r="5" fill="#e55337"/>
+<text x="528" y="186" class="lbl" text-anchor="start">transport.cue(action)</text>
+<text x="686" y="186" class="lbl" text-anchor="start">tape · seq · mixer gestures</text>
+<text x="244.5" y="257.0" class="lbl" text-anchor="middle">song</text>
+<text x="594.0" y="339" class="lbl" text-anchor="end">load(song, script)</text>
+<text x="769" y="323" class="lbl" text-anchor="start">derived song · cue(at)</text>
+<text x="1080.0" y="483" class="lbl" text-anchor="start">offline</text>
+<text x="606.0" y="483" class="lbl" text-anchor="start">midi.sink</text>
+<text x="728" y="338" class="lbl" text-anchor="start">note · step · device:action, when heard</text>
+<text x="917" y="190" class="lbl" text-anchor="start">bridge</text>
+<text x="132.0" y="483" class="lbl" text-anchor="start">notes · clock · start / stop</text>
+<path id="p-e1" d="M230 121.0 H257" pathLength="100" class="pulse" stroke="#4d6d8b"/>
+<path id="p-e2" d="M467 121.0 H494" pathLength="100" class="pulse" stroke="#4d6d8b"/>
+<path id="p-e3" d="M704 121.0 H731" pathLength="100" class="pulse" stroke="#4d6d8b"/>
+<path id="p-e4" d="M941 121.0 H968" pathLength="100" class="pulse" stroke="#4d6d8b"/>
+<path id="p-e5" d="M522 168 V190 H481.5 V389.0 H494" pathLength="100" class="pulse" stroke="#4d6d8b"/>
+<path id="p-e6" d="M678 168 V190 H837.0 V214" pathLength="100" class="pulse" stroke="#4d6d8b"/>
+<path id="p-e7" d="M230 263.0 H257" pathLength="100" class="pulse" stroke="#91724d"/>
+<path id="p-e8" d="M467 263.0 H494" pathLength="100" class="pulse" stroke="#91724d"/>
+<path id="p-e9" d="M600.0 310 V358" pathLength="100" class="pulse" stroke="#91724d"/>
+<path id="p-e10" d="M763 310 V326 H674 V358" pathLength="100" class="pulse" stroke="#91724d"/>
+<path id="p-e11" d="M704 421.0 H731" pathLength="100" class="pulse" stroke="#e55337"/>
+<path id="p-e12" d="M837.0 454 V502" pathLength="100" class="pulse" stroke="#e55337"/>
+<path id="p-e13" d="M1074.0 454 V502" pathLength="100" class="pulse" stroke="#e55337"/>
+<path id="p-e14" d="M600.0 454 V502" pathLength="100" class="pulse" stroke="#697377"/>
+<path id="p-e15" d="M496 551.0 H469" pathLength="100" class="pulse" stroke="#697377"/>
+<path id="p-e16" d="M704 389.0 H718.5 V342 H1074.0 V312" pathLength="100" class="pulse" stroke="#697377"/>
+<path id="p-e17" d="M1000 216 V194 H911 V170" pathLength="100" class="pulse" stroke="#697377"/>
+<path id="p-e19" d="M126.0 504 V456" pathLength="100" class="pulse" stroke="#697377"/>
+<path id="p-e20" d="M230 407.0 H257" pathLength="100" class="pulse" stroke="#697377"/>
+<path id="p-e21" d="M467 421.0 H494" pathLength="100" class="pulse" stroke="#697377"/>
+<path id="p-c0" d="M817 407.0 H835" pathLength="100" class="pulse" stroke="#e55337"/>
+<path id="p-c1" d="M941 407.0 H959" pathLength="100" class="pulse" stroke="#e55337"/>
+<path id="p-c2" d="M1077 407.0 H1095" pathLength="100" class="pulse" stroke="#e55337"/>
+<line x1="22" x2="1178" y1="616" y2="616" stroke="#c8c6be" stroke-width="1"/>
+<g id="ph1" class="ph"><rect x="22" y="633" width="18" height="18" fill="#4d6d8b"/><text x="31" y="646" text-anchor="middle" style="font-size:11px;fill:#f0efea">1</text><text x="48" y="646.5" style="font-size:13px">play the device</text></g>
+<g id="ph2" class="ph"><rect x="188.5" y="633" width="18" height="18" fill="#91724d"/><text x="197.5" y="646" text-anchor="middle" style="font-size:11px;fill:#f0efea">2</text><text x="214.5" y="646.5" style="font-size:13px">compose · perform</text></g>
+<g id="ph3" class="ph"><rect x="369.2" y="633" width="18" height="18" fill="#e55337"/><text x="378.2" y="646" text-anchor="middle" style="font-size:11px;fill:#f0efea">3</text><text x="395.2" y="646.5" style="font-size:13px">sound</text></g>
+<g id="ph4" class="ph"><rect x="464.7" y="633" width="18" height="18" fill="#697377"/><text x="473.7" y="646" text-anchor="middle" style="font-size:11px;fill:#f0efea">4</text><text x="490.7" y="646.5" style="font-size:13px">midi out · bus</text></g>
+<g id="ph5" class="ph"><rect x="624.0999999999999" y="633" width="18" height="18" fill="#697377"/><text x="633.0999999999999" y="646" text-anchor="middle" style="font-size:11px;fill:#f0efea">5</text><text x="650.0999999999999" y="646.5" style="font-size:13px">midi in · clock</text></g>
+<text x="1178" y="646.5" class="lbl" text-anchor="end">dots run in order · one loop = 14 s</text>
+<text x="22" y="680" class="lbl">a gesture on the device and a show cue are the same DeviceAction, handed to every transport sink (preview engine, midi out, tape player); scheduled notes, steps and cues also reach the bus when heard.</text>
+</svg>
